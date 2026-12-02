@@ -6,6 +6,21 @@
     root.classList.add('care-embed');
     const base = document.createElement('base'); base.target = '_top'; document.head.appendChild(base);
     addEventListener('keydown', e => { if (e.key === 'Escape') parent.postMessage('care-close', location.origin); });
+    // No scrolling inside the dialog on desktop: when a step is taller than the dialog, the whole flow is scaled down until it fits
+    const fit = () => {
+      const w = innerWidth; if (w < 1024) return;
+      const set = k => { root.style.zoom = k === 1 ? '' : k; root.style.setProperty('--z', k); };
+      let k = w < 1440 ? w / 1440 : 1; set(k);
+      const over = () => root.scrollHeight > root.clientHeight + 1;
+      if (!over()) return;
+      // Largest scale that fits (content reflows as it scales, so search instead of estimating)
+      let lo = .5, hi = k;
+      for (let i = 0; i < 8; i++) { const m = (lo + hi) / 2; set(m); over() ? hi = m : lo = m; }
+      set(lo);
+    };
+    let raf; const later = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(fit); };
+    new MutationObserver(later).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['hidden'], childList: true });
+    addEventListener('resize', later); addEventListener('load', later); later();
     return;
   }
   if (document.body.classList.contains('pg-care')) return;
