@@ -1,7 +1,8 @@
 /* 19 · Footer (945:4563) */
 .s19 { background: var(--page); }
-.s19-frame { display: flex; flex-direction: column; align-items: flex-start; padding: 0 24px 24px; }
-.s19-card { display: flex; flex-direction: column; gap: 56px; align-items: flex-start; width: 100%; padding: 88px 56px 40px; overflow: hidden; border-radius: 40px; background: var(--navy); }
+/* full-bleed navy band: no side or bottom gutter, content capped at 1280px */
+.v3 .s19-frame { display: flex; flex-direction: column; align-items: flex-start; max-width: none; padding: 0; }
+.s19-card { display: flex; flex-direction: column; gap: 56px; align-items: flex-start; width: 100%; padding: 88px max(var(--pad), calc((100% - 1280px) / 2)) 40px; overflow: hidden; border-radius: 40px 40px 0 0; background: var(--navy); }
 .s19-band { display: flex; align-items: flex-end; justify-content: space-between; width: 100%; }
 .s19-copy { display: flex; flex-direction: column; gap: 16px; align-items: flex-start; white-space: nowrap; }
 .v3 .s19-h2 { font-size: 52px; line-height: 60px; letter-spacing: -.52px; color: #fff; }
@@ -25,8 +26,7 @@
 
 /* ---------- Tablet and mobile ---------- */
 @media (max-width: 1023px) {
-  .s19-frame { padding: 0 16px 16px; }
-  .s19-card { gap: 40px; padding: 56px 40px 32px; border-radius: 32px; }
+  .s19-card { gap: 40px; padding: 56px var(--pad) 32px; border-radius: 32px 32px 0 0; }
   .s19-band { flex-direction: column; align-items: flex-start; gap: 28px; }
   .s19-copy { white-space: normal; }
   .v3 .s19-h2 { font-size: 42px; line-height: 50px; letter-spacing: -.42px; }
@@ -45,8 +45,7 @@
   .s19-legal a { display: block; padding: 12px 0; }
 }
 @media (max-width: 767px) {
-  .s19-frame { padding: 0 8px 8px; }
-  .s19-card { gap: 32px; padding: 40px 20px 20px; border-radius: 28px; }
+  .s19-card { gap: 32px; padding: 40px var(--pad) 20px; border-radius: 28px 28px 0 0; }
   .v3 .s19-h2 { font-size: 32px; line-height: 38px; letter-spacing: -.32px; }
   .s19-lead { font-size: 18px; line-height: 28px; }
   .s19-actions { flex-direction: column; align-items: stretch; width: 100%; gap: 12px; }
