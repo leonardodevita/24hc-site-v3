@@ -32,7 +32,11 @@
   triggers.forEach(t => {
     t.addEventListener('pointerenter', () => fine.matches && open(t));
     t.addEventListener('focus', () => open(t));
-    t.addEventListener('click', e => { e.preventDefault(); active === t && !fine.matches ? close() : open(t); });
+    t.addEventListener('click', e => {
+      // With a mouse the panel is already open on hover, so a click on an item that has its own page goes there
+      if (fine.matches && !t.getAttribute('href').includes('#')) return;
+      e.preventDefault(); active === t && !fine.matches ? close() : open(t);
+    });
   });
   burger.addEventListener('click', () => active === burger ? close() : open(burger));
   header.querySelectorAll('.s02-item:not([data-mega])').forEach(i => i.addEventListener('pointerenter', () => fine.matches && later()));
