@@ -12,10 +12,9 @@
     active = t;
     triggers.forEach(x => x.setAttribute('aria-expanded', String(x === t)));
     burger.setAttribute('aria-expanded', String(t === burger)); burger.setAttribute('aria-label', t === burger ? 'Close menu' : 'Open menu');
-    // a top item shows only its own subsection, as a dropdown under it; the burger shows the whole panel
+    // a top item shows only its own subsection, in the full-width panel; the burger shows the whole panel
     const view = t.dataset.mega;
-    if (view) { let x = 0; for (let el = t; el && el !== header; el = el.offsetParent) x += el.offsetLeft; panel.dataset.view = view; panel.style.setProperty('--mx', x + 'px'); }
-    else { delete panel.dataset.view; }
+    if (view) panel.dataset.view = view; else delete panel.dataset.view;
     panel.hidden = false; panel.offsetHeight;
     panel.classList.add('is-open'); scrim.classList.add('is-open');
   };
