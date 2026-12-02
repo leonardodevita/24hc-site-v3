@@ -15,7 +15,7 @@ const esc = t => String(t).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replac
 
 // Links whose own page is not built yet point at stand-ins in the partials (every city at Pasadena,
 // every article at the sundowning post, some nav items at a section of Home or Why Us).
-// Mark them data-tbd: v3/js/tbd.js shows a "To be built on development" message on click instead of navigating.
+// Mark them data-tbd: v3/js/tbd.js shows a "To be built at a later phase." message on click instead of navigating.
 function stubLinks(html) {
   const re = /<a\b([^>]*?)href="(\/locations\/pasadena|\/blog\/sundowning-in-dementia|\/#[a-z-]+|\/why-us#[a-z-]+)"([^>]*)>([\s\S]*?)<\/a>/g;
   const links = [...html.matchAll(re)].map(m => {

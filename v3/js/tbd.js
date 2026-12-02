@@ -2,7 +2,7 @@
 (() => {
   let box, timer;
   const show = () => {
-    if (!box) { box = document.createElement('div'); box.className = 'tbd-toast'; box.setAttribute('role', 'status'); box.textContent = 'To be built on development'; document.body.appendChild(box); }
+    if (!box) { box = document.createElement('div'); box.className = 'tbd-toast'; box.setAttribute('role', 'status'); box.textContent = 'To be built at a later phase.'; document.body.appendChild(box); }
     box.classList.remove('is-on'); void box.offsetWidth; box.classList.add('is-on');
     clearTimeout(timer); timer = setTimeout(() => box.classList.remove('is-on'), 2600);
   };
