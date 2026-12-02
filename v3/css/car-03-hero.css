@@ -1,0 +1,23 @@
+/* Careers 03 · Hero (965:6373) */
+.car03 { background: var(--cream); }
+.car03-in { display: flex; align-items: center; gap: 80px; padding: 64px 80px 96px; }
+.car03-copy { flex: none; width: 640px; display: flex; flex-direction: column; align-items: flex-start; gap: 24px; }
+.car03-crumb { display: flex; align-items: center; gap: 8px; font: 500 14px/20px var(--sans); color: var(--muted); white-space: nowrap; }
+.car03-crumb a { transition: color .2s ease-out; }
+.car03-crumb a:hover { color: var(--navy); }
+.car03-crumb span { color: var(--navy); }
+.car03-h1 { width: 544px; font-size: 52px; line-height: 60px; letter-spacing: -.52px; }
+.car03-sub { width: 494px; font: 400 20px/32px var(--sans); color: var(--body); }
+.car03-ctas { display: flex; align-items: center; gap: 16px; }
+.car03-perks { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 10px; width: 100%; }
+.car03-perks li { display: flex; align-items: center; gap: 8px; padding: 8px 14px 8px 10px; border: 1px solid var(--border); border-radius: 999px; background: var(--card); font: 700 14px/20px var(--sans); color: var(--navy); white-space: nowrap; }
+.car03-media { position: relative; flex: none; width: 560px; height: 620px; }
+.car03-plate { position: absolute; left: 60px; top: 60px; width: 500px; height: 560px; border-radius: 28px; background: var(--accent-soft); }
+.car03-photo { position: absolute; left: 0; top: 0; width: 500px; height: 560px; border-radius: 28px; overflow: hidden; }
+.car03-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.car03-net { position: absolute; left: -40px; top: 440px; display: flex; align-items: center; gap: 12px; padding: 16px 20px; border-radius: 16px; background: var(--card); box-shadow: 0 12px 32px rgba(27, 29, 69, .12); white-space: nowrap; }
+.car03-net-ico { flex: none; display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 999px; background: var(--accent-soft); }
+.car03-net-t { display: flex; flex-direction: column; align-items: flex-start; }
+.car03-net-t b { font: 700 18px/28px var(--sans); color: var(--navy); }
+.car03-net-t span { font: 500 14px/20px var(--sans); color: var(--muted); }
+.car03-since { position: absolute; left: 300px; top: 24px; display: flex; align-items: center; gap: 10px; padding: 14px 18px; border-radius: 16px; background: var(--primary); box-shadow: 0 12px 32px rgba(27, 29, 69, .12); font: 700 16px/24px var(--sans); color: #fff; white-space: nowrap; }

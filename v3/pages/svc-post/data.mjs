@@ -10,7 +10,7 @@ export default {
     sub: 'Nonmedical recovery support for seniors and adults coming home from the hospital.',
     body: 'The first weeks home after a hospital stay are often the hardest part of recovery. A Caregiver can help your loved one move around safely, keep up with meals and hygiene, and get to their follow-up appointments. For an upcoming discharge, same-day or next-day Caregiver placement may be available.',
     form: {
-      photo: '06-photo-post-hospital.webp',
+      photo: '16-article-copd.webp',
       alt: 'A Caregiver helping a client recover at home',
       head: 'Planning for a Hospital Discharge?',
       sub: 'Tell us about your loved one’s discharge date and care needs. Our Care Team will call you within 24 hours. If your loved one is coming home today or tomorrow, call (866) 681-7778.',
@@ -22,7 +22,7 @@ export default {
     h2: 'In-Home Care After a Hospital Stay',
     sub: 'After a hospital stay, surgery, or a fall, everyday tasks can become an overwhelming challenge. Our Caregivers provide nonmedical, hands-on help so your loved one can recover in the comfort of home. Caregivers often assist with:',
     big: {
-      photo: '16-article-copd.webp',
+      photo: 'hero-client.webp',
       title: 'Mobility & Fall Prevention',
       text: 'Steady support getting in and out of bed, the shower, and the car.'
     },

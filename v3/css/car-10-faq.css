@@ -1,0 +1,27 @@
+/* Careers 10 · Caregiver FAQ (965:6663). The accordion behaviour comes from the Home FAQ script (15-faq.js). */
+.car10 { background: var(--page); overflow: hidden; }
+.car10-in { display: flex; align-items: flex-start; gap: 80px; padding: 80px; }
+.car10-glow { left: -300px; top: 168px; }
+.car10-left { position: relative; flex: none; width: 420px; display: flex; flex-direction: column; align-items: flex-start; gap: 20px; }
+.car10-h2 { width: 318px; }
+.car10-help { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; width: 100%; padding: 28px; border-radius: 20px; background: var(--primary); overflow: hidden; }
+.v3 .car10-help-h { font-size: 24px; line-height: 30px; color: #fff; white-space: nowrap; }
+.car10-help-p { width: 232px; font: 400 16px/24px var(--sans); color: #fff; }
+.car10-acc { position: relative; flex: 1 0 0; min-width: 1px; display: flex; flex-direction: column; align-items: flex-start; padding: 12px 40px; border: 1px solid #ede7de; border-radius: 24px; background: #fff; box-shadow: 0 18px 44px rgba(27, 29, 69, .12), 0 2px 4px rgba(27, 29, 69, .05); overflow: hidden; }
+.car10-item { width: 100%; padding: 22px 0; border-bottom: 1px solid #ede7de; }
+.car10-item:last-child { border-bottom: 0; }
+.car10-btn { display: flex; align-items: center; gap: 16px; width: 100%; text-align: left; }
+.car10-qt { flex: 1 0 0; min-width: 1px; font: 700 18px/28px var(--sans); color: var(--navy); }
+.car10-toggle { position: relative; flex: none; width: 32px; height: 32px; border-radius: 999px; background: var(--primary-soft); transition: background-color .2s ease-out; }
+.car10-toggle img { position: absolute; left: 8px; top: 8px; width: 16px; height: 16px; transition: opacity .2s ease-out; }
+.car10-minus { opacity: 0; }
+.car10-btn:hover .car10-toggle { background: #d9d9ee; }
+.car10-item.is-open .car10-toggle { background: var(--primary); }
+.car10-item.is-open .car10-plus { opacity: 0; }
+.car10-item.is-open .car10-minus { opacity: 1; }
+/* Panel: height animates with grid rows; closed panels leave the accessibility tree with visibility. */
+.car10-panel { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows .25s ease-out, visibility 0s linear .25s; }
+.car10-item.is-open .car10-panel { grid-template-rows: 1fr; visibility: visible; transition-delay: 0s; }
+.car10-panel-in { min-height: 0; overflow: hidden; }
+.car10-a { padding-top: 12px; font: 400 18px/28px var(--sans); color: var(--body); }
+html:not(.js) .car10-panel { grid-template-rows: 1fr; visibility: visible; }

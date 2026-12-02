@@ -1,0 +1,12 @@
+/* Careers 08 · How to apply (965:6608) */
+.car08 { background: #fffcf8; overflow: hidden; }
+.car08-in { display: flex; align-items: flex-start; gap: 96px; padding: 80px; }
+.car08-glow { left: -300px; top: 134px; }
+.car08-intro { position: relative; flex: none; width: 440px; display: flex; flex-direction: column; align-items: flex-start; gap: 28px; }
+.car08-head { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; width: 440px; }
+.car08-steps { position: relative; flex: 1 0 0; min-width: 1px; display: flex; flex-direction: column; gap: 16px; }
+.car08-steps li { display: flex; align-items: flex-start; gap: 20px; padding: 24px 28px; border: 1px solid #ede7de; border-radius: 20px; background: #fff; box-shadow: var(--e100); overflow: hidden; }
+.car08-n { flex: none; display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 999px; background: var(--primary); font: 600 22px/28px var(--serif); font-variation-settings: 'SOFT' 0, 'WONK' 1; color: #fff; }
+.car08-tx { flex: 1 0 0; min-width: 1px; display: flex; flex-direction: column; gap: 6px; }
+.car08-tx h3 { font: 700 22px/30px var(--sans); color: var(--navy); }
+.car08-tx p { font: 400 16px/24px var(--sans); color: var(--body); }

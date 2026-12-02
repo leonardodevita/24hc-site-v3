@@ -1,0 +1,4 @@
+/* Careers · shared pieces (frame 965:6335). Also uses .why00-* (eyebrow, h2, lead, glow) and .why10-* (video cards). */
+.car00-checks { display: flex; flex-direction: column; gap: inherit; width: 100%; }
+.car00-checks li { display: flex; align-items: flex-start; gap: 12px; font: 400 18px/28px var(--sans); color: #fff; }
+.car00-ck { flex: none; display: flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 999px; background: var(--accent); }

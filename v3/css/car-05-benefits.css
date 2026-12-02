@@ -1,0 +1,18 @@
+/* Careers 05 · Benefits (965:6442) */
+.car05 { background: var(--page); overflow: hidden; }
+.car05-in { display: flex; flex-direction: column; align-items: flex-start; gap: 48px; padding: 80px; }
+.car05-glow { left: 1040px; top: 262px; }
+.car05-top { position: relative; display: flex; align-items: flex-end; justify-content: space-between; width: 1280px; }
+.car05-head { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+.car05-h2 { width: 600px; }
+.car05-lead { width: 347px; }
+.car05-row { position: relative; display: flex; align-items: flex-start; gap: 24px; width: 1280px; }
+.car05-grid { flex: none; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 24px; width: 836px; }
+.car05-card { flex: none; display: flex; flex-direction: column; align-items: flex-start; gap: 16px; width: 406px; height: 276px; padding: 32px; border: 1px solid var(--border); border-radius: 20px; background: var(--card); box-shadow: var(--e100); overflow: hidden; }
+.car05-ico { flex: none; display: flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 12px; background: var(--accent-soft); }
+.car05-t { font: 700 22px/30px var(--sans); color: var(--navy); }
+.car05-p { font: 400 16px/24px var(--sans); color: var(--body); }
+.car05-w2 { flex: none; align-self: stretch; display: flex; flex-direction: column; align-items: flex-start; gap: 18px; width: 420px; padding: 36px; border-radius: 20px; background: var(--primary); overflow: hidden; }
+.car05-w2-ico { flex: none; display: flex; align-items: center; justify-content: center; width: 56px; height: 56px; border-radius: 999px; background: var(--accent); }
+.v3 .car05-w2-h { width: 288px; font-size: 30px; line-height: 38px; color: #fff; }
+.car05-w2-p { width: 303px; font: 400 18px/28px var(--sans); color: #fff; }

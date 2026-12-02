@@ -1,0 +1,8 @@
+/* Careers 12 · Job posting notice (965:6754) */
+.car12 { background: var(--cream); }
+.car12-in { display: flex; flex-direction: column; align-items: flex-start; padding: 80px; }
+.car12-card { display: flex; align-items: flex-start; gap: 16px; width: 1280px; padding: 24px 28px; border-radius: 16px; background: var(--accent-soft); overflow: hidden; }
+.car12-ico { flex: none; display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 999px; background: var(--card); }
+.car12-tx { flex: 1 0 0; min-width: 1px; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+.car12-tx h2 { font: 700 18px/28px var(--sans); color: var(--navy); white-space: nowrap; }
+.car12-tx p { width: 1118px; font: 400 16px/24px var(--sans); color: var(--body); }

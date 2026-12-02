@@ -1,0 +1,14 @@
+/* Careers 06 · The role (965:6510) */
+.car06 { background: #fffcf8; overflow: hidden; }
+.car06-in { display: flex; align-items: center; gap: 80px; padding: 80px; }
+.car06-glow { left: -300px; top: 180px; }
+.car06-photo { position: relative; flex: none; width: 540px; height: 620px; border-radius: 28px; overflow: hidden; }
+.car06-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.car06-copy { position: relative; flex: none; width: 660px; display: flex; flex-direction: column; align-items: flex-start; gap: 20px; }
+.car06-lead { width: 549px; }
+.car06-list { display: flex; flex-direction: column; gap: 20px; width: 100%; }
+.car06-list li { display: flex; align-items: flex-start; gap: 16px; }
+.car06-ico { flex: none; display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 12px; background: var(--accent-soft); }
+.car06-tx { flex: 1 0 0; min-width: 1px; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
+.car06-tx h3 { font: 700 18px/28px var(--sans); color: var(--navy); }
+.car06-tx p { font: 400 16px/24px var(--sans); color: var(--body); }

@@ -399,7 +399,7 @@ export default function renderService(d) {
       <h2 class="svc00-h2 svc15-h2 serif"${w(areas.h2w)}>${esc(areas.h2)}</h2>
       <p class="svc15-sub">${esc(areas.body)}</p>
     </header>
-    <ul class="svc15-links">
+    <ul class="svc15-links${areas.prefix.length > 9 ? ' svc15-links--wide' : ''}">
       ${CITIES.map(c => `<li><a href="/locations/pasadena"><span>${esc(areas.prefix)} in ${c}</span><img src="/v3/svc-ltc-arrow.svg" alt="" width="18" height="18"></a></li>`).join('\n      ')}
     </ul>
   </div>

@@ -1,0 +1,20 @@
+/* Blog index · 07 Final CTA, two paths (966:6787) */
+.blg07 { background: linear-gradient(173.1891367330088deg, rgba(255, 255, 255, .2) 8.5143%, rgba(255, 233, 204, .2) 86.066%), var(--page); }
+.blg07-frame { display: flex; flex-direction: column; align-items: center; gap: 56px; padding: 80px; }
+.blg07-head { width: 900px; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.blg07-eyebrow { display: flex; align-items: center; gap: 10px; padding: 8px 16px 8px 0; font: 700 13px/16px var(--sans); letter-spacing: 1.04px; text-transform: uppercase; color: var(--primary); white-space: nowrap; }
+.v3 .blg07-h2 { align-self: stretch; font-size: 52px; line-height: 60px; letter-spacing: -.52px; text-align: center; }
+.blg07-sub { width: 367px; font: 400 20px/32px var(--sans); color: var(--body); text-align: center; }
+.blg07-paths { display: flex; align-items: flex-start; gap: 24px; }
+.blg07-path { flex: none; width: 588px; height: 366px; display: flex; flex-direction: column; align-items: flex-start; padding: 32px 36px; border-radius: 28px; }
+.blg07-path--call { gap: 12px; background: var(--primary); }
+.blg07-path--form { gap: 16px; background: #fff; filter: drop-shadow(0 20px 24px rgba(26, 26, 69, .1)); }
+.blg07-ico { flex: none; display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 30px; }
+.blg07-ico--accent { background: var(--accent); }
+.blg07-ico--soft { background: var(--primary-soft); }
+.v3 .blg07-t { font-size: 30px; line-height: 38px; letter-spacing: -.15px; color: #fff; white-space: nowrap; }
+.v3 .blg07-t--dark { color: var(--navy); }
+.blg07-call-p { width: 276px; font: 400 18px/28px var(--sans); color: #fff; opacity: .85; }
+.v3 .blg07-num { font-size: 44px; line-height: 52px; letter-spacing: -.66px; color: var(--accent); white-space: nowrap; }
+.blg07-form-p { width: 500px; font: 400 16px/24px var(--sans); color: var(--muted); }
+.blg07-note { align-self: stretch; font: italic 400 14px/28px var(--sans); color: var(--body); opacity: .75; text-align: center; }

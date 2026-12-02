@@ -1,0 +1,8 @@
+/* Careers 04 · Stats (965:6426) */
+.car04 { background: #fffcf8; }
+.car04-in { display: flex; align-items: center; justify-content: space-between; padding: 80px; }
+.car04-stat { flex: none; display: flex; flex-direction: column; gap: 4px; width: 270px; text-align: center; }
+.car04-stat + .car04-stat { position: relative; }
+.car04-stat + .car04-stat::before { content: ''; position: absolute; left: -34px; top: 13px; width: 1px; height: 64px; background: var(--border); }
+.v3 .car04-n { font-size: 52px; line-height: 58px; color: var(--primary); }
+.car04-l { font: 700 18px/28px var(--sans); color: var(--navy); }
