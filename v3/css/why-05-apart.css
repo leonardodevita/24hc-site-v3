@@ -1,0 +1,17 @@
+/* Why Us 05 · What sets us apart (965:5429) */
+.why05 { background: var(--page); overflow: hidden; }
+.why05-in { display: flex; flex-direction: column; align-items: flex-start; gap: 48px; padding: 80px; }
+.why05-glow { left: -300px; top: 394px; }
+.why05-head { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+.why05-h2 { width: 348px; }
+.why05-grid { position: relative; display: flex; flex-wrap: wrap; align-items: flex-start; align-content: flex-start; gap: 24px; width: 1280px; }
+.why05-card { flex: none; width: 410px; height: 330px; display: flex; flex-direction: column; align-items: flex-start; gap: 16px; padding: 32px; border: 1px solid var(--border); border-radius: 20px; background: var(--card); box-shadow: var(--e100); overflow: hidden; }
+.why05-ico { flex: none; display: flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 12px; background: var(--accent-soft); }
+.why05-t { flex: none; font: 700 22px/30px var(--sans); color: var(--navy); }
+.why05-d { flex: none; font: 400 16px/24px var(--sans); color: var(--body); }
+.why05-strip { position: relative; display: flex; align-items: center; justify-content: space-between; width: 1280px; padding: 32px 40px; border-radius: 20px; background: var(--primary); }
+.v3 .why05-strip-t { width: 344px; font-size: 30px; line-height: 38px; color: #fff; }
+.why05-actions { display: flex; align-items: center; gap: 20px; }
+.why05-or { display: flex; align-items: center; gap: 8px; font: 400 18px/28px var(--sans); color: #fff; white-space: nowrap; }
+.why05-or a { display: flex; align-items: center; gap: 8px; font-weight: 700; }
+.why05-or a:hover { text-decoration: underline; text-underline-offset: 3px; }

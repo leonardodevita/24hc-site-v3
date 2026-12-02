@@ -1,0 +1,14 @@
+/* Why Us · shared pieces (frame 965:5283) */
+@font-face { font-family: 'Fraunces'; font-style: italic; font-weight: 400; font-display: swap; src: url(/v3/why-fraunces-400-italic.woff2) format('woff2'); }
+/* Eyebrow with 8px dot */
+.v3 .why00-eyebrow { position: relative; display: flex; align-items: center; gap: 10px; font: 700 13px/16px var(--sans); letter-spacing: 1.04px; text-transform: uppercase; color: var(--primary); white-space: nowrap; }
+.v3 .why00-eyebrow img { flex: none; width: 8px; height: 8px; }
+.v3 .why00-eyebrow--pill { padding: 8px 16px 8px 12px; border-radius: 999px; background: var(--accent-soft); color: var(--navy); }
+.v3 .why00-eyebrow--pad { padding: 8px 16px 8px 12px; }
+.v3 .why00-eyebrow--pad0 { padding: 8px 16px 8px 0; }
+.v3 .why00-h2 { font-size: 40px; line-height: 48px; letter-spacing: -.4px; }
+.v3 .why00-lead { font: 400 20px/32px var(--sans); color: var(--body); }
+/* Decor · Glow: 560x420 ellipse at 55%, layer blur 100 */
+.why00-glow { position: absolute; width: 560px; height: 420px; border-radius: 50%; filter: blur(100px); pointer-events: none; }
+.why00-glow--peach { background: rgba(255, 233, 204, .55); }
+.why00-glow--lavender { background: rgba(231, 231, 243, .55); }

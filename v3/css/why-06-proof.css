@@ -1,0 +1,17 @@
+/* Why Us 06 · Top-rated (965:5491) */
+.why06 { background: var(--primary-strong); }
+.why06-in { display: flex; flex-direction: column; align-items: center; gap: 56px; padding: 80px; }
+.why06-head { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+.v3 .why06-eyebrow { color: var(--accent-soft); }
+.v3 .why06-h2 { width: 860px; color: #fff; text-align: center; }
+.v3 .why06-lead { width: 452px; color: #fff; text-align: center; }
+.why06-stats { display: flex; align-items: center; justify-content: space-between; width: 1280px; }
+.why06-stat { flex: none; width: 280px; display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; }
+.v3 .why06-n { width: 100%; font-size: 64px; line-height: 70px; color: var(--accent); }
+.why06-l { width: 100%; font: 400 18px/28px var(--sans); color: #fff; }
+.why06-div { flex: none; width: 1px; height: 72px; background: #fff; }
+.why06-row { display: flex; align-items: center; gap: 20px; }
+.why06-pill { display: flex; align-items: flex-start; padding: 12px 18px; border-radius: 12px; background: var(--card); }
+.why06-btn { display: flex; align-items: center; padding: 18px 24px; border: 1px solid #fff; border-radius: 10px; font: 700 18px/24px var(--sans); color: #fff; white-space: nowrap; transition: background-color .2s ease-out, color .2s ease-out; }
+.why06-btn:hover { background: #fff; color: var(--navy); }
+.v3 .why06-btn:focus-visible { outline-color: #fff; border-radius: 10px; }

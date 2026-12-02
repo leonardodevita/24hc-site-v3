@@ -1,0 +1,25 @@
+/* Why Us 07 · Why W-2 matters (965:5548) */
+.why07 { background: #fffcf8; overflow: hidden; }
+.why07-in { display: flex; flex-direction: column; align-items: center; gap: 48px; padding: 80px; }
+.why07-glow { left: 1040px; top: 318.5px; }
+.why07-head { position: relative; display: flex; flex-direction: column; align-items: center; gap: 16px; }
+.why07-h2 { width: 860px; text-align: center; }
+.why07-lead { width: 678px; text-align: center; }
+.why07-table { position: relative; width: 1080px; display: flex; flex-direction: column; border: 1px solid var(--border); border-radius: 24px; background: var(--card); box-shadow: var(--e100); overflow: hidden; }
+.why07-tr { display: flex; align-items: stretch; width: 100%; border-top: 1px solid var(--border); }
+.why07-tr--head { border-top: 0; }
+.why07-th, .why07-td, .why07-col { display: flex; align-items: center; padding: 20px 28px; }
+.why07-th { flex: none; width: 340px; font: 700 18px/28px var(--sans); color: var(--navy); }
+.why07-th > span:not(.sr) { flex: 1 0 0; min-width: 1px; }
+.why07-col { flex: none; width: 370px; background: var(--subtle); font: 700 22px/30px var(--sans); color: var(--navy); }
+.why07-col--us { background: var(--primary); color: #fff; }
+.why07-td { flex: none; width: 370px; gap: 10px; font: 400 18px/28px var(--sans); color: var(--navy); }
+.why07-td > span:last-child { flex: 1 0 0; min-width: 1px; }
+.why07-td--us { background: var(--primary-soft); font-weight: 700; }
+.why07-ck, .why07-x { flex: none; display: flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 999px; background: var(--success-soft); }
+.why07-x { background: var(--subtle); }
+.why07-note { position: relative; width: 408px; font: 500 14px/20px var(--sans); color: var(--muted); text-align: center; }
+.why07-ctas { position: relative; display: flex; align-items: center; gap: 20px; }
+.why07-or { display: flex; align-items: center; gap: 8px; font: 400 18px/28px var(--sans); color: var(--muted); white-space: nowrap; }
+.why07-or a { display: flex; align-items: center; gap: 8px; font-weight: 700; color: var(--primary); }
+.why07-or a:hover { text-decoration: underline; text-underline-offset: 3px; }

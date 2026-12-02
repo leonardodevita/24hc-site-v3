@@ -1,0 +1,11 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="44" height="56" viewBox="0 0 44 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Pin" clip-path="url(#clip0_0_13)">
+<path id="Glyph" d="M22 2C11 2 2 10.8 2 21.8C2 36.6 22 54 22 54C22 54 42 36.6 42 21.8C42 10.8 33 2 22 2Z" fill="#35377B" stroke-width="3" stroke="white"/>
+<path id="Glyph_2" d="M22 28C25.866 28 29 24.866 29 21C29 17.134 25.866 14 22 14C18.134 14 15 17.134 15 21C15 24.866 18.134 28 22 28Z" fill="#FF9607"/>
+</g>
+<defs>
+<clipPath id="clip0_0_13">
+<rect width="44" height="56" fill="white"/>
+</clipPath>
+</defs>
+</svg>
