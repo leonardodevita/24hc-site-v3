@@ -19,7 +19,7 @@
   .v3 .why00-h2 { font-size: 34px; line-height: 42px; letter-spacing: -.34px; }
 }
 @media (max-width: 767px) {
-  .v3 .why00-eyebrow--pill { padding: 6px 14px 6px 10px; font-size: 12px; letter-spacing: .72px; }
+  .v3 .why00-eyebrow--pill { padding: 6px 14px 6px 10px; font-size: 11px; letter-spacing: .55px; }
   .v3 .why00-h2 { font-size: 28px; line-height: 36px; letter-spacing: -.28px; }
   .v3 .why00-lead { font-size: 18px; line-height: 28px; }
 }

@@ -43,7 +43,7 @@
   .s04-badges { flex-direction: column; gap: 16px; }
   .s04-badge-copy { white-space: normal; }
   .s04-ctas { flex-direction: column; align-items: stretch; width: 100%; gap: 12px; }
-  .s04-stats { gap: 12px; white-space: normal; }
+  .s04-stats { gap: 12px; align-items: stretch; white-space: normal; }
   .s04-stat { width: calc(50% - 6px); height: auto; min-height: 132px; gap: 16px; padding: 20px 16px; border-radius: 20px; }
   .v3 .s04-num { font-size: 34px; line-height: 40px; letter-spacing: -.68px; white-space: nowrap; }
   .s04-star { left: 1.514em; top: 0; width: 1.028em; height: 1.028em; }

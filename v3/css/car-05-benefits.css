@@ -28,6 +28,7 @@
   .car05-row { flex-direction: column; gap: 20px; width: 100%; }
   .car05-grid { gap: 20px; width: 100%; align-items: stretch; }
   .car05-card { width: calc(50% - 10px); height: auto; padding: 28px; }
+  .car05-p { width: auto !important; }
   .car05-w2 { width: 100%; }
   .v3 .car05-w2-h, .car05-w2-p { width: auto; }
 }

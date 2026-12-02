@@ -17,7 +17,7 @@
 @media (max-width: 767px) {
   .car04-in { gap: 32px 0; padding: 48px var(--pad); }
   .car04-stat { padding: 0 8px; }
-  .v3 .car04-n { font-size: min(40px, 11vw); line-height: 46px; }
+  .v3 .car04-n { font-size: min(40px, 10vw); line-height: 46px; }
   .car04-l { font-size: 16px; line-height: 24px; }
   .car04-stat:nth-child(even)::before { top: 8px; }
 }

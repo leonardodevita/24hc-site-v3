@@ -35,6 +35,7 @@
   .why11-col:last-child .why11-photo { height: auto; min-height: 260px; }
   .why11-card { padding: 32px 28px 28px; }
   .why11-quote { width: 100%; }
+  .why11-quote blockquote { width: auto !important; }
   .why11-author { height: auto; padding-top: 28px; }
   .why11-foot { flex-direction: column; gap: 24px; width: 100%; }
 }
