@@ -26,3 +26,28 @@
 .why14-dot { width: 5px; height: 5px; }
 .v3 .why14-legend { left: 19px; top: 791px; display: flex; align-items: center; gap: 8px; padding: 8px 14px 8px 12px; border-radius: 999px; background: #fff; box-shadow: 0 6px 16px rgba(26, 26, 69, .12); font: 500 13px/18px var(--sans); color: var(--navy); white-space: nowrap; }
 .why14-legend img { width: 10px; height: 10px; }
+
+/* ---------- Tablet and mobile ---------- */
+@media (max-width: 1023px) {
+  .why14-in { gap: 40px; padding: 64px var(--pad); }
+  .v3 .why14-h2, .v3 .why14-lead { width: auto; }
+  .why14-row { flex-direction: column; align-items: center; }
+  .why14-list { width: 100%; }
+  .why14-offices { width: 100%; }
+  .why14-offices li { width: calc(50% - 8px); }
+  .why14-office { width: 100%; height: 100%; }
+  /* The map keeps its 584 x 848 pixel grid (pins and labels are placed in px) and is scaled as one unit on small screens */
+  .why14-map { flex: none; width: 584px; height: 848px; }
+}
+@media (max-width: 767px) {
+  .why14-in { gap: 32px; padding: 48px var(--pad); }
+  .why14-offices { gap: 12px; }
+  .why14-offices li { width: 100%; }
+  .why14-office { padding: 16px 20px; }
+  /* --mz = available width / 584 (tan(atan2()) divides two lengths into a number); labels grow as the map shrinks so they stay readable */
+  .why14-map { --mz: .54; --ml: 1.4; zoom: var(--mz); }
+  @supports (zoom: tan(atan2(1vw, 1px))) { .why14-map { --mz: min(1, tan(atan2(100vw - 40px, 584px))); --ml: clamp(1, 2 - var(--mz), 1.45); } }
+  .why14-lbl { transform: scale(var(--ml)); transform-origin: left bottom; }
+  .why14-lbl--city { transform-origin: left top; }
+  .v3 .why14-legend { transform: scale(var(--ml)); transform-origin: left bottom; }
+}

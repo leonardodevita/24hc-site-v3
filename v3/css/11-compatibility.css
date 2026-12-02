@@ -43,3 +43,38 @@
 /* Figma clips the CTA group with a 99px radius (button glow cut at its edges); lifted on keyboard focus so the focus ring stays whole */
 .v3 .s11-ctas { overflow: hidden; border-radius: 99px; }
 .v3 .s11-ctas:has(:focus-visible) { overflow: visible; }
+
+/* ---------- Tablet and mobile ---------- */
+@media (max-width: 1023px) {
+  .v3 .s11-frame { flex-direction: column; align-items: stretch; gap: 48px; padding: 64px var(--pad); }
+  .v3 .s11-glow { left: auto; right: -280px; }
+  .v3 .s11-panel { display: flex; justify-content: center; width: 100%; height: auto; padding: 24px; }
+  .v3 .s11-ring--b { left: auto; top: auto; right: -172px; bottom: -162px; }
+  .v3 .s11-profile { position: relative; left: auto; top: auto; width: 100%; max-width: 520px; }
+  .v3 .s11-bar-fill { width: 90%; }
+  .v3 .s11-match-item > span:last-child { width: auto; }
+  .v3 .s11-main { width: 100%; }
+  .v3 .s11-h2 { width: auto; max-width: 604px; font-size: 34px; line-height: 42px; letter-spacing: -.34px; }
+  .v3 .s11-lead { width: auto; max-width: 600px; }
+  .v3 .s11-lead p + p { margin-top: 16px; }
+  .v3 .s11-factor { width: calc(50% - 16px); }
+  .v3 .s11-note { width: auto; max-width: 420px; }
+  .v3 .s11-ctas { flex-wrap: wrap; }
+}
+@media (max-width: 767px) {
+  .v3 .s11-frame { gap: 40px; padding: 48px var(--pad); }
+  .v3 .s11-panel { padding: 12px; border-radius: 28px; }
+  .v3 .s11-profile { gap: 16px; padding: 28px 20px 24px; border-radius: 20px; }
+  .v3 .s11-photo { width: 112px; height: 112px; }
+  .v3 .s11-name { font-size: 26px; line-height: 32px; }
+  .v3 .s11-meta { white-space: normal; }
+  .v3 .s11-tags { flex-wrap: wrap; justify-content: center; }
+  .v3 .s11-match { padding: 16px; }
+  .v3 .s11-match-top { flex-wrap: wrap; gap: 2px 12px; white-space: normal; }
+  .v3 .s11-main { gap: 28px; }
+  .v3 .s11-heading { gap: 16px; }
+  .v3 .s11-h2 { font-size: 28px; line-height: 34px; letter-spacing: -.28px; }
+  .v3 .s11-factor { width: 100%; padding: 14px 0; }
+  .v3 .s11-factor-t { flex: 1 1 0; min-width: 0; white-space: normal; }
+  .v3 .s11-ctas { flex-direction: column; align-items: stretch; width: 100%; gap: 12px; overflow: visible; border-radius: 0; }
+}

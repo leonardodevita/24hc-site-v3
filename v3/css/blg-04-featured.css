@@ -17,3 +17,24 @@
 .blg04-link img { transition: transform .2s ease-out; }
 .blg04-link:hover span { text-decoration: underline; }
 .blg04-link:hover img { transform: translateX(3px); }
+
+/* ---------- Tablet and mobile ---------- */
+@media (max-width: 1023px) {
+  .blg04-frame { padding: 0 var(--pad) 64px; }
+  .blg04-card { flex-direction: column; }
+  .blg04-img { width: 100%; height: auto; aspect-ratio: 740 / 380; }
+  .blg04-body { flex: none; padding: 36px 40px 40px; gap: 16px; }
+  .blg04-tags { flex-wrap: wrap; }
+  .v3 .blg04-h2 { width: auto; font-size: 34px; line-height: 42px; }
+  .blg04-meta { flex-wrap: wrap; gap: 8px 24px; }
+}
+@media (max-width: 767px) {
+  .blg04-frame { padding-bottom: 48px; }
+  .blg04-card { border-radius: 20px; }
+  .blg04-img { aspect-ratio: 350 / 220; }
+  .blg04-body { padding: 24px 20px 28px; }
+  .v3 .blg04-h2 { font-size: 28px; line-height: 36px; letter-spacing: -.3px; }
+  .blg04-text { font-size: 17px; line-height: 26px; }
+  .blg04-date { white-space: normal; }
+  .blg04-link { min-height: 44px; }
+}

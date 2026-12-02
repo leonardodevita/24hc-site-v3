@@ -65,3 +65,59 @@ body.pg-care { background: var(--subtle); }
 .care-hint { display: flex; align-items: center; gap: 6px; flex: none; font: 500 14px/20px var(--sans); color: var(--muted); white-space: nowrap; }
 .care-link { display: flex; align-items: center; gap: 8px; flex: none; font: 700 16px/24px var(--sans); color: var(--primary); white-space: nowrap; transition: color .2s ease-out, gap .2s ease-out; }
 .care-link:hover { color: var(--navy); gap: 12px; }
+
+/* ---------- Tablet and mobile ----------
+   One column: the photo panel becomes a compact band with the logo, the form takes the full width and fills the first screen,
+   the per-step context card follows the form. The top bar (step, phone, progress) and the Back / Continue bar stay in view while scrolling. */
+@media (max-width: 1023px) {
+  .care-card { --care-pad: 12px; --care-band: 112px; --care-logo: 44px; flex-direction: column; min-height: 100vh; min-height: 100dvh; padding: var(--care-pad); border-radius: 28px; overflow: clip; }
+  .care-visual { display: contents; }
+  .care-photos { inset: var(--care-pad) var(--care-pad) auto; height: var(--care-band); border-radius: 20px; overflow: hidden; background: var(--primary-strong); }
+  .care-photo::after, .care-photo--map::after { background: linear-gradient(90deg, rgba(27, 29, 69, .88) 0%, rgba(27, 29, 69, .55) 45%, rgba(27, 29, 69, .2) 100%); }
+  .care-photo-cover, .care-photo-crop { position: static; width: 100%; height: 100%; object-fit: cover; object-position: 50% 28%; left: 0 !important; transform: none !important; aspect-ratio: auto !important; }
+  .care-logo { align-self: flex-start; width: 171.6px; height: var(--care-logo); margin: calc((var(--care-band) - var(--care-logo)) / 2) 0 calc((var(--care-band) - var(--care-logo)) / 2) 28px; }
+  .care-panel { order: 1; flex: 1 0 auto; min-height: calc(100vh - var(--care-band) - 2 * var(--care-pad) - 2px); min-height: calc(100dvh - var(--care-band) - 2 * var(--care-pad) - 2px); margin-bottom: 0; overflow: visible; }
+  .care-glow { display: none; }
+  .care-ctxs { order: 2; margin-top: var(--care-pad); }
+  .care-ctx { padding: 24px 28px; border: 0; background: var(--primary-strong); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .care-ctx-t { width: auto !important; }
+  .care-kicker { white-space: normal; }
+  .care-head { position: sticky; top: 0; z-index: 3; padding-bottom: 2px; background: #fffcf8; }
+  .care-top { flex-wrap: wrap; gap: 4px 16px; padding: 18px var(--pad) 14px; white-space: normal; }
+  .care-stepno, .care-help { flex-wrap: wrap; }
+  .care-help a { padding: 12px 0; margin: -12px 0; }
+  .care-prog { width: calc(100% - 2 * var(--pad)); }
+  .care-q { padding: 40px var(--pad) 32px; }
+  .care-q--welcome { padding-top: 40px; }
+  .care-foot { position: sticky; bottom: 0; z-index: 2; height: auto; gap: 16px; padding: 14px var(--pad); padding-bottom: calc(14px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid #ede7de; background: #fffcf8; }
+  .care-foot--empty { position: static; height: 24px; padding: 0; border: 0; }
+  .care-foot .care-link { min-height: 44px; }
+}
+@media (max-width: 767px) {
+  .care-card { --care-pad: 8px; --care-band: 84px; --care-logo: 36px; border-radius: 24px; }
+  .care-photos { border-radius: 16px; }
+  .care-logo { width: 140.4px; margin-left: 20px; }
+  .care-ctx { gap: 12px; padding: 20px; border-radius: 16px; }
+  .care-ctx-l, .care-ctx-q { font-size: 18px; line-height: 28px; }
+  .care-rate { flex-wrap: wrap; gap: 8px 24px; }
+  .care-top { padding: 12px var(--pad) 10px; }
+  .care-help > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .care-q { gap: 24px; margin: 0 0 auto; padding: 24px var(--pad) 28px; }
+  .care-q--welcome { padding-top: 24px; }
+  /* Back on the left, Continue fills the row; hints and the skip link sit on a line above them */
+  .care-foot { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px 10px; align-items: center; padding-top: 10px; padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px)); }
+  .care-foot--empty { display: block; }
+  .care-spacer { display: none; }
+  .care-foot .care-hint, .care-foot .care-link { grid-column: 1 / -1; grid-row: 1; justify-self: center; }
+  .care-foot .care-hint { font-size: 13px; line-height: 18px; white-space: normal; text-align: center; }
+  .care-foot .care-link { min-height: 32px; }
+  .care-back { height: 52px; padding: 0 18px 0 14px; font-size: 16px; }
+  .v3 .care-foot .btn { width: 100%; justify-content: space-between; }
+  /* keyboard-only hints (press Enter) are not shown on phones */
+  .care-step[data-step="2"] .care-foot .care-hint, .care-step[data-step="6"] .care-foot .care-hint { display: none; }
+  /* last step: the long submit label gets its own row, Back goes under it next to the privacy note */
+  .care-step[data-step="8"] .care-foot { grid-template-columns: auto minmax(0, 1fr); }
+  .care-step[data-step="8"] .care-foot .btn { grid-column: 1 / -1; grid-row: 1; }
+  .care-step[data-step="8"] .care-foot .care-back { grid-row: 2; height: 44px; }
+  .care-step[data-step="8"] .care-foot .care-hint { grid-column: 2; grid-row: 2; justify-self: end; }
+}

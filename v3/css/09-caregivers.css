@@ -61,3 +61,55 @@ html.s09-lb-lock, html.s09-lb-lock body { overflow: hidden; }
 .v3 .fit-on .s09-trust-item { padding: 0; border-left: 0; border-top: 1px solid rgba(255, 255, 255, .14); }
 .v3 .fit-on .s09-trust-item:first-child { border-top: 0; }
 .v3 .fit-on .s09-trust-item p { width: auto !important; }
+
+/* ---------- Tablet and mobile ----------
+   The poster keeps 16:9 and its overlays keep their real sizes: they are pinned to the corners and the centre instead of to 1280x720 coordinates. */
+@media (max-width: 1023px) {
+  .v3 .s09-frame { align-items: stretch; gap: 32px; padding: 64px var(--pad); }
+  .v3 .s09-glow--accent { left: 0; width: 100%; }
+  .v3 .s09-header { flex-direction: column; align-items: flex-start; gap: 24px; width: 100%; }
+  .v3 .s09-h2 { font-size: 42px; line-height: 50px; letter-spacing: -.42px; white-space: normal; }
+  .v3 .s09-lead { width: auto; max-width: 520px; }
+  .v3 .s09-video { width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 28px; }
+  .v3 .s09-play { border-radius: 27px; }
+  .v3 .s09-ring--lg { left: calc(50% - 90px); top: calc(50% - 90px); width: 180px; height: 180px; }
+  .v3 .s09-ring--sm { left: calc(50% - 67px); top: calc(50% - 67px); width: 134px; height: 134px; }
+  .v3 .s09-playbtn { left: calc(50% - 46px); top: calc(50% - 46px); width: 92px; height: 92px; border-radius: 46px; }
+  .v3 .s09-playbtn img { width: 30px; height: auto; }
+  .v3 .s09-chip { left: auto; top: auto; right: 24px; bottom: 24px; }
+  .v3 .s09-caption { left: 28px; top: auto; bottom: 24px; }
+  .v3 .s09-caption-title { font-size: 24px; line-height: 30px; }
+  .v3 .s09-caption-sub { font-size: 16px; line-height: 24px; }
+  .v3 .s09-badge { left: auto; right: 24px; top: 24px; padding: 12px 18px 12px 12px; border-radius: 18px; }
+  .v3 .s09-badge-title { font-size: 16px; line-height: 24px; }
+  .v3 .s09-trust { width: 100%; flex-wrap: wrap; row-gap: 24px; }
+  .v3 .s09-trust-item { flex: none; width: 50%; min-width: 0; }
+  .v3 .s09-trust-item:nth-child(odd) { padding-left: 0; border-left: 0; }
+  .v3 .s09-trust-item p { width: auto !important; }
+}
+@media (max-width: 767px) {
+  .v3 .s09-frame { gap: 28px; padding: 48px var(--pad); }
+  .v3 .s09-h2 { font-size: 32px; line-height: 38px; letter-spacing: -.32px; }
+  .v3 .s09-header .btn { align-self: stretch; }
+  /* Taller poster so the badge, play button and caption each get their own band */
+  .v3 .s09-video { aspect-ratio: 5 / 6; border-radius: 24px; }
+  .v3 .s09-play { border-radius: 23px; }
+  .v3 .s09-ring--lg { left: calc(50% - 70px); top: calc(46% - 70px); width: 140px; height: 140px; }
+  .v3 .s09-ring--sm { left: calc(50% - 52px); top: calc(46% - 52px); width: 104px; height: 104px; }
+  .v3 .s09-playbtn { left: calc(50% - 36px); top: calc(46% - 36px); width: 72px; height: 72px; padding-left: 4px; }
+  .v3 .s09-playbtn img { width: 24px; }
+  .v3 .s09-badge { left: 14px; right: auto; top: 14px; gap: 10px; padding: 10px 14px 10px 10px; border-radius: 16px; }
+  .v3 .s09-badge-ico { zoom: .8; }
+  .v3 .s09-badge-title { font-size: 15px; line-height: 20px; }
+  .v3 .s09-badge-sub { font-size: 12px; line-height: 16px; }
+  .v3 .s09-chip { right: auto; left: 18px; bottom: 16px; gap: 8px; padding: 7px 14px 7px 10px; font-size: 14px; line-height: 20px; }
+  .v3 .s09-caption { left: 20px; right: 20px; bottom: 66px; gap: 2px; white-space: normal; }
+  .v3 .s09-caption-title { font-size: 22px; line-height: 28px; }
+  .v3 .s09-caption-sub { font-size: 15px; line-height: 22px; }
+  .v3 .s09-trust { flex-direction: column; flex-wrap: nowrap; row-gap: 0; }
+  .v3 .s09-trust-item { width: 100%; padding: 16px 0; border-left: 0; border-top: 1px solid rgba(255, 255, 255, .14); }
+  .v3 .s09-trust-item:first-child { padding-top: 0; border-top: 0; }
+  .v3 .s09-trust-item:last-child { padding-bottom: 0; }
+  .s09-lb { padding: 72px 12px; }
+  .s09-lb-frame { border-radius: 14px; }
+}

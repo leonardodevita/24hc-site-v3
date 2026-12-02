@@ -14,3 +14,19 @@
 .why09-checks { display: flex; flex-direction: column; align-items: flex-start; gap: 20px; }
 .why09-checks li { display: flex; align-items: center; gap: 12px; font: 400 18px/28px var(--sans); color: var(--navy); white-space: nowrap; }
 .why09-ck { flex: none; display: flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 999px; background: var(--success-soft); }
+
+/* ---------- Tablet and mobile ---------- */
+@media (max-width: 1023px) {
+  .why09-in { flex-direction: column; gap: 48px; padding: 64px var(--pad); }
+  .why09-glow { left: auto; right: -300px; }
+  .why09-copy { order: -1; width: 100%; }
+  .why09-h2, .why09-lead { width: auto; }
+  .why09-checks li { align-items: flex-start; white-space: normal; }
+  .why09-card { width: 100%; max-width: 520px; }
+}
+@media (max-width: 767px) {
+  .why09-in { gap: 40px; padding: 48px var(--pad); }
+  .why09-checks { gap: 16px; }
+  .why09-card { padding: 32px 24px; }
+  .why09-title { width: auto; font-size: 26px; line-height: 32px; }
+}

@@ -84,3 +84,49 @@
 .v3 .art04-card-btn { width: 100%; }
 .art04-card-call { font: 600 15px/20px var(--sans); color: var(--primary); text-align: center; }
 .art04-card-call:hover { text-decoration: underline; }
+
+/* ---------- Tablet and mobile: one reading column, table of contents above the article, care card after it ---------- */
+@media (max-width: 1023px) {
+  .art04-frame { flex-direction: column; align-items: center; justify-content: flex-start; gap: 40px; padding: 32px var(--pad) 64px; }
+  .art04-article { order: 1; width: 100%; max-width: 620px; }
+  .art04-article [id] { scroll-margin-top: 100px; }
+  .art04-side { display: contents; }
+  .art04-toc { order: 0; width: 100%; max-width: 620px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto repeat(3, auto); grid-auto-flow: column; gap: 4px 16px; }
+  .art04-toc-k { grid-column: 1 / -1; }
+  .art04-toc-a { padding-top: 11px; padding-bottom: 11px; white-space: normal; }
+  .art04-card { order: 2; width: 100%; max-width: 620px; }
+  .art04-cta { gap: 24px; padding: 32px; }
+  .art04-cta-k { white-space: normal; }
+  .art04-figure img { height: auto; aspect-ratio: 640 / 360; }
+  .art04-sources { white-space: normal; }
+  .art04-sources a { overflow-wrap: anywhere; }
+  .art04-card-call { padding: 12px 0; margin: -12px 0; }
+  .art04-cta-call { padding: 12px 0; margin: -12px 0; }
+}
+@media (max-width: 767px) {
+  .art04-frame { gap: 32px; padding: 24px var(--pad) 48px; }
+  .art04-article { gap: 20px; }
+  .art04-article > .art04-sp { margin-top: 20px; }
+  .art04-article > .art04-sp2 { margin-top: 28px; }
+  .art04-toc { display: flex; padding: 20px 16px 12px 20px; }
+  .art04-take { padding: 24px 20px; }
+  .art04-lead { font-size: 18px; line-height: 30px; }
+  .v3 .art04-h2 { font-size: 28px; line-height: 36px; letter-spacing: -.4px; }
+  .art04-p, .art04-bullets li, .art04-step-p { font-size: 17px; line-height: 28px; }
+  .art04-bullets li { gap: 12px; padding-left: 0; }
+  .art04-cta { flex-direction: column; align-items: stretch; padding: 28px 24px; border-radius: 20px; }
+  .art04-cta-txt { flex: none; }
+  .v3 .art04-cta-t { font-size: 26px; line-height: 34px; }
+  .art04-cta-actions { align-items: stretch; }
+  .v3 .art04-cta-actions .btn { justify-content: space-between; }
+  .art04-cta-call { text-align: center; }
+  .art04-callout { gap: 12px; padding: 20px; }
+  .art04-figure img { aspect-ratio: 350 / 230; border-radius: 16px; }
+  .art04-faq-btn { gap: 12px; padding: 18px 20px; font-size: 17px; }
+  .art04-faq-a { padding: 0 20px 18px; }
+  .art04-author { flex-direction: column; gap: 16px; padding: 24px 20px; }
+  .v3 .art04-author-n { white-space: normal; }
+  .art04-author-link { min-height: 44px; }
+  .art04-card { padding: 24px 20px; }
+  .art04-card-checks li { white-space: normal; }
+}

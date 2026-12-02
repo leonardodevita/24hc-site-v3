@@ -56,3 +56,39 @@ select.svc03-input:invalid { color: var(--muted); }
   .svc03-photo { height: 160px; }
   .svc03-photo.is-off { display: none; }
 }
+
+/* ---------- Tablet and mobile: copy above, form card below (full width up to its 576px desktop size) ---------- */
+@media (max-width: 1023px) {
+  .svc03-frame { flex-direction: column; align-items: stretch; gap: 48px; padding: 24px var(--pad) 64px; }
+  .svc03-glow { left: auto; right: -260px; }
+  .svc03-copy { width: 100%; }
+  .svc03-crumb { flex-wrap: wrap; white-space: normal; }
+  .svc03-crumb ol { flex-wrap: wrap; row-gap: 0; }
+  .svc03-crumb a, .svc03-crumb [aria-current] { padding: 12px 0; }
+  .v3 .svc03-h1 { width: auto !important; font-size: 44px; line-height: 52px; letter-spacing: -.44px; }
+  .svc03-sub, .svc03-body { width: auto !important; max-width: 620px; }
+  .svc03-assure { flex-wrap: wrap; gap: 12px 20px; }
+  .svc03-ratings { flex-wrap: wrap; gap: 16px 30px; }
+  .svc03-card { flex: none; align-self: center; width: 100%; max-width: 576px; }
+  .svc03-photo { width: 100%; }
+  .svc03-form-p { width: auto !important; text-align: center; }
+  .svc03-fine { white-space: normal; text-align: left; }
+}
+@media (max-width: 767px) {
+  .svc03-frame { gap: 40px; padding: 12px var(--pad) 48px; }
+  .svc03-copy { gap: 20px; }
+  .v3 .svc03-h1 { font-size: 34px; line-height: 40px; letter-spacing: -.34px; }
+  .svc03-sub { font-size: 18px; line-height: 28px; }
+  .svc03-body { font-size: 16px; line-height: 26px; }
+  .svc03-assure { flex-direction: column; align-items: flex-start; gap: 10px; }
+  .svc03-ratings { gap: 12px 20px; }
+  .svc03-card { border-radius: 24px; }
+  .svc03-photo { height: 180px; }
+  .svc03-form { padding: 24px 20px; }
+  .v3 .svc03-form-h { font-size: 24px; line-height: 30px; }
+  .svc03-row { flex-direction: column; gap: 16px; }
+  .svc03-row > .svc03-field { flex: none; }
+  .svc03-input { height: 52px; font-size: 16px; line-height: 24px; }
+  .svc03-fine { align-items: flex-start; font-size: 13px; }
+  .svc03-fine img { margin-top: 3px; }
+}

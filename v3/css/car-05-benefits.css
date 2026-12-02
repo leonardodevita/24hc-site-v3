@@ -16,3 +16,28 @@
 .car05-w2-ico { flex: none; display: flex; align-items: center; justify-content: center; width: 56px; height: 56px; border-radius: 999px; background: var(--accent); }
 .v3 .car05-w2-h { width: 288px; font-size: 30px; line-height: 38px; color: #fff; }
 .car05-w2-p { width: 303px; font: 400 18px/28px var(--sans); color: #fff; }
+
+/* ---------- Tablet and mobile ---------- */
+@media (max-width: 1023px) {
+  .car05-in { gap: 40px; padding: 64px var(--pad); }
+  .car05-glow { left: auto; right: -300px; }
+  .car05-top { gap: 24px; width: 100%; }
+  .car05-head { flex: 1 1 0; min-width: 0; }
+  .car05-h2 { width: auto; }
+  .car05-lead { width: auto; max-width: 420px; }
+  .car05-row { flex-direction: column; gap: 20px; width: 100%; }
+  .car05-grid { gap: 20px; width: 100%; align-items: stretch; }
+  .car05-card { width: calc(50% - 10px); height: auto; padding: 28px; }
+  .car05-w2 { width: 100%; }
+  .v3 .car05-w2-h, .car05-w2-p { width: auto; }
+}
+@media (max-width: 767px) {
+  .car05-in { gap: 32px; padding: 48px var(--pad); }
+  .car05-top { flex-direction: column; align-items: flex-start; }
+  .car05-head { flex: none; width: 100%; }
+  .car05-lead { max-width: none; }
+  .car05-row, .car05-grid { gap: 16px; }
+  .car05-card { width: 100%; padding: 24px; }
+  .car05-w2 { padding: 28px 24px; }
+  .v3 .car05-w2-h { font-size: 26px; line-height: 34px; }
+}

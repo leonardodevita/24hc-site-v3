@@ -33,3 +33,25 @@
 .car11-done { display: flex; align-items: flex-start; gap: 12px; width: 100%; padding: 20px; border-radius: 16px; background: var(--success-soft); outline: 0; }
 .car11-done-ico { flex: none; display: flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 999px; background: #fff; }
 .car11-done p { font: 700 18px/28px var(--sans); color: var(--navy); }
+
+/* ---------- Tablet and mobile ---------- */
+@media (max-width: 1023px) {
+  .car11-in { flex-direction: column; align-items: stretch; gap: 48px; padding: 64px var(--pad); }
+  .car11-glow--indigo { left: auto; right: -380px; }
+  .car11-copy { width: 100%; }
+  .v3 .car11-h2, .v3 .car11-lead { width: auto; }
+  /* why-00-shared.css loads after this file and would win on colour */
+  .v3 .car11 .car11-eyebrow { color: var(--accent-soft); }
+  .v3 .car11 .car11-lead { color: #fff; }
+  .car11-card { width: 100%; }
+}
+@media (max-width: 767px) {
+  .car11-in { gap: 40px; padding: 48px var(--pad); }
+  .car11-card { padding: 24px 20px; border-radius: 20px; }
+  .car11-t { font-size: 26px; line-height: 32px; white-space: normal; }
+  /* One field per line, full width; inputs stay at 18px so iOS does not zoom on focus */
+  .car11-row { flex-direction: column; gap: 16px; }
+  .car11-field { flex: none; width: 100%; }
+  .car11-fine { align-items: flex-start; white-space: normal; }
+  .car11-fine img { margin-top: 2px; }
+}

@@ -23,3 +23,27 @@
 .why12-read { font: 700 15px/20px var(--sans); color: #35377b; white-space: nowrap; }
 .why12-meta img { flex: none; width: 18px; height: 18px; transition: transform .2s ease-out; }
 .why12-card:hover .why12-meta img { transform: translateX(3px); }
+
+/* ---------- Tablet and mobile ---------- */
+@media (max-width: 1023px) {
+  .why12-in { gap: 40px; padding: 64px var(--pad); }
+  .why12-row { gap: 24px; width: 100%; }
+  .why12-head { flex: 1 1 0; min-width: 0; }
+  .why12-h2 { width: auto; }
+  .why12-lead { white-space: normal; }
+  /* Articles become horizontal cards: image on the left, text on the right */
+  .why12-articles { flex-direction: column; gap: 20px; }
+  .why12-card { flex: none; flex-direction: row; align-items: stretch; width: 100%; height: auto; }
+  .why12-img { width: 38%; height: auto; min-height: 220px; }
+  .why12-card .why12-body { flex: 1 1 0; min-width: 0; width: auto; justify-content: center; }
+}
+@media (max-width: 767px) {
+  .why12-in { gap: 32px; padding: 48px var(--pad); }
+  .why12-row { flex-direction: column; align-items: flex-start; }
+  .why12-head { flex: none; width: 100%; }
+  .why12-articles { gap: 16px; }
+  .why12-card { flex-direction: column; }
+  .why12-img { width: 100%; height: 200px; min-height: 0; }
+  .why12-card .why12-body { flex: none; width: 100%; padding: 20px 20px 24px; }
+  .why12-tag { white-space: normal; }
+}

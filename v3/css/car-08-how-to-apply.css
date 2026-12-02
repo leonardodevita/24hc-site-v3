@@ -10,3 +10,18 @@
 .car08-tx { flex: 1 0 0; min-width: 1px; display: flex; flex-direction: column; gap: 6px; }
 .car08-tx h3 { font: 700 22px/30px var(--sans); color: var(--navy); }
 .car08-tx p { font: 400 16px/24px var(--sans); color: var(--body); }
+
+/* ---------- Tablet and mobile ---------- */
+@media (max-width: 1023px) {
+  .car08-in { flex-direction: column; align-items: stretch; gap: 40px; padding: 64px var(--pad); }
+  .car08-intro, .car08-head { width: 100%; }
+  .car08-steps { flex: none; }
+}
+@media (max-width: 767px) {
+  .car08-in { gap: 32px; padding: 48px var(--pad); }
+  .car08-intro { gap: 24px; }
+  .car08-steps { gap: 12px; }
+  .car08-steps li { gap: 16px; padding: 20px; }
+  .car08-n { width: 44px; height: 44px; font-size: 20px; }
+  .car08-tx h3 { font-size: 20px; line-height: 28px; }
+}

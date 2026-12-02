@@ -39,3 +39,38 @@
 .s14 .s14-sign-name { font-style: italic; font-size: 26px; line-height: 34px; color: #fff; }
 .s14 .s14-sign-role { font: 500 14px/20px var(--sans); color: rgba(255, 255, 255, .72); }
 .s14 .s14-actions { display: flex; align-items: center; gap: 16px; }
+
+/* ---------- Tablet and mobile ---------- */
+@media (max-width: 1023px) {
+  .s14 .s14-frame { flex-direction: column; align-items: flex-start; gap: 48px; padding: 64px var(--pad); }
+  .s14 .s14-glow--indigo { left: auto; right: -340px; }
+  .s14 .s14-quote { left: auto; right: 24px; top: auto; bottom: -120px; }
+  .s14 .s14-video { max-width: 100%; }
+  .s14 .s14-copy { flex: none; min-width: 0; width: 100%; }
+  .s14 .s14-h2 { width: auto; font-size: 42px; line-height: 50px; letter-spacing: -.42px; }
+  .s14 .s14-sub { width: auto; max-width: 600px; }
+  .s14 .s14-actions { flex-wrap: wrap; }
+}
+@media (max-width: 767px) {
+  .s14 .s14-frame { gap: 36px; padding: 48px var(--pad); }
+  /* Same stacked cards, sized from the column instead of 560x600; overlays pinned to the card's bottom edge */
+  .s14 .s14-video { width: 100%; height: auto; aspect-ratio: 1 / 1.08; }
+  .s14 .s14-panel { top: 28px; width: calc(100% - 36px); height: calc(100% - 28px); border-radius: 28px; }
+  .s14 .s14-card { left: 20px; width: calc(100% - 36px); height: calc(100% - 28px); border-radius: 28px; }
+  .s14 .s14-rings { left: 4px; top: auto; bottom: 4px; width: 96px; height: 96px; }
+  .s14 .s14-ring { width: 100%; height: 100%; }
+  .s14 .s14-play { left: 20px; top: auto; bottom: 20px; width: 64px; height: 64px; }
+  .s14 .s14-play img { width: 22px; height: auto; }
+  .s14 .s14-play::after { left: -20px; top: auto; bottom: -20px; width: 100vw; height: 100vh; border-radius: 0; }
+  .s14 .s14-caption { left: 98px; right: 12px; top: auto; bottom: 28px; white-space: normal; }
+  .s14 .s14-caption-title { font-size: 17px; line-height: 24px; }
+  .s14 .s14-badge { left: auto; right: 0; top: 44px; padding: 12px 16px; border-radius: 16px; }
+  .s14 .s14-badge-fig { font-size: 24px; line-height: 30px; }
+  .s14 .s14-badge-label { font-size: 13px; line-height: 18px; }
+  .s14 .s14-copy { gap: 24px; }
+  .s14 .s14-heading { gap: 16px; }
+  .s14 .s14-h2 { font-size: 32px; line-height: 38px; letter-spacing: -.32px; }
+  .s14 .s14-sub { font-size: 18px; line-height: 28px; }
+  .s14 .s14-sign-copy { white-space: normal; }
+  .s14 .s14-actions { flex-direction: column; align-items: stretch; width: 100%; gap: 12px; }
+}

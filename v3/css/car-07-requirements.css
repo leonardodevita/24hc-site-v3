@@ -11,3 +11,19 @@
 .car07-list li { display: flex; align-items: flex-start; gap: 12px; font: 400 18px/28px var(--sans); color: var(--navy); }
 .car07-list li + li { margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--border); }
 .car07-ck { flex: none; display: flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 999px; background: var(--success-soft); }
+
+/* ---------- Tablet and mobile ---------- */
+@media (max-width: 1023px) {
+  .car07-in { flex-direction: column; align-items: stretch; gap: 40px; padding: 64px var(--pad); }
+  .car07-glow { left: auto; right: -300px; }
+  .car07-copy { width: 100%; }
+  .car07-h2, .car07-lead { width: auto; }
+  .car07-card { flex: none; }
+  .car07-t { white-space: normal; }
+}
+@media (max-width: 767px) {
+  .car07-in { gap: 32px; padding: 48px var(--pad); }
+  .car07-card { padding: 28px 24px; border-radius: 20px; }
+  .car07-t { font-size: 24px; line-height: 30px; }
+  .car07-list li + li { margin-top: 16px; padding-top: 16px; }
+}

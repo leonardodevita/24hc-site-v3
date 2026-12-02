@@ -12,3 +12,14 @@
 .why00-glow { position: absolute; width: 560px; height: 420px; border-radius: 50%; filter: blur(100px); pointer-events: none; }
 .why00-glow--peach { background: rgba(255, 233, 204, .55); }
 .why00-glow--lavender { background: rgba(231, 231, 243, .55); }
+
+/* ---------- Tablet and mobile ---------- */
+@media (max-width: 1023px) {
+  .v3 .why00-eyebrow { white-space: normal; }
+  .v3 .why00-h2 { font-size: 34px; line-height: 42px; letter-spacing: -.34px; }
+}
+@media (max-width: 767px) {
+  .v3 .why00-eyebrow--pill { padding: 6px 14px 6px 10px; font-size: 12px; letter-spacing: .72px; }
+  .v3 .why00-h2 { font-size: 28px; line-height: 36px; letter-spacing: -.28px; }
+  .v3 .why00-lead { font-size: 18px; line-height: 28px; }
+}

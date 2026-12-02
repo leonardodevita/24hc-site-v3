@@ -13,3 +13,25 @@
 .loc08-step-txt { flex: 1 0 0; min-width: 1px; display: flex; flex-direction: column; gap: 6px; }
 .loc08-t { font: 700 20px/28px var(--sans); color: var(--navy); }
 .loc08-d { font: 400 16px/24px var(--sans); color: var(--body); }
+
+/* ---------- Tablet and mobile ---------- */
+@media (max-width: 1023px) {
+  .loc08-frame { flex-direction: column; align-items: stretch; gap: 40px; padding: 64px var(--pad); }
+  .loc08-intro, .loc08-head { width: auto; }
+  .loc08-eyebrow { white-space: normal; }
+  .v3 .loc08-h2 { width: auto; font-size: 34px; line-height: 42px; letter-spacing: -.34px; }
+  .loc08-sub { width: auto; max-width: 560px; }
+  .loc08-ctas { flex-wrap: wrap; }
+  .loc08-steps { flex: none; }
+}
+@media (max-width: 767px) {
+  .loc08-frame { gap: 32px; padding: 48px var(--pad); }
+  .loc08-intro { gap: 24px; }
+  .v3 .loc08-h2 { font-size: 28px; line-height: 36px; letter-spacing: -.28px; }
+  .loc08-sub { font-size: 18px; line-height: 28px; }
+  .loc08-ctas { flex-direction: column; align-items: stretch; align-self: stretch; gap: 12px; }
+  .loc08-steps { gap: 12px; }
+  .loc08-step { gap: 16px; padding: 20px; }
+  .v3 .loc08-num { width: 48px; height: 48px; border-width: 5px; font-size: 20px; }
+  .loc08-t { font-size: 18px; line-height: 26px; }
+}

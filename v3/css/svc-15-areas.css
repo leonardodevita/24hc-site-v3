@@ -13,3 +13,19 @@
 /* Pages whose link label is longer than the frame's ("Home Care in <city>") use three columns so no label is cut. */
 .svc15-links--wide li { width: calc((100% - 24px) / 3); }
 .svc15-links--wide a { width: 100%; }
+
+/* ---------- Tablet and mobile ---------- */
+@media (max-width: 1023px) {
+  .svc15-frame { gap: 40px; padding: 64px var(--pad); }
+  .svc15-sub { width: auto; }
+  .svc15 .svc00-glow--indigo { left: auto !important; right: -420px; }
+  .svc15-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .svc15-links li, .svc15-links--wide li, .svc15-links a { width: auto; }
+  .svc15-links a { height: 100%; min-height: 52px; white-space: normal; }
+}
+@media (max-width: 767px) {
+  .svc15-frame { gap: 32px; padding: 48px var(--pad); }
+  .svc15-sub { font-size: 18px; line-height: 28px; }
+  .svc15-links { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .svc15-links a { font-size: 17px; }
+}

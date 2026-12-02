@@ -25,3 +25,27 @@
 .s04-label { font: 700 20px/28px var(--sans); color: var(--body); }
 .s04-num--star { position: relative; }
 .s04-star { position: absolute; left: 109px; top: -1px; width: 74px; height: 74px; }
+
+/* ---------- Tablet and mobile ---------- */
+@media (max-width: 1023px) {
+  .s04-frame { flex-direction: column; align-items: stretch; gap: 48px; padding: 64px var(--pad); }
+  .s04-glow--indigo { left: auto; right: -300px; }
+  .s04-intro { width: 100%; gap: 32px; }
+  .v3 .s04-title { width: auto; max-width: 560px; font-size: 42px; line-height: 50px; letter-spacing: -.42px; }
+  .s04-badges { flex-direction: row; flex-wrap: wrap; gap: 20px 40px; }
+  .s04-ctas { flex-wrap: wrap; }
+  .s04-stats { width: 100%; }
+  .s04-stat { width: calc(50% - 8px); height: 200px; }
+}
+@media (max-width: 767px) {
+  .s04-frame { gap: 40px; padding: 48px var(--pad); }
+  .v3 .s04-title { font-size: 32px; line-height: 38px; letter-spacing: -.32px; }
+  .s04-badges { flex-direction: column; gap: 16px; }
+  .s04-badge-copy { white-space: normal; }
+  .s04-ctas { flex-direction: column; align-items: stretch; width: 100%; gap: 12px; }
+  .s04-stats { gap: 12px; white-space: normal; }
+  .s04-stat { width: calc(50% - 6px); height: auto; min-height: 132px; gap: 16px; padding: 20px 16px; border-radius: 20px; }
+  .v3 .s04-num { font-size: 34px; line-height: 40px; letter-spacing: -.68px; white-space: nowrap; }
+  .s04-star { left: 1.514em; top: 0; width: 1.028em; height: 1.028em; }
+  .s04-label { font-size: 15px; line-height: 20px; }
+}

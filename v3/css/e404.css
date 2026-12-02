@@ -3,4 +3,5 @@
 .e404-h1 { font-size: 52px; line-height: 60px; letter-spacing: -1.04px; }
 .e404-sub { font: 400 20px/32px var(--sans); }
 .e404-ctas { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; }
-@media (max-width: 767px) { .e404-in { padding: 72px var(--pad) 96px; } .e404-h1 { font-size: 36px; line-height: 42px; } }
+@media (max-width: 1023px) { .e404-in { padding: 96px var(--pad) 120px; } .e404-h1 { font-size: 44px; line-height: 52px; letter-spacing: -.88px; } }
+@media (max-width: 767px) { .e404-in { gap: 20px; padding: 72px var(--pad) 96px; } .e404-h1 { font-size: 34px; line-height: 40px; letter-spacing: -.68px; } .e404-sub { font-size: 18px; line-height: 28px; } .e404-ctas { flex-direction: column; align-items: stretch; width: 100%; max-width: 340px; gap: 12px; } }

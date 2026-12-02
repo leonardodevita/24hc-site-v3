@@ -25,3 +25,23 @@
 .svc13-panel-in { min-height: 0; overflow: hidden; }
 .svc13-a { width: 100%; padding-top: 12px; font: 400 18px/28px var(--sans); color: var(--body); }
 html:not(.js) .svc13-panel { grid-template-rows: 1fr; visibility: visible; }
+
+/* ---------- Tablet and mobile ---------- */
+@media (max-width: 1023px) {
+  .svc13-frame { flex-direction: column; align-items: stretch; gap: 40px; padding: 64px var(--pad); }
+  .svc13-left { width: 100%; }
+  .v3 .svc13-h2, .svc13-sub { max-width: none; }
+  .svc13-sub { width: auto !important; }
+  .svc13-help-p { width: auto; }
+  .svc13-acc { flex: none; }
+  .svc13-btn { min-height: 44px; }
+}
+@media (max-width: 767px) {
+  .svc13-frame { gap: 32px; padding: 48px var(--pad); }
+  .svc13-help { padding: 24px; }
+  .svc13-help-h { white-space: normal; }
+  .svc13-acc { padding: 8px 20px; }
+  .svc13-item { padding: 14px 0; }
+  .svc13-qt { font-size: 17px; }
+  .svc13-a { font-size: 16px; line-height: 26px; }
+}

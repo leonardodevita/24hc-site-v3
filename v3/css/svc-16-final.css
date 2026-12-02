@@ -18,3 +18,23 @@
 .svc16-text--sm { width: 500px; font: 400 16px/24px var(--sans); color: rgba(255, 255, 255, .86); opacity: 1; }
 .v3 .svc16-phone { font-size: 44px; line-height: 52px; letter-spacing: -.66px; color: var(--accent); white-space: nowrap; }
 .svc16-note { font: 500 14px/20px var(--sans); color: var(--muted); text-align: center; }
+
+/* ---------- Tablet and mobile ---------- */
+@media (max-width: 1023px) {
+  .svc16-frame { gap: 40px; padding: 64px var(--pad); }
+  .svc16-head { width: 100%; }
+  .v3 .svc16-h2 { width: auto !important; font-size: 42px; line-height: 50px; letter-spacing: -.42px; }
+  .svc16-paths { flex-direction: column; width: 100%; max-width: 588px; }
+  .svc16-path { width: 100%; }
+  .svc16-text, .svc16-text--sm { width: auto; }
+}
+@media (max-width: 767px) {
+  .svc16-frame { gap: 32px; padding: 48px var(--pad); }
+  .v3 .svc16-h2 { font-size: 32px; line-height: 40px; letter-spacing: -.32px; }
+  .svc16-lead { font-size: 18px; line-height: 28px; }
+  .svc16-paths { gap: 16px; }
+  .svc16-path { padding: 28px 24px; border-radius: 24px; }
+  .svc16-path .svc16-bg { border-radius: 24px; }
+  .v3 .svc16-title { font-size: 26px; line-height: 34px; white-space: normal; }
+  .v3 .svc16-phone { font-size: 36px; line-height: 44px; letter-spacing: -.54px; }
+}

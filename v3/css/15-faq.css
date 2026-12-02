@@ -29,3 +29,33 @@
 .s15 .s15-panel-in { min-height: 0; overflow: hidden; }
 .s15 .s15-a { width: 506px; padding-top: 12px; font: 400 18px/28px var(--sans); color: var(--body); }
 html:not(.js) .s15 .s15-panel { grid-template-rows: 1fr; visibility: visible; }
+
+/* ---------- Tablet and mobile ---------- */
+@media (max-width: 1023px) {
+  .s15 .s15-frame { flex-direction: column; align-items: stretch; gap: 40px; padding: 64px var(--pad); }
+  .s15 .s15-intro { flex-direction: row; align-items: flex-end; justify-content: space-between; gap: 32px; width: 100%; }
+  .s15 .s15-head { flex: 1 1 0; min-width: 0; width: auto; }
+  .s15 .s15-h2 { width: auto; font-size: 42px; line-height: 50px; letter-spacing: -.42px; }
+  .s15 .s15-sub { width: auto; max-width: 337px; }
+  .s15 .s15-help { flex: none; width: 340px; padding: 28px; }
+  .s15 .s15-help-h { font-size: 26px; line-height: 32px; }
+  .s15 .s15-help-p { width: auto; }
+  .s15 .s15-acc { flex: none; min-width: 0; padding: 12px 32px 20px; }
+  .s15 .s15-item { padding: 14px 0; }
+  .s15 .s15-btn { gap: 16px; min-height: 44px; }
+  .s15 .s15-a { width: auto; max-width: 560px; padding-bottom: 8px; }
+}
+@media (max-width: 767px) {
+  .s15 .s15-frame { gap: 28px; padding: 48px var(--pad); }
+  /* Heading, questions, then the "Still have questions?" card */
+  .s15 .s15-intro { display: contents; }
+  .s15 .s15-head { position: relative; flex: none; order: 1; gap: 16px; }
+  .s15 .s15-acc { order: 2; padding: 4px 20px 12px; border-radius: 24px; }
+  .s15 .s15-help { position: relative; order: 3; width: 100%; padding: 28px 24px; }
+  .s15 .s15-h2 { font-size: 32px; line-height: 38px; letter-spacing: -.32px; }
+  .s15 .s15-sub { max-width: none; font-size: 18px; line-height: 28px; }
+  .s15 .s15-group { padding-top: 24px; white-space: normal; }
+  .s15 .s15-qt { font-size: 18px; line-height: 26px; }
+  .s15 .s15-a { font-size: 17px; line-height: 26px; }
+  .s15 .s15-phone { min-height: 44px; }
+}

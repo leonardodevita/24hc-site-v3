@@ -29,3 +29,30 @@
 .svc10-checks { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
 .svc10-checks li { display: flex; align-items: center; gap: 10px; font: 400 16px/24px var(--sans); color: var(--navy); }
 .svc10-checks i { flex: none; display: flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 11px; background: var(--success-soft); }
+
+/* ---------- Tablet and mobile ---------- */
+@media (max-width: 1023px) {
+  .svc10-frame { padding: 64px var(--pad); }
+  .svc10-sub { width: auto; }
+  .svc10-row { flex-direction: column; align-items: stretch; gap: 48px; }
+  .svc10-main { width: 100%; }
+  .svc10-factors { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .svc10-ctas { flex-wrap: wrap; }
+  .svc10-profile { align-self: center; width: 100%; max-width: 520px; }
+  .svc10-tags { flex-wrap: wrap; justify-content: center; }
+  .svc10-bar span { width: 90%; }
+}
+@media (max-width: 767px) {
+  .svc10-frame { padding: 48px var(--pad); }
+  .svc10-sub { font-size: 18px; line-height: 28px; }
+  .svc10-row { gap: 40px; }
+  .svc10-factors { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .svc10-ctas { flex-direction: column; align-items: stretch; width: 100%; gap: 12px; }
+  .svc10-profile { padding: 28px 20px; }
+  .svc10-who { white-space: normal; }
+  .v3 .svc10-name { font-size: 26px; line-height: 34px; }
+  .svc10-fit { padding: 16px; }
+  .svc10-fit-top { flex-wrap: wrap; gap: 4px 12px; white-space: normal; }
+  .svc10-checks li { align-items: flex-start; }
+  .svc10-checks i { margin-top: 1px; }
+}

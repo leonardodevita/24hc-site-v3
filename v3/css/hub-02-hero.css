@@ -4,3 +4,17 @@
 .hub02-head { flex: 1 0 0; min-width: 1px; display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; color: #fff; }
 .v3 .hub02-h1 { align-self: stretch; font-size: 52px; line-height: 60px; letter-spacing: -.52px; color: #fff; }
 .hub02-sub { width: 653px; font: 400 20px/32px var(--sans); }
+
+/* ---------- Tablet and mobile ---------- */
+@media (max-width: 1023px) {
+  .hub02 { margin-top: -80px; }
+  .hub02-in { height: auto; padding: 136px var(--pad) 64px; }
+  .v3 .hub02-h1 { font-size: 44px; line-height: 52px; letter-spacing: -.44px; }
+  .hub02-sub { width: auto; max-width: 653px; }
+}
+@media (max-width: 767px) {
+  .hub02 { margin-top: -72px; }
+  .hub02-in { padding: 112px var(--pad) 48px; }
+  .v3 .hub02-h1 { font-size: 34px; line-height: 40px; letter-spacing: -.34px; }
+  .hub02-sub { font-size: 18px; line-height: 28px; }
+}

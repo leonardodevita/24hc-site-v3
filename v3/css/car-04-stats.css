@@ -6,3 +6,18 @@
 .car04-stat + .car04-stat::before { content: ''; position: absolute; left: -34px; top: 13px; width: 1px; height: 64px; background: var(--border); }
 .v3 .car04-n { font-size: 52px; line-height: 58px; color: var(--primary); }
 .car04-l { font: 700 18px/28px var(--sans); color: var(--navy); }
+
+/* ---------- Tablet and mobile ---------- */
+@media (max-width: 1023px) {
+  .car04-in { display: grid; grid-template-columns: 1fr 1fr; gap: 40px 0; padding: 64px var(--pad); }
+  .car04-stat { width: auto; padding: 0 16px; }
+  .car04-stat + .car04-stat::before { display: none; }
+  .car04-stat:nth-child(even)::before { display: block; left: 0; }
+}
+@media (max-width: 767px) {
+  .car04-in { gap: 32px 0; padding: 48px var(--pad); }
+  .car04-stat { padding: 0 8px; }
+  .v3 .car04-n { font-size: 40px; line-height: 46px; }
+  .car04-l { font-size: 16px; line-height: 24px; }
+  .car04-stat:nth-child(even)::before { top: 8px; }
+}

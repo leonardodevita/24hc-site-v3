@@ -6,3 +6,15 @@
 .car12-tx { flex: 1 0 0; min-width: 1px; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
 .car12-tx h2 { font: 700 18px/28px var(--sans); color: var(--navy); white-space: nowrap; }
 .car12-tx p { width: 1118px; font: 400 16px/24px var(--sans); color: var(--body); }
+
+/* ---------- Tablet and mobile ---------- */
+@media (max-width: 1023px) {
+  .car12-in { padding: 64px var(--pad); }
+  .car12-card { width: 100%; }
+  .car12-tx h2 { white-space: normal; }
+  .car12-tx p { width: auto; }
+}
+@media (max-width: 767px) {
+  .car12-in { padding: 48px var(--pad); }
+  .car12-card { flex-direction: column; gap: 12px; padding: 20px; }
+}

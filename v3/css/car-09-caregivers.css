@@ -2,3 +2,12 @@
 .car09 .why10-glow--accent { top: 542px; }
 .v3 .car09 .why10-lead { width: 520px; }
 .car09 .why10-card--a { align-self: flex-start; }
+
+/* ---------- Tablet and mobile ---------- */
+@media (max-width: 1023px) {
+  .car09 .why10-glow--accent { top: auto; }
+  .v3 .car09 .why10-lead { width: auto; }
+}
+@media (max-width: 767px) {
+  .car09 .why10-card--a { align-self: stretch; }
+}

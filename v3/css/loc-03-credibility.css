@@ -18,3 +18,18 @@
 .loc03-txt--gap { gap: 2px; }
 .loc03-t { font: 700 18px/24px var(--sans); color: var(--navy); }
 .loc03-s { font: 500 14px/20px var(--sans); color: var(--muted); }
+
+/* ---------- Tablet and mobile ---------- */
+@media (max-width: 1023px) {
+  .loc03-frame { flex-wrap: wrap; justify-content: center; gap: 20px 40px; height: auto; padding: 24px var(--pad); }
+  .loc03-ratings { flex: 1 0 100%; justify-content: center; }
+}
+@media (max-width: 767px) {
+  .loc03-frame { gap: 20px; }
+  .loc03-ratings { flex-wrap: wrap; gap: 12px 24px; }
+  /* both badges share one centred column so their icons line up */
+  .loc03-frame { flex-direction: column; align-items: center; }
+  .loc03-ratings { flex: none; }
+  .loc03-badge { width: 288px; max-width: 100%; }
+  .loc03-badge--inc { gap: 16px; padding-left: 2px; }
+}

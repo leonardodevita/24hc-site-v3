@@ -28,3 +28,36 @@
 .loc10-score { font: 600 16px/normal var(--sans); color: var(--primary); white-space: nowrap; }
 .loc10-logo { position: relative; display: block; flex: none; overflow: hidden; }
 .loc10-logo img { position: absolute; max-width: none; }
+
+/* ---------- Tablet and mobile ---------- */
+@media (max-width: 1023px) {
+  .loc10-frame { align-items: stretch; padding: 64px var(--pad); }
+  .v3 .loc10-h2 { width: auto; font-size: 34px; line-height: 42px; letter-spacing: -.34px; }
+  .loc10-sub { width: auto; }
+  /* two columns, then the third column laid on its side under them */
+  .loc10-wall { flex-wrap: wrap; gap: 20px; }
+  .loc10-col { flex: 1 0 calc(50% - 10px); gap: 20px; }
+  .loc10-col:nth-child(3) { flex: 1 0 100%; display: grid; grid-template-columns: 1fr 1fr; }
+  .loc10-col:nth-child(3) .loc10-photo { height: auto; min-height: 316px; }
+  .loc10-card { padding: 32px 28px 28px; }
+  .loc10-col:nth-child(-n+2) .loc10-card { flex: 1 0 auto; }
+  .loc10-q { width: auto !important; font-size: 18px; line-height: 30px; }
+  .loc10-spacer { height: 88px; }
+  .loc10-foot { flex-direction: column; gap: 24px; }
+}
+@media (max-width: 767px) {
+  .loc10-frame { gap: 32px; padding: 48px var(--pad); }
+  .loc10-eyebrow { padding: 8px 0; white-space: normal; text-align: center; }
+  .v3 .loc10-h2 { font-size: 28px; line-height: 36px; letter-spacing: -.28px; }
+  .loc10-sub { font-size: 18px; line-height: 28px; }
+  /* one column, always quote first and its photo after */
+  .loc10-wall { flex-direction: column; flex-wrap: nowrap; gap: 16px; }
+  .loc10-col, .loc10-col:nth-child(3) { flex: none; display: flex; flex-direction: column; gap: 16px; }
+  .loc10-col:nth-child(2) { flex-direction: column-reverse; }
+  .loc10-card { padding: 28px 24px 20px; border-radius: 20px; }
+  .loc10-spacer { height: 72px; }
+  .loc10-name { white-space: normal; }
+  .loc10-photo, .loc10-col:nth-child(3) .loc10-photo { height: 240px; min-height: 0; border-radius: 20px; }
+  .loc10-ratings { flex-wrap: wrap; justify-content: center; gap: 12px 24px; }
+  .loc10-foot > .btn { align-self: stretch; }
+}

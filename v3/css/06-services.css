@@ -39,3 +39,41 @@
 .s06-ico img { position: absolute; }
 .s06-ctas { display: flex; align-items: center; gap: 16px; padding-top: 8px; }
 #s06-panel-post-hospital .s06-photo img { object-position: 50% 0; }
+
+/* ---------- Tablet and mobile ---------- */
+@media (max-width: 1023px) {
+  .s06-frame { flex-direction: column; align-items: stretch; gap: 32px; padding: 64px var(--pad); }
+  .s06-glow--accent { left: auto; right: -300px; top: auto; bottom: -300px; }
+  .s06-selector { width: 100%; gap: 32px; }
+  .s06-head { gap: 20px; }
+  .v3 .s06-title { width: auto; max-width: 520px; font-size: 34px; line-height: 42px; letter-spacing: -.34px; }
+  .s06-sub { width: auto; max-width: 560px; }
+  /* Tabs become one swipeable row of pills that bleeds to the screen edges */
+  .s06-tabs { flex-direction: row; align-items: center; gap: 8px; width: auto; margin: 0 calc(-1 * var(--pad)); padding: 4px var(--pad); overflow-x: auto; scroll-snap-type: x proximity; scroll-padding: 0 var(--pad); -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+  .s06-tabs::-webkit-scrollbar { display: none; }
+  .v3 .s06-tab, .v3 .s06-tab:last-child { flex: none; width: auto; min-height: 44px; padding: 0 20px; border: 1px solid rgba(255, 255, 255, .28); border-radius: 999px; scroll-snap-align: start; transition: background-color .2s ease-out, border-color .2s ease-out; }
+  .v3 .s06-tab-label { font-size: 17px; line-height: 24px; letter-spacing: 0; color: rgba(255, 255, 255, .78); }
+  .v3 .s06-tab[aria-selected="true"] { background: var(--cream); border-color: var(--cream); }
+  .v3 .s06-tab[aria-selected="true"] .s06-tab-label { color: var(--navy); }
+  .v3 .s06-tab:focus-visible { outline-offset: 2px; border-radius: 999px; }
+  .s06-dot { display: none; }
+  .s06-panels { flex: none; min-width: 0; }
+  .s06-desc, .s06-desc--default { width: auto; min-height: 0; }
+  .s06-item { width: calc(50% - 8px); }
+  .s06-ctas { flex-wrap: wrap; }
+}
+@media (max-width: 767px) {
+  .s06-frame { gap: 28px; padding: 48px var(--pad); }
+  .s06-selector { gap: 28px; }
+  .s06-eyebrow { white-space: normal; }
+  .v3 .s06-title { font-size: 28px; line-height: 34px; letter-spacing: -.28px; }
+  .s06-panel { padding: 12px; border-radius: 28px; }
+  .v3 .s06-panel:focus-visible { border-radius: 28px; }
+  .s06-photo { height: 220px; border-radius: 18px; }
+  .s06-content { gap: 20px; padding: 24px 12px 16px; }
+  .v3 .s06-name { font-size: 26px; line-height: 32px; }
+  .s06-desc { font-size: 18px; line-height: 28px; text-wrap: wrap; }
+  .s06-included { padding-top: 20px; }
+  .s06-item { width: 100%; white-space: normal; }
+  .s06-ctas { gap: 8px 16px; }
+}

@@ -140,3 +140,64 @@
 .care-next b { font: 700 18px/24px var(--sans); color: var(--navy); }
 .care-next span { font: 400 16px/24px var(--sans); color: var(--muted); }
 .care-sooner { font: 400 16px/24px var(--sans); color: var(--body); white-space: nowrap; }
+
+/* ---------- Tablet and mobile ---------- */
+@media (max-width: 1023px) {
+  .care-h { font-size: 34px; line-height: 42px; letter-spacing: -.3px; }
+  .care-h--xl { font-size: 44px; line-height: 52px; letter-spacing: -.44px; }
+  .care-step :is(input, textarea, button) { scroll-margin: 96px 0 120px; }
+  .care-cta { flex-wrap: wrap; }
+  .care-benefits { flex-wrap: wrap; gap: 8px 20px; }
+  .care-trust { flex-wrap: wrap; justify-content: flex-start; gap: 20px 32px; padding: 24px var(--pad); border-radius: 20px; }
+  .care-tiles, .care-tiles--row, .care-tiles--2 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: stretch; }
+  .care-tiles--row, .care-tiles--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .care-tile, .care-tile--wide { width: auto; min-width: 0; }
+  .care-tile:hover, .care-row:hover { transform: none; }
+  .care-chip { white-space: normal; }
+  .care-glabel, .care-label { white-space: normal; }
+  .care-summary { white-space: normal; }
+  .care-edit { padding: 12px 8px; margin: -12px -8px; }
+  .care-sooner { white-space: normal; }
+}
+@media (max-width: 767px) {
+  .care-badge { width: 56px; height: 56px; }
+  .care-h { font-size: 28px; line-height: 36px; letter-spacing: -.2px; }
+  .care-h--xl { font-size: 34px; line-height: 42px; letter-spacing: -.34px; }
+  .care-sub { font-size: 17px; line-height: 26px; }
+  .care-cta { flex-direction: column; align-items: stretch; gap: 12px; width: 100%; }
+  .v3 .care-cta .btn--primary { justify-content: space-between; }
+  .care-cta .care-hint { display: none; }
+  .care-benefits { flex-direction: column; gap: 10px; }
+  .care-benefits li { white-space: normal; line-height: 20px; }
+  .care-trust { flex-direction: column; align-items: flex-start; gap: 18px; }
+  .care-trust-i { flex: 0 1 auto; max-width: 100%; white-space: normal; }
+  .care-tiles, .care-tiles--row, .care-tiles--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .care-tile { gap: 14px; padding: 16px; border-radius: 16px; }
+  .care-tile-ico { width: 48px; height: 48px; }
+  .care-tile-t { font-size: 17px; }
+  .care-tile-ck { right: 14px; top: 14px; }
+  /* keyboard shortcut keys are not shown on phones */
+  .care-key { display: none; }
+  .care-row { gap: 12px; padding: 14px 16px 14px 14px; border-radius: 16px; }
+  .care-row-t b { font-size: 17px; }
+  .care-row-t span { font-size: 15px; line-height: 22px; }
+  .care-urgent { align-items: flex-start; padding: 14px 16px; border-radius: 16px; }
+  .care-chips { gap: 8px; }
+  .care-chip { padding: 12px 15.5px 12px 13.5px; }
+  .care-chip:has(input:checked) { padding: 12.5px 16px 12.5px 14px; }
+  .care-groups { gap: 20px; }
+  .care-link { white-space: normal; text-align: left; min-height: 44px; }
+  .care-textarea { padding: 16px; border-radius: 16px; }
+  .care-note { align-items: flex-start; }
+  .care-summary { gap: 6px 12px; padding: 14px 16px; }
+  .care-summary > b { width: 100%; }
+  .care-allen { align-items: flex-start; padding: 16px; border-radius: 16px; }
+  .care-allen img { width: 48px; height: 48px; }
+  .care-allen b { font-size: 17px; }
+  .care-allen span { font-size: 15px; line-height: 22px; }
+  .care-fields-row { flex-direction: column; }
+  .care-field { flex: none; }
+  .care-cb { padding: 11px; margin: -11px; }
+  .care-next li { gap: 14px; padding: 12px 0; }
+  .care-next b { font-size: 17px; }
+}

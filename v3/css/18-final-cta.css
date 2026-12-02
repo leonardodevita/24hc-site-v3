@@ -24,3 +24,26 @@
 .v3 .s18-note { padding-bottom: 48px; font: italic 400 16px/24px var(--sans); color: var(--muted); text-align: center; white-space: nowrap; }
 /* Side by side: the form panel has no assurance row, so it reserves that row's height (28px + 12px gap) to keep titles, copy and buttons on the same lines as the call panel */
 @media (min-width: 1024px) { .v3 .s18-path--form { padding-bottom: 88px; } }
+
+/* ---------- Tablet and mobile: the two photo panels stack, still edge to edge ---------- */
+@media (max-width: 1023px) {
+  .s18-frame { padding: 64px 0; }
+  .s18-header { padding: 0 var(--pad) 24px; }
+  .s18-h2 { font-size: 42px; line-height: 50px; letter-spacing: -.42px; white-space: normal; }
+  .s18-lead { max-width: 560px; white-space: normal; }
+  .s18-paths { flex-direction: column; align-items: stretch; }
+  .s18-path { flex: none; min-width: 0; height: auto; min-height: 520px; padding: 48px var(--pad); }
+  .s18-path--form { border-left: 0; border-top: 1px solid rgba(255, 255, 255, .25); }
+  .v3 .s18-title { font-size: 34px; line-height: 42px; letter-spacing: -.34px; white-space: normal; }
+  .s18-actions { flex-wrap: wrap; }
+  .v3 .s18-note { padding: 8px var(--pad) 0; white-space: normal; }
+}
+@media (max-width: 767px) {
+  .s18-frame { padding: 48px 0; }
+  .s18-h2 { font-size: 32px; line-height: 38px; letter-spacing: -.32px; }
+  .s18-lead { font-size: 18px; line-height: 28px; }
+  .s18-path { min-height: 440px; padding: 32px var(--pad); }
+  .v3 .s18-title { font-size: 28px; line-height: 34px; letter-spacing: -.28px; }
+  .s18-actions { flex-direction: column; align-items: stretch; width: 100%; }
+  .s18-assure li { white-space: normal; }
+}

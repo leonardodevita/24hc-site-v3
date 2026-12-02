@@ -14,3 +14,21 @@
 .why04-check { flex: none; display: flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 999px; background: var(--success-soft); }
 .why04-a p { flex: none; font: 400 18px/28px var(--sans); color: var(--body); }
 .v3 .why04-close { position: relative; width: 900px; font: italic 400 26px/34px var(--serif); font-variation-settings: "SOFT" 0, "WONK" 1; color: var(--primary); text-align: center; }
+
+/* ---------- Tablet and mobile ---------- */
+@media (max-width: 1023px) {
+  .why04-in { gap: 40px; padding: 64px var(--pad); }
+  .why04-glow { left: auto; right: -300px; }
+  .why04-h2, .why04-lead { width: auto; }
+  .why04-lead { max-width: 640px; }
+  .why04-cards { flex-direction: column; width: 100%; gap: 20px; }
+  .why04-card { flex: none; min-height: 0; }
+  .why04-a p { flex: 1 1 0; min-width: 0; }
+  .v3 .why04-close { width: auto; max-width: 640px; }
+}
+@media (max-width: 767px) {
+  .why04-in { gap: 32px; padding: 48px var(--pad); }
+  .why04-card { padding: 24px; }
+  .why04-q { font-size: 22px; line-height: 30px; }
+  .v3 .why04-close { font-size: 22px; line-height: 30px; }
+}

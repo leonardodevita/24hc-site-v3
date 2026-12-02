@@ -30,3 +30,38 @@
 .s05-assure { display: flex; align-items: center; gap: 14px; width: 100%; padding: 16px 20px; border-radius: 16px; background: var(--card); filter: drop-shadow(0 10px 14px rgba(27, 29, 69, .07)) drop-shadow(0 1px 1px rgba(27, 29, 69, .04)); }
 .s05-assure-text { flex: none; width: 330px; font: 600 17px/24px var(--sans); color: var(--navy); }
 .s05-assure-text--narrow { width: 212px; }
+
+/* ---------- Tablet and mobile ----------
+   The card is reused on the Services Hub and the service pages inside other frames: nothing here depends on .s05-frame. */
+@media (max-width: 1023px) {
+  .s05-frame { padding: 64px var(--pad); }
+  .s05-card { width: 100%; flex-direction: column; align-items: stretch; }
+  .s05-copy { flex: none; min-width: 0; padding: 48px; }
+  .v3 .s05-title { width: auto; max-width: 560px; font-size: 42px; line-height: 50px; letter-spacing: -.42px; }
+  .s05-body { width: auto; max-width: 620px; }
+  .s05-chips { flex-wrap: wrap; }
+  .s05-actions { flex-wrap: wrap; }
+  .s05-notice { width: 100%; align-self: auto; flex-direction: row; align-items: center; gap: 40px; padding: 48px; }
+  .s05-ring--520 { left: auto; right: -220px; }
+  .s05-ring--360 { left: auto; right: -140px; }
+  .s05-stat { flex: none; }
+  .s05-assurances { flex: 1 1 0; min-width: 0; width: auto; }
+  .s05-assure-text, .s05-assure-text--narrow { flex: 1 1 0; min-width: 0; width: auto; }
+}
+@media (max-width: 767px) {
+  .s05-frame { padding: 48px var(--pad); }
+  .s05-card { border-radius: 24px; }
+  .s05-copy { gap: 24px; padding: 32px 24px; }
+  .s05-head { gap: 16px; }
+  .v3 .s05-title { font-size: 32px; line-height: 38px; letter-spacing: -.32px; }
+  .s05-body { font-size: 18px; line-height: 28px; }
+  .s05-actions { flex-direction: column; align-items: stretch; width: 100%; gap: 12px; }
+  .s05-notice { flex-direction: column; align-items: flex-start; gap: 24px; padding: 32px 24px; }
+  .s05-figure { flex-wrap: wrap; gap: 4px 12px; }
+  .v3 .s05-figure-num { font-size: 72px; line-height: 72px; }
+  .v3 .s05-figure-unit { font-size: 26px; line-height: 34px; }
+  .s05-stat-text { width: auto; }
+  .s05-assurances { flex: none; width: 100%; }
+  .s05-assure { padding: 14px 16px; }
+  .s05-assure-text { font-size: 16px; }
+}

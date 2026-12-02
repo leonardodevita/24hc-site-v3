@@ -24,3 +24,36 @@
 .loc11-label { position: absolute; left: 299px; top: 247px; display: flex; flex-direction: column; align-items: flex-start; padding: 10px 14px; border-radius: 12px; background: #fff; box-shadow: 0 8px 18px rgba(26, 26, 69, .15); white-space: nowrap; }
 .loc11-label b { font: 700 14px/20px var(--sans); color: var(--navy); }
 .loc11-label span { font: 400 13px/18px var(--sans); color: var(--body); }
+
+/* ---------- Tablet and mobile ---------- */
+@media (max-width: 1023px) {
+  .loc11-frame { align-items: stretch; padding: 64px var(--pad); }
+  .loc11-glow { left: auto; right: -280px; }
+  .loc11-row { flex-direction: column; align-items: stretch; gap: 24px; }
+  .loc11-card { width: auto; }
+  .v3 .loc11-h2 { width: auto; font-size: 34px; line-height: 42px; letter-spacing: -.34px; }
+  .loc11-ctas { flex-wrap: wrap; }
+  /* the drawn map keeps its 772:532 shape: the street grid is centred on the pin and scaled with the box, the pin and label keep their size */
+  .loc11-map { container-type: inline-size; align-self: auto; width: 100%; aspect-ratio: 772 / 532; }
+  .loc11-roads { position: absolute; left: 50%; top: 50%; width: 770px; height: 530px; margin: -265px 0 0 -385px; }
+  .loc11-pin { left: calc(50% - 22px); top: calc(50% - 84px); }
+  .loc11-label { left: 50%; top: calc(50% - 18px); max-width: calc(100% - 24px); transform: translateX(-50%); }
+  @supports (transform: scale(tan(atan2(100cqw, 770px)))) {
+    .loc11-roads, .loc11-pin, .loc11-label { --s: tan(atan2(100cqw, 770px)); }
+    .loc11-roads { transform: scale(var(--s)); }
+    .loc11-pin { top: calc(50% - 28px * var(--s) - 56px); }
+    .loc11-label { top: calc(50% - 28px * var(--s) + 10px); }
+  }
+}
+@media (max-width: 767px) {
+  .loc11-frame { padding: 48px var(--pad); }
+  .loc11-row { gap: 16px; }
+  .loc11-card { padding: 24px; border-radius: 20px; }
+  .loc11-eyebrow { white-space: normal; }
+  .v3 .loc11-h2 { font-size: 28px; line-height: 36px; letter-spacing: -.28px; }
+  .loc11-list { align-self: stretch; }
+  .loc11-txt { flex: 1 0 0; min-width: 1px; white-space: normal; }
+  .loc11-t a { display: inline-block; min-height: 26px; }
+  .loc11-ctas { flex-direction: column; align-items: stretch; align-self: stretch; }
+  .loc11-map { border-radius: 24px; }
+}

@@ -42,3 +42,40 @@
 .loc07-link span { text-decoration: underline; text-underline-position: from-font; }
 .loc07-link img { transition: transform .2s ease-out; }
 .loc07-link:hover img { transform: translateX(3px); }
+
+/* ---------- Tablet and mobile ---------- */
+@media (max-width: 1023px) {
+  .loc07-frame { flex-direction: column; align-items: stretch; gap: 40px; padding: 64px var(--pad); }
+  .loc07-glow--accent { left: auto; right: -300px; top: auto; bottom: -300px; }
+  .loc07-intro { position: relative; top: auto; width: auto; gap: 20px; }
+  .v3 .loc07-h2 { width: auto; font-size: 34px; line-height: 42px; letter-spacing: -.34px; }
+  .loc07-sub { width: auto; max-width: 520px; }
+  .loc07-actions { align-self: flex-start; width: 440px; max-width: 100%; }
+  .loc07-call { min-height: 44px; }
+  .loc07-list { flex: none; }
+  .v3 .loc07-row { gap: 20px; padding: 24px; }
+  .loc07-panel-pad { padding: 0 24px 24px 100px; }
+  .loc07-checks li { width: calc(50% - 12px); }
+  .loc07-link { white-space: normal; }
+}
+@media (max-width: 767px) {
+  .loc07-frame { gap: 32px; padding: 48px var(--pad); }
+  .loc07-eyebrow { white-space: normal; }
+  .v3 .loc07-h2 { font-size: 28px; line-height: 36px; letter-spacing: -.28px; }
+  .loc07-sub { font-size: 18px; line-height: 28px; }
+  .loc07-actions { align-self: stretch; width: auto; }
+  .loc07-list { border-radius: 20px; }
+  /* icon, title and toggle on one line; the description runs the full width below them */
+  .v3 .loc07-row { flex-wrap: wrap; gap: 12px 14px; padding: 20px 16px; }
+  .v3 .loc07-item.is-open .loc07-row { padding-bottom: 14px; }
+  .loc07-ico { width: 44px; height: 44px; border-radius: 12px; }
+  .loc07-ico img { width: 22px; height: 22px; }
+  .loc07-txt { display: contents; }
+  .loc07-t { flex: 1 0 0; min-width: 1px; align-self: center; font-size: 18px; line-height: 26px; }
+  .loc07-d { order: 1; flex: 1 0 100%; width: auto !important; }
+  .loc07-panel-pad { gap: 16px; padding: 0 16px 20px; }
+  .loc07-checks li { width: 100%; }
+  .loc07-checks li span { flex: 1 0 0 !important; width: auto !important; }
+  .loc07-link { align-items: flex-start; }
+  .loc07-link img { margin-top: 3px; }
+}

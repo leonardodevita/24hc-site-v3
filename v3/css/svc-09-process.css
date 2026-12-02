@@ -19,3 +19,26 @@
 .svc09-tag { flex: none; padding: 4px 10px; border-radius: 999px; background: var(--success-soft); font: 500 12px/20px var(--sans); text-transform: uppercase; color: var(--navy); white-space: nowrap; }
 .svc09-step:first-child .svc09-tag { font: 600 12px/normal var(--sans); letter-spacing: .24px; }
 .svc09-text { max-width: 440px; font: 400 16px/24px var(--sans); color: var(--body); }
+
+/* ---------- Tablet and mobile ---------- */
+@media (max-width: 1023px) {
+  .svc09-frame { flex-direction: column; align-items: stretch; gap: 48px; padding: 64px var(--pad); }
+  .svc09-intro, .svc09-steps { width: 100%; }
+  .v3 .svc09-h2 { max-width: none; }
+  .svc09-lead, .svc09-note { width: auto; }
+  .svc09-lead p + p { margin-top: 16px; }
+  .svc09-text { width: auto !important; max-width: none; }
+  .svc09-note a { display: inline-block; padding: 10px 0; margin: -10px 0; }
+}
+@media (max-width: 767px) {
+  .svc09-frame { gap: 40px; padding: 48px var(--pad); }
+  .svc09-intro { gap: 20px; }
+  .svc09-lead { font-size: 18px; line-height: 28px; }
+  .svc09-steps { gap: 16px; }
+  .svc09-step { gap: 12px; }
+  .svc09-step:not(:last-child)::before { left: 21px; top: 22px; height: calc(100% + 16px); }
+  .v3 .svc09-num { width: 44px; height: 44px; border-width: 4px; font-size: 18px; line-height: 24px; }
+  .svc09-card { padding: 20px; }
+  .svc09-top { flex-wrap: wrap; gap: 8px 12px; }
+  .svc09-title { font-size: 20px; line-height: 28px; }
+}

@@ -22,3 +22,32 @@
 .loc13-read { font: 700 15px/20px var(--sans); color: var(--primary); white-space: nowrap; }
 .loc13-meta img { transition: transform .2s ease-out; }
 .loc13-card:hover .loc13-meta img { transform: translateX(3px); }
+
+/* ---------- Tablet and mobile ---------- */
+@media (max-width: 1023px) {
+  .loc13-frame { align-items: stretch; gap: 40px; padding: 64px var(--pad); }
+  .loc13-glow { left: auto; right: -280px; }
+  .loc13-top { flex-direction: column; align-items: flex-start; gap: 24px; }
+  .loc13-eyebrow { white-space: normal; }
+  .v3 .loc13-h2 { font-size: 34px; line-height: 42px; letter-spacing: -.34px; white-space: normal; }
+  .loc13-sub { white-space: normal; }
+  /* three cards stacked, each laid out sideways: photo left, text right */
+  .loc13-cards { flex-direction: column; gap: 20px; }
+  .loc13-card { flex: none; flex-direction: row; }
+  .loc13-img { width: 38%; height: auto; min-height: 220px; }
+  .loc13-card .loc13-body { flex: 1 0 0; min-width: 1px; justify-content: center; padding: 24px 28px; }
+  .loc13-tag { max-width: 100%; white-space: normal; }
+}
+@media (max-width: 767px) {
+  .loc13-frame { gap: 32px; padding: 48px var(--pad); }
+  .loc13-eyebrow { padding: 0; }
+  .loc13-head { gap: 12px; }
+  .v3 .loc13-h2 { font-size: 28px; line-height: 36px; letter-spacing: -.28px; }
+  .loc13-sub { font-size: 18px; line-height: 28px; }
+  .loc13-top > .btn { align-self: stretch; }
+  .loc13-cards { gap: 16px; }
+  .loc13-card { flex-direction: column; border-radius: 20px; }
+  .loc13-img { width: auto; height: 200px; min-height: 0; }
+  .loc13-card .loc13-body { flex: none; padding: 20px 20px 24px; }
+  .v3 .loc13-title { font-size: 20px; line-height: 28px; }
+}

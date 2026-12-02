@@ -22,3 +22,34 @@
 .s19-legal { display: flex; gap: 24px; align-items: flex-start; white-space: nowrap; }
 .s19-legal a { transition: color .2s ease-out; }
 .v3 .s19 :focus-visible { outline-color: #fff; }
+
+/* ---------- Tablet and mobile ---------- */
+@media (max-width: 1023px) {
+  .s19-frame { padding: 0 16px 16px; }
+  .s19-card { gap: 40px; padding: 56px 40px 32px; border-radius: 32px; }
+  .s19-band { flex-direction: column; align-items: flex-start; gap: 28px; }
+  .s19-copy { white-space: normal; }
+  .v3 .s19-h2 { font-size: 42px; line-height: 50px; letter-spacing: -.42px; }
+  .s19-actions { flex-wrap: wrap; }
+  .s19-top { flex-direction: column; gap: 40px; padding-top: 40px; }
+  .s19-brand { width: auto; max-width: 420px; }
+  .s19-about { width: auto; }
+  .s19-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 32px; width: 100%; white-space: normal; }
+  /* 44px rows for touch */
+  .s19-col { gap: 6px; }
+  .s19-col ul { gap: 0; }
+  .s19-col a { padding: 10px 0; }
+  .s19-bottom { flex-direction: column; gap: 8px; }
+  .s19-legalline { white-space: normal; }
+  .s19-legal { flex-wrap: wrap; gap: 0 24px; }
+  .s19-legal a { display: block; padding: 12px 0; }
+}
+@media (max-width: 767px) {
+  .s19-frame { padding: 0 8px 8px; }
+  .s19-card { gap: 32px; padding: 40px 20px 20px; border-radius: 28px; }
+  .v3 .s19-h2 { font-size: 32px; line-height: 38px; letter-spacing: -.32px; }
+  .s19-lead { font-size: 18px; line-height: 28px; }
+  .s19-actions { flex-direction: column; align-items: stretch; width: 100%; gap: 12px; }
+  .s19-top { gap: 32px; padding-top: 32px; }
+  .s19-cols { gap: 28px 20px; }
+}

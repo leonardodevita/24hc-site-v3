@@ -15,3 +15,23 @@
 .why05-or { display: flex; align-items: center; gap: 8px; font: 400 18px/28px var(--sans); color: #fff; white-space: nowrap; }
 .why05-or a { display: flex; align-items: center; gap: 8px; font-weight: 700; }
 .why05-or a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------- Tablet and mobile ---------- */
+@media (max-width: 1023px) {
+  .why05-in { gap: 40px; padding: 64px var(--pad); }
+  .why05-h2 { width: auto; }
+  .why05-grid { width: 100%; gap: 20px; }
+  .why05-card { width: calc(50% - 10px); min-height: 0; padding: 28px; }
+  .why05-strip { flex-direction: column; align-items: flex-start; gap: 24px; width: 100%; }
+  .v3 .why05-strip-t { width: auto; }
+  .why05-actions { flex-wrap: wrap; }
+}
+@media (max-width: 767px) {
+  .why05-in { gap: 32px; padding: 48px var(--pad); }
+  .why05-grid { gap: 16px; }
+  .why05-card { width: 100%; padding: 24px; }
+  .why05-strip { padding: 28px 24px; }
+  .v3 .why05-strip-t { font-size: 26px; line-height: 34px; }
+  .why05-actions { flex-direction: column; align-items: flex-start; gap: 16px; }
+  .why05-or a { min-height: 44px; }
+}

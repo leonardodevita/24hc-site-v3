@@ -5,3 +5,17 @@
 .v3 .svc04-num { width: 100%; font-size: 56px; line-height: 62px; color: var(--accent); }
 .svc04-label { width: 100%; font: 700 18px/28px var(--sans); color: #fff; }
 .svc04-div { position: relative; flex: none; width: 1px; height: 80px; background: rgba(255, 255, 255, .16); }
+
+/* ---------- Tablet and mobile ---------- */
+@media (max-width: 1023px) {
+  .svc04-frame { gap: 24px; padding: 56px var(--pad); }
+  .svc04-item { flex: 1 1 0; width: auto; min-width: 0; }
+  .v3 .svc04-num { font-size: 44px; line-height: 50px; }
+  .svc04-label { font-size: 16px; line-height: 24px; }
+  .svc04 .svc00-glow--indigo { left: auto !important; right: -420px; }
+}
+@media (max-width: 767px) {
+  .svc04-frame { flex-direction: column; gap: 24px; padding: 48px var(--pad); }
+  .svc04-item { flex: none; width: 100%; }
+  .svc04-div { width: 80px; height: 1px; }
+}

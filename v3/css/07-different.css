@@ -42,3 +42,38 @@
 .s07-card-title { width: 100%; font: 700 22px/30px var(--sans); color: var(--navy); }
 .s07-card-title--narrow { width: 158px; }
 .s07-card-text { font: 400 16px/24px var(--sans); color: var(--body); }
+
+/* ---------- Tablet and mobile ---------- */
+@media (max-width: 1023px) {
+  .s07-frame { gap: 40px; padding: 64px var(--pad); }
+  .v3 .s07-title { width: auto; max-width: 535px; font-size: 42px; line-height: 50px; letter-spacing: -.42px; }
+  .s07-sub { width: auto; max-width: 562px; }
+  .s07-bento { flex-direction: column; align-items: stretch; }
+  .s07-match { width: 100%; align-self: auto; gap: 32px; }
+  .v3 .s07-match-title { width: auto; max-width: 420px; }
+  .s07-match-text { width: auto; max-width: 520px; }
+  .s07-right { flex: none; min-width: 0; align-items: stretch; }
+  .s07-family { height: 420px; }
+  .s07-row { align-items: stretch; }
+  .s07-rating { flex: 1 1 0; min-width: 0; width: auto; height: auto; min-height: 280px; gap: 24px; padding: 28px 24px; }
+  .s07-card { height: auto; min-height: 280px; gap: 24px; padding: 28px 24px; }
+  .s07-rating-text { width: auto; }
+  .s07-card-title--narrow { width: 100%; }
+  .s07-card-text { width: auto !important; }
+}
+@media (max-width: 767px) {
+  .s07-frame { gap: 32px; padding: 48px var(--pad); }
+  .v3 .s07-title { font-size: 32px; line-height: 38px; letter-spacing: -.32px; }
+  .s07-sub { font-size: 18px; line-height: 28px; }
+  .s07-bento, .s07-right, .s07-row { gap: 12px; }
+  .s07-tile { border-radius: 24px; }
+  .s07-match { padding: 28px 24px; gap: 28px; }
+  .v3 .s07-match-title { font-size: 30px; line-height: 36px; letter-spacing: -.3px; }
+  .s07-family { height: 400px; padding: 28px 24px; }
+  .s07-family-bg, .s07-family-bg img, .s07-family-bg::after { border-radius: 24px; }
+  .v3 .s07-family-title { font-size: 26px; line-height: 32px; white-space: normal; }
+  .s07-family-text { width: auto; }
+  .s07-row { flex-direction: column; }
+  .s07-rating, .s07-card { flex: none; width: 100%; min-height: 0; }
+  .v3 .s07-rating-num { font-size: 60px; line-height: 60px; letter-spacing: -1.2px; }
+}

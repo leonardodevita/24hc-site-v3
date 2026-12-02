@@ -25,3 +25,21 @@
 .car10-panel-in { min-height: 0; overflow: hidden; }
 .car10-a { padding-top: 12px; font: 400 18px/28px var(--sans); color: var(--body); }
 html:not(.js) .car10-panel { grid-template-rows: 1fr; visibility: visible; }
+
+/* ---------- Tablet and mobile ---------- */
+@media (max-width: 1023px) {
+  .car10-in { flex-direction: column; align-items: stretch; gap: 40px; padding: 64px var(--pad); }
+  .car10-left { width: 100%; }
+  .car10-h2 { width: auto; }
+  .car10-help-p { width: auto; }
+  .car10-acc { flex: none; padding: 8px 32px; }
+}
+@media (max-width: 767px) {
+  .car10-in { gap: 32px; padding: 48px var(--pad); }
+  .car10-help { padding: 24px; }
+  .v3 .car10-help-h { white-space: normal; }
+  .car10-acc { padding: 4px 20px; border-radius: 20px; }
+  .car10-item { padding: 18px 0; }
+  .car10-btn { gap: 12px; min-height: 44px; }
+  .car10-a { font-size: 16px; line-height: 24px; }
+}

@@ -13,3 +13,21 @@
 .loc06-d { font: 400 16px/24px var(--sans); color: var(--body); }
 .loc06-card--dark .loc06-t { color: #fff; }
 .loc06-card--dark .loc06-d { color: rgba(255, 255, 255, .84); }
+
+/* ---------- Tablet and mobile ---------- */
+@media (max-width: 1023px) {
+  .loc06-frame { align-items: stretch; gap: 40px; padding: 64px var(--pad); }
+  .loc06-eyebrow { white-space: normal; text-align: center; }
+  .v3 .loc06-h2 { font-size: 34px; line-height: 42px; letter-spacing: -.34px; white-space: normal; }
+  .loc06-sub { max-width: 560px; white-space: normal; }
+  .loc06-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .loc06-card { width: auto; }
+  .loc06-card [style*="width:"] { width: auto !important; }
+}
+@media (max-width: 767px) {
+  .loc06-frame { gap: 32px; padding: 48px var(--pad); }
+  .v3 .loc06-h2 { font-size: 28px; line-height: 36px; letter-spacing: -.28px; }
+  .loc06-sub { font-size: 18px; line-height: 28px; }
+  .loc06-cards { grid-template-columns: 1fr; gap: 16px; }
+  .loc06-card { padding: 24px; border-radius: 20px; }
+}

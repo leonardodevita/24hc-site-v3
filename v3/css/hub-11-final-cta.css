@@ -20,3 +20,24 @@
 .hub11-path--form .hub11-text { width: 500px; font: 400 16px/24px var(--sans); color: var(--muted); }
 .v3 .hub11-phone { font-size: 44px; line-height: 52px; letter-spacing: -.66px; color: var(--accent); white-space: nowrap; }
 .hub11-note { font: 500 14px/20px var(--sans); color: var(--muted); white-space: nowrap; }
+
+/* ---------- Tablet and mobile ---------- */
+@media (max-width: 1023px) {
+  .hub11-in { gap: 40px; padding: 64px var(--pad); }
+  .hub11-head { width: 100%; }
+  .hub11-eyebrow { white-space: normal; }
+  .v3 .hub11-h2 { width: auto; max-width: 493px; font-size: 42px; line-height: 50px; letter-spacing: -.42px; }
+  .hub11-paths { flex-direction: column; align-items: stretch; width: 100%; max-width: 588px; }
+  .hub11-path { width: 100%; height: auto; }
+  .hub11-path--call .hub11-text, .hub11-path--form .hub11-text { width: auto; }
+  .hub11-note { white-space: normal; text-align: center; }
+}
+@media (max-width: 767px) {
+  .hub11-in { gap: 32px; padding: 48px var(--pad); }
+  .v3 .hub11-h2 { font-size: 32px; line-height: 40px; letter-spacing: -.32px; }
+  .hub11-sub { font-size: 18px; line-height: 28px; }
+  .hub11-paths { gap: 16px; }
+  .hub11-path { padding: 28px 24px; border-radius: 24px; }
+  .v3 .hub11-title { font-size: 26px; line-height: 34px; white-space: normal; }
+  .v3 .hub11-phone { font-size: 36px; line-height: 44px; letter-spacing: -.54px; }
+}
