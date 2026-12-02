@@ -280,3 +280,10 @@ html.care-embed .care-card { max-width: none; border: 0; border-radius: 0; box-s
   .care-trust-i b { font-size: 16px; line-height: 22px; }
   .care-trust-i p span { font-size: 13px; line-height: 18px; }
 }
+
+/* Top nav with six items: slightly tighter so nothing touches the phone number */
+@media (min-width: 1024px) {
+  .v3 .s02-item { padding: 8px 10px; font-size: 15px; }
+  .v3 .s02-items { gap: 0; margin: 0 12px; }
+  .v3 .s02-actions { gap: 14px; }
+}
