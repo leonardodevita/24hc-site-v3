@@ -1,0 +1,32 @@
+/* Services Hub · 10 · Service Areas, list + map (966:5135) */
+.hub10 { background: #35377b; overflow: hidden; overflow: clip; }
+.hub10-in { display: flex; flex-direction: column; align-items: center; gap: 48px; padding: 80px; }
+.hub10-glow { position: absolute; border-radius: 50%; filter: blur(100px); pointer-events: none; }
+.hub10-glow--accent { left: 1040px; top: 1244px; width: 520px; height: 520px; background: rgba(255, 150, 7, .08); }
+.hub10-glow--indigo { left: -320px; top: -380px; width: 760px; height: 760px; background: rgba(74, 77, 171, .36); }
+.hub10-head, .hub10-head-in { position: relative; flex: none; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.hub10-eyebrow { display: flex; align-items: center; gap: 10px; padding: 8px 16px 8px 12px; border-radius: 999px; font: 700 13px/16px var(--sans); letter-spacing: 1.04px; text-transform: uppercase; color: var(--primary); white-space: nowrap; color: #fff; }
+.hub10-eyebrow img { flex: none; width: 8px; height: 8px; }
+.v3 .hub10-h2 { width: 920px; font-size: 40px; line-height: 48px; letter-spacing: -.4px; text-align: center; color: #fff; }
+.hub10-sub { width: 469px; font: 400 20px/32px var(--sans); color: rgba(255, 255, 255, .82); text-align: center; }
+.hub10-loc { position: relative; flex: none; width: 100%; display: flex; align-items: flex-start; gap: 40px; }
+.hub10-list { flex: none; display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+.hub10-count { font: 700 15px/20px var(--sans); color: rgba(255, 255, 255, .85); white-space: nowrap; }
+.hub10-offices { flex: none; width: 576px; display: flex; flex-wrap: wrap; align-items: flex-start; align-content: flex-start; gap: 16px; }
+.hub10-offices li { flex: none; width: 280px; }
+.hub10-area { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; width: 280px; padding: 20px 22px; border: 1px solid rgba(255, 255, 255, .18); border-radius: 16px; background: rgba(255, 255, 255, .07); color: #fff; transition: background-color .2s ease-out, border-color .2s ease-out; }
+.hub10-area:hover { background: rgba(255, 255, 255, .14); border-color: rgba(255, 255, 255, .4); }
+.hub10-area--on, .hub10-area--on:hover { border: 0; background: #fff; color: #35377b; }
+.hub10-city { width: 100%; font: 600 21px/28px var(--serif); font-variation-settings: "SOFT" 0, "WONK" 1; }
+.hub10-view { width: 100%; font: 400 15px/22px var(--sans); opacity: .72; }
+.hub10-area--on .hub10-view { opacity: .75; }
+.hub10-map { position: relative; flex: 1 0 0; min-width: 1px; height: 848px; overflow: hidden; border: 1px solid rgba(255, 255, 255, .15); border-radius: 24px; background: #e9ecf5; }
+.hub10-map-img { position: absolute; left: -1px; top: -1px; width: 584px; height: 848px; }
+.hub10-map-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.hub10-pin { position: absolute; width: 28px; height: 36px; }
+.hub10-label { position: absolute; font: 700 12px/16px var(--sans); color: #35377b; white-space: nowrap; }
+.hub10-label--muted { font-weight: 500; color: #6b6b80; }
+.hub10-dot { position: absolute; width: 5px; height: 5px; }
+.hub10-legend { position: absolute; left: 19px; top: 791px; display: flex; align-items: center; gap: 8px; padding: 8px 14px 8px 12px; border-radius: 999px; background: #fff; box-shadow: 0 6px 16px rgba(26, 26, 69, .12); font: 500 13px/18px var(--sans); color: var(--navy); white-space: nowrap; }
+.hub10-legend img { flex: none; width: 10px; height: 10px; }
+.hub10 .btn { position: relative; }

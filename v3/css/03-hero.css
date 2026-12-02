@@ -1,5 +1,5 @@
 /* 03 · Hero (945:3677) */
-.s03 { position: relative; overflow: hidden; } /* the Figma frame clips at the hero bounds, not at the carousel: the tracks show above and below the 120px fades */
+.s03 { position: relative; overflow: hidden; }
 .s03-in { display: flex; align-items: center; justify-content: space-between; height: 880px; padding: 48px 80px 72px; }
 .s03-glow { position: absolute; left: 820px; top: 120px; width: 620px; height: 620px; border-radius: 50%; background: rgba(255, 233, 204, .75); filter: blur(80px); pointer-events: none; }
 .s03-copy { position: relative; flex: none; width: 640px; display: flex; flex-direction: column; align-items: flex-start; gap: 28px; }
@@ -20,7 +20,10 @@
 .s03-logo--bbb img { height: 129.79%; left: -316.39%; top: -9.57%; width: 427.78%; }
 
 /* Testimonial carousel: two way vertical marquee */
-.s03-carousel { position: relative; flex: none; width: 580px; height: 760px; }
+.s03-carousel { position: relative; flex: none; width: 580px; height: 760px; overflow: hidden;
+  /* cards dissolve into whatever is behind the hero (glow included): no painted band, no hard edge */
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 120px, #000 calc(100% - 120px), transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0, #000 120px, #000 calc(100% - 120px), transparent 100%); }
 .s03-track { position: absolute; width: 280px; display: flex; flex-direction: column; gap: 20px; will-change: transform; }
 .s03-track ul { display: flex; flex-direction: column; gap: 20px; }
 .s03-track--a { left: 0; top: -244px; animation: s03-up 40s linear infinite; }
@@ -38,9 +41,9 @@
 .s03-by p { display: flex; flex-direction: column; white-space: nowrap; }
 .s03-by b { font: 700 16px/24px var(--sans); color: var(--navy); }
 .s03-by p span { font: 500 14px/20px var(--sans); color: var(--muted); }
-.s03-fade { position: absolute; left: 0; width: 580px; height: 120px; pointer-events: none; }
-.s03-fade--top { top: 0; background: linear-gradient(180deg, #fffcf8, rgba(255, 252, 248, 0)); }
-.s03-fade--bottom { top: 640px; background: linear-gradient(180deg, rgba(255, 252, 248, 0), #fffcf8); }
+.s03-fade { position: absolute; left: 0; width: 100%; height: 120px; pointer-events: none; }
+.s03-fade--top { top: 0; }
+.s03-fade--bottom { top: auto; bottom: 0; }
 .s03-fade::before { content: ''; position: absolute; inset: 0; -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px); }
 .s03-fade--top::before { -webkit-mask-image: linear-gradient(180deg, #000, transparent); mask-image: linear-gradient(180deg, #000, transparent); }
 .s03-fade--bottom::before { -webkit-mask-image: linear-gradient(180deg, transparent, #000); mask-image: linear-gradient(180deg, transparent, #000); }

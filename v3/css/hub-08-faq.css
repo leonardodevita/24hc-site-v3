@@ -1,0 +1,29 @@
+/* Services Hub · 08 · FAQ (966:5062). Accordion behaviour comes from v3/js/15-faq.js (hooks: data-s15-accordion, .s15-btn, .s15-item). */
+.hub08 { background: #fffcf8; overflow: hidden; overflow: clip; }
+.hub08-in { display: flex; align-items: flex-start; gap: 80px; padding: 80px; }
+.hub08-glow { position: absolute; left: -300px; top: 149.5px; width: 560px; height: 420px; border-radius: 50%; background: rgba(231, 231, 243, .55); filter: blur(100px); pointer-events: none; }
+.hub08-left { position: relative; flex: none; width: 400px; display: flex; flex-direction: column; align-items: flex-start; gap: 20px; }
+.hub08-eyebrow { display: flex; align-items: center; gap: 8px; font: 700 13px/16px var(--sans); letter-spacing: 1.04px; text-transform: uppercase; color: var(--primary); white-space: nowrap; }
+.hub08-eyebrow img { flex: none; width: 8px; height: 8px; }
+.v3 .hub08-h2 { align-self: stretch; font-size: 40px; line-height: 48px; letter-spacing: -.4px; }
+.hub08-sub { width: 223px; font: 400 18px/28px var(--sans); color: var(--body); }
+.hub08-help { flex: none; width: 100%; display: flex; flex-direction: column; align-items: flex-start; gap: 14px; padding: 28px; border-radius: 16px; background: #35377b; color: #fff; }
+.hub08-help-h { font: 700 22px/30px var(--sans); white-space: nowrap; }
+.hub08-help-p { width: 266px; font: 400 16px/24px var(--sans); }
+.hub08-acc { position: relative; flex: 1 0 0; min-width: 1px; display: flex; flex-direction: column; align-items: flex-start; overflow: hidden; padding: 12px 40px; border: 1px solid #ede7de; border-radius: 24px; background: #fff; box-shadow: 0 18px 44px rgba(27, 29, 69, .12), 0 2px 4px rgba(27, 29, 69, .05); }
+.hub08-item { width: 100%; padding: 22px 0; border-bottom: 1px solid #ede7de; }
+.hub08-item:last-child { border-bottom: 0; }
+.hub08-btn { display: flex; align-items: center; justify-content: space-between; width: 100%; text-align: left; }
+.hub08-qt { flex: 1 0 0; min-width: 1px; font: 700 18px/24px var(--sans); color: var(--navy); }
+.hub08-toggle { position: relative; flex: none; width: 32px; height: 32px; border-radius: 16px; background: var(--card); transition: background-color .2s ease-out; }
+.hub08-toggle img { position: absolute; left: 8px; top: 8px; width: 16px; height: 16px; transition: opacity .2s ease-out; }
+.hub08-minus { opacity: 0; }
+.hub08-btn:hover .hub08-toggle { background: var(--primary-soft); }
+.hub08-item.is-open .hub08-toggle { background: var(--primary); }
+.hub08-item.is-open .hub08-plus { opacity: 0; }
+.hub08-item.is-open .hub08-minus { opacity: 1; }
+.hub08-panel { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows .25s ease-out, visibility 0s linear .25s; }
+.hub08-item.is-open .hub08-panel { grid-template-rows: 1fr; visibility: visible; transition-delay: 0s; }
+.hub08-panel-in { min-height: 0; overflow: hidden; }
+.hub08-a { padding-top: 12px; font: 400 18px/28px var(--sans); color: var(--body); }
+html:not(.js) .hub08-panel { grid-template-rows: 1fr; visibility: visible; }

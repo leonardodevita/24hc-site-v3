@@ -1,0 +1,67 @@
+/* Care Request · shell (Figma 967:5593): app card, photo side panel, top bar, progress, footer navigation. */
+body.pg-care { background: var(--subtle); }
+.care { display: block; }
+/* Screen frame: 1440 wide, at least one viewport tall. --z is the page zoom factor (1024 to 1439px). */
+.care-card { position: relative; display: flex; align-items: stretch; width: 100%; max-width: 1440px; min-height: calc(100vh / var(--z)); margin: 0 auto; padding: 16px; border: 1px solid #ede7de; border-radius: 32px; background: #fffcf8; box-shadow: 0 32px 72px rgba(27, 29, 69, .2), 0 4px 8px rgba(27, 29, 69, .06); overflow: hidden; }
+/* Figma: when the step fits one screen the frame is exactly one screen tall and the form panel (min-height one screen) is clipped by it. Class set by care-form.js. */
+.care-card.is-fit { height: calc(100vh / var(--z)); }
+
+/* ---------- Visual (568 wide photo panel) ---------- */
+.care-visual { position: relative; flex: none; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; width: 568px; padding: 40px; border-radius: 24px; overflow: hidden; background: var(--primary-strong); }
+.care-photos, .care-photo { position: absolute; inset: 0; }
+.care-photo { opacity: 0; transition: opacity .4s ease-out; }
+.care-photo.is-on { opacity: 1; }
+.care-photo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(27, 29, 69, .45) 0%, rgba(27, 29, 69, 0) 35%, rgba(27, 29, 69, .1) 60%, rgba(27, 29, 69, .9) 100%); }
+.care-photo--map::after { background: linear-gradient(180deg, rgba(53, 55, 123, .18) 1.556%, rgba(38, 40, 94, .6) 100%); }
+.care-photo-cover { width: 100%; height: 100%; object-fit: cover; }
+.care-photo-crop { position: absolute; top: 0; height: 100%; width: auto; max-width: none; }
+.care-logo { position: relative; display: block; flex: none; width: 193.44px; height: 49.6px; }
+.care-logo img { width: 100%; height: 100%; object-fit: contain; }
+.care-ctxs { position: relative; width: 100%; }
+.care-ctx { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; width: 100%; padding: 24px; border: 1px solid rgba(255, 255, 255, .28); border-radius: 20px; background: rgba(255, 255, 255, .12); -webkit-backdrop-filter: blur(9px); backdrop-filter: blur(9px); color: #fff; overflow: hidden; }
+.care-ctx[hidden] { display: none; }
+.care-kicker { display: flex; align-items: center; gap: 12px; font: 700 13px/16px var(--sans); letter-spacing: 1.04px; text-transform: uppercase; white-space: nowrap; }
+.care-kicker i { display: flex; align-items: center; justify-content: center; flex: none; width: 36px; height: 36px; border-radius: 18px; background: var(--accent); }
+.care-ctx-t { font: 400 18px/28px var(--sans); max-width: 100%; }
+.care-ctx-l { font: 400 20px/32px var(--sans); }
+.care-ctx-q { margin: 0; font: italic 400 20px/32px var(--sans); }
+.care-ctx-by { font: 500 14px/20px var(--sans); }
+.care-rate { display: flex; align-items: center; gap: 30px; }
+.care-rate-i { display: flex; align-items: center; gap: 8px; }
+.care-rate-i b { font: 600 16px/normal var(--sans); }
+.care-stars { display: flex; gap: 2px; }
+.care-google { position: relative; flex: none; width: 24px; height: 24px; overflow: hidden; }
+.care-google img { position: absolute; left: -1167.86%; top: -16.67%; width: 1833.33%; height: 145.24%; max-width: none; }
+
+/* ---------- Form panel ---------- */
+.care-panel { position: relative; flex: 1 0 0; display: flex; flex-direction: column; min-width: 0; min-height: calc(100vh / var(--z)); overflow: hidden; }
+/* Decor · Glow Peach: ellipse 520x420, #ffe9cc 60%, blur 90 */
+.care-glow { position: absolute; left: 520px; top: -120px; width: 520px; height: 420px; border-radius: 50%; background: rgba(255, 233, 204, .6); filter: blur(90px); pointer-events: none; }
+.care-head { position: relative; flex: none; display: flex; flex-direction: column; align-items: center; width: 100%; }
+.care-top { display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 28px 72px 22px; font: 500 14px/20px var(--sans); color: var(--muted); white-space: nowrap; }
+.care-stepno, .care-help { display: flex; align-items: center; gap: 8px; }
+.care-stepno b { font-weight: 700; color: var(--navy); }
+.care-help a { font-weight: 700; color: var(--primary); }
+.care-help a:hover { color: var(--navy); }
+.care-prog { width: 696px; height: 6px; border-radius: 999px; background: #ede7de; overflow: hidden; }
+.care-prog i { display: block; width: 0; height: 6px; border-radius: 999px; background: linear-gradient(90deg, #ffab2e, #f58b00); transition: width .4s ease-out; }
+.care-form { position: relative; flex: 1 0 auto; display: flex; flex-direction: column; width: 100%; }
+.care-step { flex: 1 0 auto; display: flex; flex-direction: column; width: 100%; min-width: 0; }
+.care-step[hidden] { display: none; }
+.care-step.is-in .care-q { animation: care-in .35s ease-out both; }
+.care-step.is-in.is-back .care-q { animation-name: care-in-back; }
+@keyframes care-in { from { opacity: 0; transform: translateY(16px); } }
+@keyframes care-in-back { from { opacity: 0; transform: translateY(-16px); } }
+/* Question block: centred between the header and the footer (Figma: space-between of three items) */
+.care-q { display: flex; flex-direction: column; align-items: flex-start; gap: 32px; width: 100%; margin: auto 0; padding: 48px 96px 32px; }
+.care-q--welcome { padding-top: 32px; }
+
+/* ---------- Footer navigation ---------- */
+.care-foot { flex: none; display: flex; align-items: center; gap: 20px; width: 100%; height: 168px; padding: 20px 96px 48px; }
+.care-foot--empty { height: 100px; }
+.care-spacer { flex: 1 0 0; }
+.care-back { display: flex; align-items: center; gap: 8px; flex: none; height: 52px; padding: 0 22px 0 18px; border: 1.5px solid rgba(53, 55, 123, .35); border-radius: 999px; font: 700 18px/24px var(--sans); color: var(--body); white-space: nowrap; transition: background-color .2s ease-out, border-color .2s ease-out, color .2s ease-out; }
+.care-back:hover { background: var(--primary-soft); border-color: var(--primary); color: var(--navy); }
+.care-hint { display: flex; align-items: center; gap: 6px; flex: none; font: 500 14px/20px var(--sans); color: var(--muted); white-space: nowrap; }
+.care-link { display: flex; align-items: center; gap: 8px; flex: none; font: 700 16px/24px var(--sans); color: var(--primary); white-space: nowrap; transition: color .2s ease-out, gap .2s ease-out; }
+.care-link:hover { color: var(--navy); gap: 12px; }
