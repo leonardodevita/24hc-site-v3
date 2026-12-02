@@ -1,0 +1,43 @@
+/* Service · 03 Hero (966:5632, 1440x924) */
+.svc03 { position: relative; overflow: hidden; overflow: clip; background: linear-gradient(172.5deg, rgba(255, 255, 255, .2) 8.5143%, rgba(255, 233, 204, .2) 86.066%); }
+.svc03-frame { display: flex; align-items: center; gap: 64px; padding: 32px 80px 96px; }
+.svc03-glow { position: absolute; left: 860px; top: 80px; width: 620px; height: 620px; border-radius: 50%; background: rgba(255, 233, 204, .7); filter: blur(100px); pointer-events: none; }
+.svc03-copy { position: relative; flex: none; width: 718px; display: flex; flex-direction: column; align-items: flex-start; gap: 24px; }
+.svc03-crumb { display: flex; align-items: center; gap: 8px; font: 500 14px/20px var(--sans); color: var(--muted); white-space: nowrap; }
+.svc03-crumb ol { display: flex; align-items: center; gap: 8px; }
+.svc03-crumb li { display: flex; align-items: center; gap: 8px; }
+.svc03-crumb a:hover { color: var(--navy); }
+.svc03-crumb [aria-current] { color: var(--navy); }
+.v3 .svc03-h1 { max-width: 100%; font-size: 48px; line-height: 60px; letter-spacing: -.48px; text-wrap: balance; }
+.svc03-text { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; width: 100%; color: var(--body); }
+.svc03-sub { max-width: 620px; font: 500 20px/32px var(--sans); text-wrap: balance; }
+.svc03-body { max-width: 620px; font: 400 18px/28px var(--sans); }
+.svc03-assure { display: flex; align-items: center; gap: 20px; }
+.svc03-assure li { display: flex; align-items: center; gap: 8px; font: 600 14px/20px var(--sans); letter-spacing: .28px; text-transform: uppercase; color: var(--primary); white-space: nowrap; }
+.svc03-assure i { flex: none; display: flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 13px; background: var(--accent-soft); }
+.svc03-ratings { display: flex; align-items: center; gap: 30px; }
+/* Care request card */
+.svc03-card { position: relative; flex: 1 0 0; min-width: 1px; display: flex; flex-direction: column; align-items: flex-start; overflow: hidden; border: 1px solid var(--border); border-radius: 28px; background: var(--card); box-shadow: 0 32px 72px rgba(27, 29, 69, .2), 0 4px 8px rgba(27, 29, 69, .06); }
+.svc03-photo { position: relative; flex: none; width: 576px; height: 220px; }
+.svc03-photo img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; }
+.svc03-form { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; width: 100%; padding: 24px 32px; }
+.v3 .svc03-form-h { width: 100%; font-size: 28px; line-height: 34px; text-align: center; text-wrap: balance; }
+.svc03-form-p { max-width: 100%; font: 400 16px/24px var(--sans); color: var(--body); }
+.svc03-row { display: flex; align-items: flex-start; gap: 12px; width: 100%; }
+.svc03-field { flex: 1 0 0; min-width: 1px; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; width: 100%; }
+.svc03-form > .svc03-field { flex: none; }
+.svc03-field label { font: 500 14px/20px var(--sans); color: var(--navy); white-space: nowrap; }
+.svc03-input { display: block; width: 100%; height: 56px; margin: 0; padding: 0 16px; border: 1.5px solid var(--border); border-radius: 10px; background: var(--card); font: 400 18px/28px var(--sans); color: var(--navy); appearance: none; -webkit-appearance: none; outline-offset: 0; transition: border-color .2s ease-out; }
+.svc03-input::placeholder { color: var(--muted); opacity: 1; }
+.svc03-input:hover { border-color: #d9d2c6; }
+.svc03-input:focus { border-color: var(--primary); outline: none; }
+.v3 .svc03-input:focus-visible { outline: none; border-radius: 10px; }
+select.svc03-input { padding-right: 44px; background-image: url(/v3/svc-chevron.svg); background-repeat: no-repeat; background-position: right 15px center; background-size: 20px 20px; cursor: pointer; }
+select.svc03-input:invalid { color: var(--muted); }
+.svc03-input[aria-invalid="true"] { border-color: #c0392b; }
+.v3 .svc03-submit { width: 100%; border: 0; }
+.svc03-fine { display: flex; align-items: center; gap: 8px; font: 500 14px/20px var(--sans); color: var(--muted); white-space: nowrap; }
+.svc03-done { display: flex; flex-direction: column; align-items: center; gap: 12px; width: 100%; padding: 32px 0; text-align: center; }
+.svc03-done[hidden] { display: none; }
+.svc03-done-h { font: 600 20px/32px var(--sans); color: var(--navy); }
+.svc03-done-p { font: 500 14px/20px var(--sans); color: var(--muted); }

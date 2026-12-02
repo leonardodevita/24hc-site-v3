@@ -1,0 +1,21 @@
+/* Service · 09 Process (966:5946, 1440x1064) */
+.svc09 { background: linear-gradient(165.77deg, #fff 12.775%, #ffe9cc 153.58%); }
+.svc09-frame { display: flex; align-items: flex-start; justify-content: center; gap: 96px; padding: 80px 120px; }
+.svc09-intro { flex: none; width: 440px; display: flex; flex-direction: column; align-items: flex-start; gap: 24px; }
+.svc09-head { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.v3 .svc09-h2 { max-width: 440px; }
+.svc09-lead { width: 440px; font: 400 20px/32px var(--sans); color: var(--body); }
+.svc09-lead p + p { margin-top: 32px; }
+.svc09-note { width: 440px; font: 400 14px/24px var(--sans); color: var(--body); }
+.svc09-note a:hover { text-decoration: underline; }
+.svc09-steps { position: relative; flex: none; width: 664px; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 20px; }
+.svc09-step { position: relative; display: flex; align-items: flex-start; gap: 24px; width: 100%; }
+/* Rail: one 2px line from the centre of the first number to the centre of the last one, drawn per step */
+.svc09-step:not(:last-child)::before { content: ''; position: absolute; left: 27px; top: 28px; width: 2px; height: calc(100% + 20px); background: var(--border); }
+.v3 .svc09-num { position: relative; flex: none; display: flex; align-items: center; justify-content: center; width: 56px; height: 56px; border: 6px solid var(--page); border-radius: 28px; background: var(--primary); font-size: 22px; line-height: 30px; color: #fff; }
+.svc09-card { position: relative; flex: 1 0 0; min-width: 1px; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 24px 28px; border: 1px solid var(--border); border-radius: 16px; background: var(--card); filter: drop-shadow(0 10px 14px rgba(27, 29, 69, .07)) drop-shadow(0 1px 1px rgba(27, 29, 69, .04)); }
+.svc09-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; }
+.svc09-title { font: 700 22px/30px var(--sans); color: var(--navy); }
+.svc09-tag { flex: none; padding: 4px 10px; border-radius: 999px; background: var(--success-soft); font: 500 12px/20px var(--sans); text-transform: uppercase; color: var(--navy); white-space: nowrap; }
+.svc09-step:first-child .svc09-tag { font: 600 12px/normal var(--sans); letter-spacing: .24px; }
+.svc09-text { max-width: 440px; font: 400 16px/24px var(--sans); color: var(--body); }

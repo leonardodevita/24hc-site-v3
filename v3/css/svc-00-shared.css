@@ -1,0 +1,18 @@
+/* Service template (Figma 966:5598) · pieces shared by several sections */
+.svc00-eb { display: flex; align-items: center; gap: 10px; font: 700 13px/16px var(--sans); letter-spacing: 1.04px; text-transform: uppercase; color: var(--primary); white-space: nowrap; }
+.svc00-eb::before { content: ''; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+.svc00-eb--pad { padding: 8px 16px 8px 0; }
+.svc00-eb--pill { padding: 8px 16px 8px 12px; }
+.v3 .svc00-h2 { font-size: 40px; line-height: 48px; letter-spacing: -.4px; text-wrap: balance; }
+.svc00-glow { position: absolute; border-radius: 50%; filter: blur(100px); pointer-events: none; }
+.svc00-glow--ellipse { width: 560px; height: 420px; }
+.svc00-glow--peach { background: rgba(255, 233, 204, .55); }
+.svc00-glow--lav { background: rgba(231, 231, 243, .55); }
+.svc00-glow--accent { background: rgba(255, 150, 7, .08); }
+.svc00-glow--indigo { width: 760px; height: 760px; background: rgba(74, 77, 171, .34); }
+.svc00-call { display: flex; align-items: center; gap: 8px; font: 400 18px/28px var(--sans); color: var(--muted); white-space: nowrap; }
+.svc00-call a { display: flex; align-items: center; gap: 8px; font: 700 18px/24px var(--sans); color: var(--primary); }
+.svc00-call a:hover span { text-decoration: underline; }
+/* check-circle icon: 18.53px artwork inside a 20px box (inset 7.42% with -4.4% bleed) */
+.svc00-cc { position: relative; flex: none; width: 20px; height: 20px; overflow: hidden; }
+.svc00-cc img { position: absolute; left: .73px; top: .73px; width: 18.53px; height: 18.53px; max-width: none; }
