@@ -160,3 +160,7 @@
 /* ---------- Caregiver video: square edges ---------- */
 .v3 :is(.s09-video, .s09-play, .loc05-video, .loc05-play) { border-radius: 0; }
 .v3 :is(.s09-play, .loc05-play):focus-visible { border-radius: 0; }
+/* Video cards (Why Us, Careers): the thumbnail takes the card's own corners, never its own */
+.v3 .why10-card .why10-thumb, .v3 .why10-card .why10-thumb::after { border-radius: 0; }
+.v3 .why10-card--a .why10-thumb { box-shadow: none; }
+.v3 .why10-play:focus-visible { border-radius: 0; }
