@@ -40,7 +40,8 @@
 .art04-faq { border: 1px solid var(--border); border-radius: 20px; background: #fff; box-shadow: 0 10px 28px rgba(27, 29, 69, .07), 0 1px 2px rgba(27, 29, 69, .04); overflow: hidden; }
 .art04-faq-item + .art04-faq-item { border-top: 1px solid var(--border); }
 .v3 .art04-faq-q { margin: 0; font: inherit; }
-.art04-faq-btn { display: flex; align-items: center; gap: 16px; width: 100%; margin: 0; padding: 22px 28px; border: 0; background: none; font: 700 18px/26px var(--sans); color: var(--navy); text-align: left; cursor: pointer; transition: color .2s ease-out; }
+.art04-faq-btn { display: flex; align-items: center; gap: 16px; width: 100%; margin: 0; padding: 22px 28px; border: 0; background: none; font: 700 18px/26px var(--sans); color: var(--navy); text-align: left; cursor: pointer; transition: color .2s ease-out, padding-bottom .3s ease-out; }
+.art04-faq-item.is-open .art04-faq-btn { padding-bottom: 10px; }
 .art04-faq-btn > span:first-child { flex: 1 0 0; min-width: 1px; }
 .art04-faq-btn:hover { color: var(--primary); }
 .art04-faq-btn:focus-visible { outline: 2px solid var(--primary); outline-offset: -2px; border-radius: 12px; }
@@ -52,7 +53,7 @@
 .art04-faq-panel { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows .3s ease-out, visibility 0s linear .3s; }
 .art04-faq-item.is-open .art04-faq-panel { grid-template-rows: 1fr; visibility: visible; transition: grid-template-rows .3s ease-out, visibility 0s; }
 .art04-faq-in { min-height: 0; overflow: hidden; }
-.art04-faq-a { margin-top: -12px; padding: 0 28px 22px; font: 400 17px/28px var(--sans); color: var(--body); }
+.art04-faq-a { padding: 0 28px 22px; font: 400 17px/28px var(--sans); color: var(--body); }
 .art04-faq-a[data-pending] { font-style: italic; color: var(--muted); }
 .art04-sources { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding-top: 24px; border-top: 1px solid var(--border); white-space: nowrap; }
 .art04-sources-k { font: 700 12px/16px var(--sans); letter-spacing: 1.2px; text-transform: uppercase; color: var(--muted); }

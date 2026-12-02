@@ -94,8 +94,9 @@ export function build() {
 
 if (process.argv.includes('--dump')) { const o = {}; for (const k of ['home', 'hub', ...SVC.map(s => s[0]), 'care']) o[k] = lines(k); console.log(JSON.stringify(o)); }
 else {
-  build();
-  (await import('./v3/build-home.mjs')).buildHome(D.replace(/\/$/, ''));
+  // The old copy-driven generator (build(), css/, site.js) is retired: every route is now a V3 page under v3/pages.
+  fs.rmSync(D, { recursive: true, force: true });
+  await (await import('./v3/build-home.mjs')).buildHome(D.replace(/\/$/, ''));
   if (!process.argv.includes('--no-img')) await (await import('./images.mjs')).images(path.join(D, 'img'));
   console.log('built', fs.readdirSync(D).join(' '));
 }
