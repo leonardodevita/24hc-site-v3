@@ -1,0 +1,6 @@
+/* Services Hub · 02 · Hero (966:4672). The frame starts under the floating nav: 160px top padding includes the 90px nav. */
+.hub02 { margin-top: -90px; background: #35377b; }
+.hub02-in { display: flex; align-items: center; justify-content: space-between; height: 368px; padding: 160px 80px 72px; }
+.hub02-head { flex: 1 0 0; min-width: 1px; display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; color: #fff; }
+.v3 .hub02-h1 { align-self: stretch; font-size: 52px; line-height: 60px; letter-spacing: -.52px; color: #fff; }
+.hub02-sub { width: 653px; font: 400 20px/32px var(--sans); }

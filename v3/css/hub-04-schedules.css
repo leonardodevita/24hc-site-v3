@@ -1,0 +1,29 @@
+/* Services Hub · 04 · Choose a care schedule (966:4748) */
+.hub04 { background: linear-gradient(171.811deg, rgba(255, 255, 255, .2) 10.856%, rgba(255, 233, 204, .2) 85.392%); }
+.hub04-in { display: flex; flex-direction: column; align-items: flex-start; gap: 48px; padding: 80px; }
+.hub04-head { flex: none; width: 1280px; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+.hub04-eyebrow { display: flex; align-items: center; gap: 10px; padding: 8px 16px 8px 12px; border-radius: 999px; font: 700 13px/16px var(--sans); letter-spacing: 1.04px; text-transform: uppercase; color: var(--primary); white-space: nowrap; }
+.hub04-eyebrow img { flex: none; width: 8px; height: 8px; }
+.v3 .hub04-h2 { align-self: stretch; font-size: 40px; line-height: 48px; letter-spacing: -.4px; }
+.hub04-lede { width: 596px; font: 400 20px/32px var(--sans); color: var(--body); }
+.hub04-cols { flex: none; width: 100%; display: flex; align-items: flex-start; gap: 24px; }
+.hub04-plan { flex: 1 0 0; min-width: 1px; align-self: stretch; display: flex; flex-direction: column; align-items: flex-start; gap: 20px; overflow: hidden; padding: 36px 32px; border: 1px solid var(--border); border-radius: 16px; background: var(--card); box-shadow: 0 10px 28px rgba(27, 29, 69, .07), 0 1px 2px rgba(27, 29, 69, .04); }
+.hub04-plan--featured { border: 2px solid var(--primary); }
+.hub04-top { flex: none; width: 100%; display: flex; align-items: center; justify-content: space-between; }
+.hub04-ico { flex: none; display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 999px; background: var(--primary-soft); }
+.hub04-tag { flex: none; display: flex; align-items: flex-start; gap: 8px; padding: 6px 12px; border-radius: 999px; background: var(--accent-soft); font: 700 13px/16px var(--sans); letter-spacing: 1.04px; text-transform: uppercase; color: var(--navy); white-space: nowrap; }
+.hub04-tag img { flex: none; width: 16px; height: 16px; }
+.hub04-tag span { width: 129px; height: 15px; }
+.hub04-title { flex: none; width: 100%; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+.v3 .hub04-name { align-self: stretch; font-size: 30px; line-height: 38px; letter-spacing: -.15px; }
+.hub04-sub { font: 600 18px/28px var(--sans); color: var(--primary); }
+.hub04-best { flex: none; width: 100%; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+.hub04-label { font: 700 13px/16px var(--sans); letter-spacing: 1.04px; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+.hub04-best-text { font: 400 16px/24px var(--sans); color: var(--body); }
+.hub04-row { flex: none; width: 100%; margin: 0; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; padding: 12px 0; border-top: 1px solid var(--border); font-size: 14px; line-height: 20px; }
+.hub04-row dt { font-weight: 500; color: var(--muted); white-space: nowrap; }
+.hub04-row dd { margin: 0; font-weight: 600; color: var(--navy); }
+.hub04-spacer { flex: none; width: 100%; height: 1px; }
+.hub04-link { flex: none; display: flex; align-items: center; gap: 8px; font: 700 16px/24px var(--sans); color: var(--primary); white-space: nowrap; }
+.hub04-link img { flex: none; width: 18px; height: 18px; transition: transform .2s ease-out; }
+.hub04-link:hover img { transform: translateX(3px); }

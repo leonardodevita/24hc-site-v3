@@ -1,0 +1,46 @@
+/* Services Hub · 03 · Services directory (966:4676) */
+.hub03 { background: #fffcf8; overflow: hidden; overflow: clip; }
+.hub03-in { display: flex; flex-direction: column; align-items: flex-start; gap: 40px; padding: 80px; }
+.hub03-glow { position: absolute; left: 1040px; top: 578px; width: 560px; height: 420px; border-radius: 50%; background: rgba(255, 233, 204, .55); filter: blur(100px); pointer-events: none; }
+/* Featured service */
+.hub03-feat { position: relative; flex: none; width: 100%; display: flex; align-items: flex-start; overflow: hidden; border: 1px solid var(--border); border-radius: 16px; background: var(--cream); }
+.hub03-feat-img { position: relative; flex: none; align-self: stretch; width: 620px; }
+.hub03-feat-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.hub03-feat-body { flex: 1 0 0; min-width: 1px; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 16px; padding: 48px 56px; }
+.hub03-tags { display: flex; align-items: flex-start; gap: 8px; }
+.hub03-tag { flex: none; display: flex; align-items: flex-start; gap: 8px; padding: 6px 12px; border-radius: 999px; font: 700 13px/16px var(--sans); letter-spacing: 1.04px; text-transform: uppercase; white-space: nowrap; }
+.hub03-tag img { flex: none; width: 16px; height: 16px; }
+.hub03-tag--accent { background: var(--accent-soft); color: var(--navy); }
+.hub03-tag--soft { background: var(--primary-soft); color: var(--primary); }
+.hub03-tag-fixed { width: 129px; height: 15px; }
+.v3 .hub03-feat-title { align-self: stretch; font-size: 30px; line-height: 38px; letter-spacing: -.15px; }
+.hub03-feat-text { width: 545px; font: 400 18px/28px var(--sans); color: var(--body); }
+.hub03-benefits { align-self: stretch; display: flex; flex-direction: column; gap: 10px; padding: 4px 0 8px; }
+.hub03-benefits li { display: flex; align-items: center; gap: 10px; font: 400 16px/24px var(--sans); color: var(--navy); }
+.hub03-benefits li > span:last-child { flex: 1 0 0; min-width: 1px; }
+.hub03-check { flex: none; display: flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 999px; background: var(--primary); }
+.hub03-ctas { display: flex; align-items: center; gap: 16px; }
+.hub03-call { font: 400 16px/24px var(--sans); color: var(--body); white-space: nowrap; }
+.hub03-call a { font-weight: 700; color: var(--primary); }
+/* Service grid */
+.hub03-grid { position: relative; flex: none; width: 100%; display: flex; flex-direction: column; gap: 24px; }
+.hub03-row { display: flex; align-items: flex-start; gap: 24px; }
+.hub03-card { flex: 1 0 0; min-width: 1px; align-self: stretch; display: flex; flex-direction: column; align-items: flex-start; overflow: hidden; border: 1px solid var(--border); border-radius: 24px; background: #fff; transition: transform .25s ease-out, box-shadow .25s ease-out; }
+.hub03-card:hover { transform: translateY(-4px); box-shadow: var(--e200); }
+.hub03-card-img { position: relative; flex: none; width: 100%; height: 220px; }
+.hub03-card-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.hub03-card-body { flex: none; width: 100%; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding: 24px 28px 28px; }
+.hub03-card-tag { flex: none; padding: 4px 10px; border-radius: 999px; background: #fff0db; font: 700 12px/16px var(--sans); letter-spacing: .6px; text-transform: uppercase; color: #9e5400; white-space: nowrap; }
+.v3 .hub03-card-title { align-self: stretch; font-size: 22px; line-height: 30px; }
+.hub03-card-text { align-self: stretch; font: 400 16px/24px var(--sans); color: var(--body); }
+.hub03-card-more { align-self: stretch; display: flex; align-items: center; gap: 8px; font: 700 15px/20px var(--sans); color: #35377b; white-space: nowrap; }
+.hub03-card-more img { flex: none; width: 18px; height: 18px; transition: transform .2s ease-out; }
+.hub03-card:hover .hub03-card-more img { transform: translateX(3px); }
+/* Help card */
+.hub03-help { flex: none; align-self: stretch; width: 410px; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 16px; overflow: hidden; padding: 40px 36px; border-radius: 16px; background: var(--primary); color: #fff; }
+.hub03-help-ico { flex: none; display: flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 999px; background: rgba(255, 255, 255, .12); }
+.v3 .hub03-help-title { width: 251px; font-size: 30px; line-height: 38px; letter-spacing: -.15px; color: #fff; }
+.hub03-help-text { width: 259px; font: 400 16px/24px var(--sans); }
+.v3 .hub03-help-btn { width: 100%; }
+.hub03-help-call { align-self: stretch; font: 400 16px/24px var(--sans); }
+.hub03-help-call a { font-weight: 700; }
