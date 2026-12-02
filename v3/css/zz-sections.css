@@ -144,3 +144,19 @@
   .v3 .loc06-card:last-child .loc06-fig { color: #e87400; }
 }
 .v3 .nb { white-space: nowrap; }
+
+/* ---- Site-wide check mark: one rounded glyph (Magnific stock icon), white on a solid green disc instead of the thin tick on a pale circle ---- */
+.v3 :is(.s11-check, .car07-ck, .hub06-check, .loc04-chk, .svc10-checks i, .why04-check, .why07-ck, .why08-ck, .why09-ck) { background: var(--success); }
+.v3 :is(.s11-check, .car07-ck, .hub06-check, .loc04-chk, .svc10-checks i, .why04-check, .why07-ck, .why08-ck, .why09-ck) img { filter: brightness(0) invert(1); }
+
+/* ---------- Testimonial walls: columns share one height, photos fill what the quote leaves ---------- */
+@media (min-width: 1024px) {
+  .v3 :is(.s12-wall, .hub07-wall, .why11-cards, .loc10-wall, .svc11-wall) { align-items: stretch; }
+  .v3 :is(.s12-col, .hub07-col, .why11-col, .loc10-col, .svc11-col) { height: auto; margin-top: 0; padding-top: 0; align-items: stretch; }
+  .v3 :is(.s12-photo, .hub07-photo, .why11-photo, .loc10-photo, .svc11-photo) { flex: 1 0 300px; width: 100%; height: auto; min-height: 300px; }
+}
+.v3 :is(.s12-photo, .hub07-photo, .why11-photo, .loc10-photo, .svc11-photo) img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+/* ---------- Caregiver video: square edges ---------- */
+.v3 :is(.s09-video, .s09-play, .loc05-video, .loc05-play) { border-radius: 0; }
+.v3 :is(.s09-play, .loc05-play):focus-visible { border-radius: 0; }
