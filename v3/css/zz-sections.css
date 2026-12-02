@@ -185,3 +185,57 @@
 .v3 :is(.car00-checks, .car07-list, .loc04-tasks, .svc06-items, .svc08-list, .hub06-list, .loc07-checks, .hub03-benefits, .s11-match-list, .why08-match-list, .svc10-checks, .art04-card-checks, .art04-take-list, .s18-assure, .why13-assure, .loc15-assure, .svc03-assure) > * > :is(span, i):first-child > img { width: 58%; height: 58%; }
 .v3 .why09-ck { width: 1.25em; height: 1.25em; }
 .v3 .why09-ck img { width: 58%; height: 58%; }
+
+/* ---------- Photos that break up copy-and-icon columns ---------- */
+.v3 .vph { position: relative; width: 100%; margin: 0; border-radius: 24px; overflow: hidden; box-shadow: var(--e100); }
+.v3 .vph img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.v3 .vph--steps { aspect-ratio: 4 / 5; margin-top: 16px; border-radius: 220px 220px 24px 24px; }
+.v3 .vph--faq { aspect-ratio: 4 / 3; border-radius: 24px 120px 24px 24px; }
+.v3 :is(.s15-intro, .hub08-left, .loc12-left, .car10-left, .svc13-left) { gap: 28px; }
+@media (max-width: 1023px) {
+  .v3 .vph--faq { display: none; }
+  .v3 .vph--steps { aspect-ratio: 16 / 9; border-radius: 24px; }
+}
+
+/* ---------- Pasadena 08 · steps as a ruled sequence beside a photo (no longer a twin of the services block above) ---------- */
+.v3 .loc08-frame { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 56px 72px; align-items: stretch; }
+.v3 .loc08-intro { grid-column: 1 / -1; flex-direction: row; align-items: flex-end; justify-content: space-between; width: auto; gap: 48px; }
+.v3 .loc08-head { width: auto; max-width: 720px; }
+.v3 .loc08-h2, .v3 .loc08-sub { width: auto; }
+.v3 .loc08-photo { height: 100%; min-height: 420px; border-radius: 24px 24px 24px 160px; }
+.v3 .loc08-photo img { position: absolute; inset: 0; }
+.v3 .loc08-steps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; align-content: stretch; border-top: 1px solid var(--navy); }
+.v3 .loc08-step { flex-direction: column; gap: 20px; padding: 32px 32px 36px 0; border: 0; border-bottom: 1px solid var(--border); border-radius: 0; background: none; box-shadow: none; }
+.v3 .loc08-step:nth-child(even) { padding-left: 32px; padding-right: 0; border-left: 1px solid var(--border); }
+.v3 .loc08-step:nth-child(n+3) { border-bottom: 0; }
+.v3 .loc08-num { justify-content: flex-start; width: auto; height: auto; border: 0; border-radius: 0; background: none; font-size: 72px; line-height: 64px; letter-spacing: -2px; color: var(--accent); }
+.v3 .loc08-num::before { content: '0'; color: rgba(27, 29, 69, .14); }
+@media (max-width: 1023px) {
+  .v3 .loc08-frame { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  .v3 .loc08-intro { flex-direction: column; align-items: flex-start; gap: 24px; }
+  .v3 .loc08-photo { height: auto; min-height: 0; aspect-ratio: 16 / 9; border-radius: 24px 24px 24px 96px; }
+}
+@media (max-width: 767px) {
+  .v3 .loc08-steps { grid-template-columns: minmax(0, 1fr); }
+  .v3 .loc08-step, .v3 .loc08-step:nth-child(even) { flex-direction: row; gap: 20px; padding: 22px 0; border-left: 0; border-bottom: 1px solid var(--border); }
+  .v3 .loc08-step:last-child { border-bottom: 0; }
+  .v3 .loc08-num { flex: none; width: 64px; font-size: 44px; line-height: 44px; letter-spacing: -1px; }
+  .v3 .loc08-photo { aspect-ratio: 4 / 3; border-radius: 20px 20px 20px 72px; }
+}
+
+/* Pasadena office: live Google map */
+.v3 .loc11-map { min-height: 420px; }
+.v3 .loc11-gmap { position: absolute; inset: 0; display: block; width: 100%; height: 100%; border: 0; }
+
+/* ---------- Dark sections: the background light drifts slowly ---------- */
+@keyframes v3-drift-a { from { translate: -70px -30px; scale: 1; } to { translate: 150px 70px; scale: 1.18; } }
+@keyframes v3-drift-b { from { translate: 90px 40px; scale: 1.12; } to { translate: -160px -60px; scale: 1; } }
+@media (prefers-reduced-motion: no-preference) {
+  .v3 [class*="-glow--indig"], .v3 [class*="-glow"]:not([class*="-glow--"]) { animation: v3-drift-a 16s ease-in-out infinite alternate; will-change: translate; }
+  .v3 [class*="-glow--accen"], .v3 [class*="-glow--peach"], .v3 [class*="-glow--lavender"] { animation: v3-drift-b 20s ease-in-out infinite alternate; will-change: translate; }
+}
+
+/* Why Us 09: each guarantee has its own icon */
+.v3 .why09-gi { flex: none; display: flex; align-items: center; justify-content: flex-start; width: 40px; height: 40px; }
+.v3 .why09-gi img { width: 100%; height: 100%; object-fit: contain; object-position: left center; }
+@media (max-width: 767px) { .v3 .why09-gi { width: 30px; height: 30px; } }
