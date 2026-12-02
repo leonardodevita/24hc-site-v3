@@ -245,3 +245,25 @@
 .v3 [class*="-card-meta"] { margin-top: auto; }
 .v3 .why10-videos { align-items: stretch; }
 .v3 .why10-videos .why10-card, .v3 .car09 .why10-card--a { align-self: stretch; }
+
+/* ---------- Request Care dialog ---------- */
+html.cm-open { overflow: hidden; }
+.cm { position: fixed; inset: 0; z-index: 1000; display: none; align-items: center; justify-content: center; background: rgba(13, 14, 40, .62); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); zoom: calc(1 / var(--z, 1)); }
+.cm.is-open { display: flex; animation: cm-fade .2s ease-out; }
+/* As large as the screen allows, keeping the flow's own 1440 x 866 proportion so every step fits without scrolling */
+.cm-box { --h: min(100dvh - 40px, 880px); position: relative; height: var(--h); width: min(100vw - 40px, calc(var(--h) * 1.663)); border-radius: 28px; background: #fffcf8; box-shadow: 0 40px 100px rgba(8, 9, 30, .5); }
+.cm-frame { display: block; width: 100%; height: 100%; border: 0; border-radius: 28px; opacity: 0; transition: opacity .2s ease-out; }
+.cm.is-ready .cm-frame { opacity: 1; }
+.cm-x { position: absolute; right: -14px; top: -14px; display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 0; border-radius: 50%; background: #fff; color: var(--navy, #1b1d45); box-shadow: 0 6px 20px rgba(8, 9, 30, .35); cursor: pointer; }
+.cm-x:hover { background: var(--accent-soft, #ffe9cc); }
+.cm-x:focus-visible { outline: 3px solid var(--accent, #ff9607); outline-offset: 2px; }
+@keyframes cm-fade { from { opacity: 0; } }
+@media (max-width: 767px) {
+  .cm-box { width: 100vw; height: 100dvh; border-radius: 0; }
+  .cm-frame { border-radius: 0; }
+  .cm-x { right: 12px; top: 12px; width: 40px; height: 40px; }
+}
+/* The flow inside the dialog: no outer page, the card is the dialog */
+html.care-embed body.pg-care { background: #fffcf8; }
+html.care-embed .care-card { max-width: none; border: 0; border-radius: 0; box-shadow: none; }
+@media (min-width: 768px) and (max-width: 1023px) { .cm-box { --h: calc(100dvh - 48px); width: calc(100vw - 48px); } }
