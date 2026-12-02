@@ -243,7 +243,6 @@ export default function renderService(d) {
       ${btnPrimary('Request Care')}
       ${orCall()}
       <p class="svc09-note">You can also send us a text at <a href="${SMS}">(818) 826-2448</a> for more information.</p>
-      <figure class="vph vph--steps"><img src="/v3/16-article-copd.webp" alt="A Caregiver checking a client’s blood pressure at home" loading="lazy" width="1600" height="900"></figure>
     </div>
     <ol class="svc09-steps">
       ${proc.steps.map((s, i) => `<li class="svc09-step">
@@ -349,7 +348,6 @@ export default function renderService(d) {
       <p class="svc00-eb svc13-eb">${esc(faq.eyebrow)}</p>
       <h2 class="svc00-h2 svc13-h2 serif"${w(faq.h2w)}>${esc(faq.h2)}</h2>
       <p class="svc13-sub"${w(faq.subw)}>${esc(faq.sub)}</p>
-      <figure class="vph vph--faq"><img src="/v3/06-photo-companion.webp" alt="A Caregiver organising medication in the kitchen" loading="lazy" width="1600" height="900"></figure>
       <div class="svc13-help">
         <h3 class="svc13-help-h">Still have questions?</h3>
         <p class="svc13-help-p">Call to speak with our Care Manager, Monday through Friday, 9am to 5pm.</p>
