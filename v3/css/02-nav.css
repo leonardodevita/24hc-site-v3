@@ -129,3 +129,15 @@
   .s02-foot-meta p { font-size: 13px; }
 }
 .v3 .s02-svc-arrow { display: none; } /* removed on request: it crowded the row label on hover */
+
+/* Desktop: a top item opens only its own subsection, as a dropdown under that item (set by 02-nav.js) */
+@media (min-width: 1024px) {
+  .s02-mega[data-view] { left: calc(var(--mx, 80px) - 20px); right: auto; width: max-content; padding: 20px; gap: 0; border-radius: 24px; }
+  .s02-mega[data-view] .s02-foot, .s02-mega[data-view] .s02-banner, .s02-mega[data-view] .s02-feature, .s02-mega[data-view] .s02-group .s02-over { display: none; }
+  .s02-mega[data-view="services"] .s02-explore, .s02-mega[data-view]:not([data-view="services"]) .s02-services { display: none; }
+  .s02-mega[data-view] .s02-explore { width: auto; }
+  .s02-mega[data-view] .s02-group { display: none; flex: none; min-width: 220px; }
+  .s02-mega[data-view="areas"] .s02-group[data-view="areas"], .s02-mega[data-view="resources"] .s02-group[data-view="resources"] { display: flex; }
+  .s02-mega[data-view] .s02-link--top { align-items: center; white-space: nowrap; }
+  .s02-mega[data-view] .s02-link--top span { width: auto !important; }
+}

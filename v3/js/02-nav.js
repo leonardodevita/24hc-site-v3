@@ -1,4 +1,4 @@
-// Mega menu: opens on hover, focus or click of a nav item with a chevron. Esc and outside click close it.
+// Mega menu: each top item opens its own subsection; the burger opens the whole panel. Opens on hover, focus or click of a nav item with a chevron. Esc and outside click close it.
 (() => {
   const header = document.querySelector('.s02'); if (!header) return;
   const panel = header.querySelector('.s02-mega'), scrim = document.querySelector('.s02-scrim');
@@ -12,6 +12,10 @@
     active = t;
     triggers.forEach(x => x.setAttribute('aria-expanded', String(x === t)));
     burger.setAttribute('aria-expanded', String(t === burger)); burger.setAttribute('aria-label', t === burger ? 'Close menu' : 'Open menu');
+    // a top item shows only its own subsection, as a dropdown under it; the burger shows the whole panel
+    const view = t.dataset.mega;
+    if (view) { let x = 0; for (let el = t; el && el !== header; el = el.offsetParent) x += el.offsetLeft; panel.dataset.view = view; panel.style.setProperty('--mx', x + 'px'); }
+    else { delete panel.dataset.view; }
     panel.hidden = false; panel.offsetHeight;
     panel.classList.add('is-open'); scrim.classList.add('is-open');
   };
