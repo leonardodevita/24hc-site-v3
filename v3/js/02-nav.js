@@ -44,4 +44,15 @@
   document.addEventListener('keydown', e => e.key === 'Escape' && close(true));
   document.addEventListener('pointerdown', e => { if (active && !header.querySelector('.s02-bar').contains(e.target) && !panel.contains(e.target)) close(); });
   panel.addEventListener('click', e => e.target.closest('a') && close());
+  // Tablet and mobile drawer: section titles collapse and expand their list (Services starts open)
+  const small = matchMedia('(max-width: 1023px)');
+  const heads = [...panel.querySelectorAll('.s02-services > .s02-services-head .s02-over, .s02-group > .s02-over')];
+  const sync = () => heads.forEach(h => { const box = h.closest('.s02-services, .s02-group');
+    if (small.matches) { h.setAttribute('role', 'button'); h.tabIndex = 0; h.setAttribute('aria-expanded', String(box.classList.contains('is-exp'))); }
+    else { h.removeAttribute('role'); h.removeAttribute('tabindex'); h.removeAttribute('aria-expanded'); } });
+  heads.forEach(h => { const box = h.closest('.s02-services, .s02-group');
+    const toggle = () => { if (!small.matches) return; const on = !box.classList.contains('is-exp'); heads.forEach(x => x.closest('.s02-services, .s02-group').classList.remove('is-exp')); box.classList.toggle('is-exp', on); sync(); };
+    h.addEventListener('click', toggle);
+    h.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } }); });
+  panel.querySelector('.s02-services').classList.add('is-exp'); sync(); small.addEventListener('change', sync);
 })();

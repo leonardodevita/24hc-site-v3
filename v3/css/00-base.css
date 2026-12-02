@@ -80,3 +80,6 @@ body.v3 { margin: 0; background: var(--cream); color: var(--body); font: 400 16p
 .v3 .fit-on > .frame { padding-top: 72px; padding-bottom: 56px; }
 /* Below desktop, fixed pixel widths written inline in the markup never exceed their container (sprite images keep their oversize crops) */
 @media (max-width: 1023px) { .v3 main [style*="width:"]:not(img) { max-width: 100%; } }
+
+/* Photos never stretch: when a box does not match the picture's proportions (responsive widths, fitted sections), crop instead */
+img:where(:not([src$=".svg"])) { object-fit: cover; } /* lowest specificity, so any object-fit set elsewhere wins */

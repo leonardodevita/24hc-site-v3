@@ -163,3 +163,30 @@
   .s02-post-tag { padding: 0 4px; font: 700 12px/16px var(--sans); letter-spacing: .96px; text-transform: uppercase; color: var(--muted); }
   .s02-post-t { padding: 0 4px; font-size: 18px; line-height: 24px; color: var(--navy); }
 }
+
+/* Tablet and mobile drawer: one column of collapsible sections, Request Care pinned at the bottom (toggles in 02-nav.js) */
+@media (max-width: 1023px) {
+  /* at the top of the page the utility bar sits above the header, so leave room for it */
+  .v3 .s02-mega { padding: 8px 20px 0; gap: 0; max-height: calc(100vh - 148px); max-height: calc(100dvh - 148px); }
+  .s02-cols { flex-direction: column; flex-wrap: nowrap; gap: 0; }
+  .s02-services, .s02-explore { width: 100%; flex: none; gap: 0; }
+  .s02-groups { flex-direction: column; flex-wrap: nowrap; gap: 0; }
+  .s02-group { flex: none; width: 100%; gap: 0; }
+  .s02-services, .s02-group { border-bottom: 1px solid var(--border); }
+  .s02-services-head { padding: 0; }
+  .s02-services-head .s02-all { display: none; }
+  .s02-mega .s02-services-head .s02-over, .s02-mega .s02-group > .s02-over { flex: 1; display: flex; align-items: center; justify-content: space-between; min-height: 56px; padding: 0 4px; font: 600 18px/24px var(--sans); letter-spacing: 0; text-transform: none; color: var(--navy); cursor: pointer; }
+  .s02-services-head .s02-over::after, .s02-group > .s02-over::after { content: ''; width: 16px; height: 16px; background: url(/v3/nav-chevron-down.svg) center / contain no-repeat; transition: transform .2s ease-out; }
+  .is-exp > .s02-over::after, .is-exp > .s02-services-head .s02-over::after { transform: rotate(180deg); }
+  .s02-svcs, .s02-group .s02-links { display: none; padding-bottom: 12px; }
+  .is-exp > .s02-svcs, .is-exp > .s02-links { display: flex; flex-direction: column; flex-wrap: nowrap; }
+  .s02-svc { padding: 8px 4px; }
+  .s02-svc-copy { white-space: normal; }
+  .s02-links li { width: 100%; }
+  .s02-link { min-height: 44px; padding: 10px 4px; white-space: normal; }
+  .s02-link span { width: auto !important; }
+  .s02-banner { margin: 20px 0; }
+  .s02-banner-copy { padding: 20px; align-items: stretch; text-align: center; }
+  .s02-foot { position: sticky; bottom: 0; flex-direction: column; align-items: stretch; gap: 12px; margin: 0 -20px; padding: 16px 20px; background: var(--card); }
+  .s02-foot-meta { display: none; }
+}

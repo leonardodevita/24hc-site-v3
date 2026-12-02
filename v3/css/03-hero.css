@@ -74,6 +74,8 @@
   .s03-photo, .s03-card { width: 100%; }
   .s03-card { padding: 16px; gap: 12px; border-radius: 20px; }
   .s03-photo, .s03-photo span { border-radius: 20px; }
+  /* the column is narrower than the 280px the Figma crop was set for: keep each photo's own proportions, cropped from the centre */
+  .s03-photo img { left: 50% !important; width: auto !important; transform: translateX(-50%); }
   .s03-q { width: auto !important; font-size: 14px; line-height: 22px; }
   .s03-by { gap: 8px; }
   .s03-av { width: 32px; height: 32px; font-size: 14px; }
