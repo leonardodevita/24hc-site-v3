@@ -145,6 +145,7 @@
   .s02-mega[data-view="services"] .s02-banner-photo img { left: 0; top: -20%; width: 100%; height: 140%; object-fit: cover; }
   .s02-mega[data-view="services"] .s02-banner-copy { flex: 1 0 auto; padding: 20px; }
   .s02-mega[data-view="services"] .s02-banner-b { width: auto; }
+  .s02-mega[data-view="services"] .s02-banner-t { white-space: normal; }
   /* Service Areas and Resources */
   .s02-mega[data-view="areas"] .s02-view[data-view="areas"], .s02-mega[data-view="resources"] .s02-view[data-view="resources"] { display: flex; flex: 1 1 0; min-width: 0; gap: 24px; align-items: stretch; }
   .s02-view-main { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 12px; }
