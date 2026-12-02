@@ -115,7 +115,7 @@ const steps = [
   /* 02 About them */
   step(2, '967:5815', 'Your loved one', `
     <div class="care-q">
-      ${head('About your loved one', 'Tell us a little about your loved one.', 'This helps us match a caregiver they’ll feel comfortable with.', { id: 2 })}
+      ${head('About your loved one', 'Tell us a little about your loved one.', 'This helps us match a caregiver they’ll feel comfortable with.', { w: 600, id: 2 })}
       <fieldset class="care-set" data-req aria-describedby="care-gender-err">
         <legend class="care-legend">Gender</legend>
         <div class="care-tiles care-tiles--row">

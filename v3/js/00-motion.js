@@ -12,7 +12,8 @@
       sec.classList.toggle('fit-on', innerWidth >= 1024);
       if (innerWidth < 1024) return;
       var other = sec.offsetHeight - el.offsetHeight;
-      var k = Math.max(0.5, Math.min(1, (vh - other) / el.offsetHeight));
+      var cap = parseFloat(el.getAttribute('data-fit')) || 1; /* widest the layout allows */
+      var k = Math.max(0.5, Math.min(cap, (vh - other) / el.offsetHeight));
       if (k < 1) el.style.zoom = k.toFixed(4);
     });
   }

@@ -53,3 +53,11 @@
 .v3 .s09-lb-close:focus-visible { outline: 2px solid #fff; outline-offset: 3px; border-radius: 22px; }
 html.s09-lb-lock, html.s09-lb-lock body { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) { .s09-lb { transition: none; } }
+
+/* Desktop one-screen layout (class set by 00-motion.js): video on the left, the four trust points stacked in a column on its right */
+.v3 .fit-on .s09-frame { display: grid; grid-template-columns: auto minmax(264px, 1fr); column-gap: 40px; row-gap: 32px; align-items: stretch; }
+.v3 .fit-on .s09-header { grid-column: 1 / -1; }
+.v3 .fit-on .s09-trust { flex-direction: column; align-items: stretch; width: auto; }
+.v3 .fit-on .s09-trust-item { padding: 0; border-left: 0; border-top: 1px solid rgba(255, 255, 255, .14); }
+.v3 .fit-on .s09-trust-item:first-child { border-top: 0; }
+.v3 .fit-on .s09-trust-item p { width: auto !important; }

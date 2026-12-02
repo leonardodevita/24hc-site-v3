@@ -41,3 +41,4 @@ select.svc03-input:invalid { color: var(--muted); }
 .svc03-done[hidden] { display: none; }
 .svc03-done-h { font: 600 20px/32px var(--sans); color: var(--navy); }
 .svc03-done-p { font: 500 14px/20px var(--sans); color: var(--muted); }
+.svc03-form.is-sent > :not(.svc03-done) { display: none; }
