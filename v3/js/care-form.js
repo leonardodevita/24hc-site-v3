@@ -1,0 +1,118 @@
+/* Care Request multistep flow (/care-request). One step visible at a time. Nothing is sent: the last step shows the confirmation. */
+(function () {
+  var card = document.querySelector('[data-care]');
+  if (!card) return;
+  var $ = function (s, r) { return (r || card).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || card).querySelectorAll(s)); };
+  var form = $('[data-care-form]'), steps = $$('.care-step'), head = $('.care-head'), bar = $('[data-care-bar]'), prog = $('.care-prog');
+  var stepno = $('[data-care-stepno]'), alertBox = $('[data-care-alert]'), photos = $$('.care-photo'), ctxs = $$('.care-ctx');
+  var LAST = steps.length - 1, QUESTIONS = LAST - 1, i = 0, timer = 0, pointer = false;
+  var RULES = {
+    zip: function (v) { return /^\d{5}$/.test(v.trim()); },
+    name: function (v) { return v.trim().length >= 2 && /[A-Za-zÀ-ɏ]/.test(v); },
+    phone: function (v) { return digits(v).length === 10; },
+    email: function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()); }
+  };
+  function digits(v) { var d = v.replace(/\D/g, ''); return d.length === 11 && d[0] === '1' ? d.slice(1) : d; }
+  function val(name) { var el = form.querySelector('[name="' + name + '"]:checked'); return el ? el.value : ''; }
+
+  function show(n, back) {
+    clearTimeout(timer);
+    var prev = steps[i], s = steps[n];
+    prev.hidden = true; prev.classList.remove('is-in', 'is-back');
+    i = n; s.hidden = false; s.classList.add('is-in'); s.classList.toggle('is-back', !!back);
+    photos.forEach(function (p, k) { p.classList.toggle('is-on', k === i); });
+    ctxs.forEach(function (c, k) { c.hidden = k !== i; });
+    var pct = i === 0 ? 0 : Math.min(i, QUESTIONS) / QUESTIONS * 100;
+    bar.style.width = pct + '%'; prog.setAttribute('aria-valuenow', Math.round(pct));
+    var label = s.getAttribute('data-label').split('|');
+    stepno.innerHTML = '<b></b><span aria-hidden="true">·</span><span></span>';
+    stepno.firstChild.textContent = label.length > 1 ? label[0] : 'Step ' + i + ' of ' + QUESTIONS;
+    stepno.lastChild.textContent = label[label.length - 1];
+    alertBox.textContent = '';
+    if (i === LAST - 1) summary();
+    window.scrollTo(0, 0);
+    var target = (i === 6 || i === 8 ? $('.care-input', s) : i === 7 ? $('.care-textarea', s) : null) || $('.care-h', s);
+    target.focus({ preventScroll: true });
+  }
+
+  function setErr(p, on) { p.hidden = !on; p.textContent = on ? p.getAttribute('data-msg') : ''; }
+  function validate() {
+    var s = steps[i], first = null, msg = '';
+    $$('[data-req], [data-req-any]', s).forEach(function (g) {
+      var p = document.getElementById(g.getAttribute('aria-describedby')), ok = !!g.querySelector('input:checked');
+      setErr(p, !ok);
+      if (!ok && !first) { first = g.querySelector('input'); msg = p.getAttribute('data-msg'); }
+    });
+    $$('[data-rule]', s).forEach(function (el) {
+      var p = document.getElementById(el.getAttribute('aria-describedby')), ok = RULES[el.getAttribute('data-rule')](el.value);
+      el.setAttribute('aria-invalid', ok ? 'false' : 'true'); setErr(p, !ok);
+      if (!ok && !first) { first = el; msg = p.getAttribute('data-msg'); }
+    });
+    if (first) { alertBox.textContent = msg; first.focus(); }
+    return !first;
+  }
+  function next() { if (i < LAST && validate()) show(i + 1); }
+
+  function summary() {
+    var who = val('who'), age = val('age'), n = $$('[name="needs"]:checked', form).length, zip = form.elements.zip.value.trim();
+    who = who === 'Myself' || who === 'Someone else' ? who : who.replace(/^My /, '').replace(/^./, function (c) { return c.toUpperCase(); });
+    var data = { who: [who, age].filter(Boolean).join(', '), needs: n ? n + (n === 1 ? ' need' : ' needs') : '', start: val('start'), zip: RULES.zip(zip) ? zip : '' };
+    Object.keys(data).forEach(function (k) { var el = $('[data-sum="' + k + '"]'); el.hidden = !data[k]; el.lastElementChild.textContent = data[k]; });
+  }
+  function count() {
+    var n = $$('[name="needs"]:checked', form).length;
+    $('[data-care-count] span').textContent = n + ' selected';
+  }
+  /* Availability note: shown for Southern California ZIP codes (900xx to 935xx). The city name needs a real lookup; only Pasadena (911xx) is named. */
+  function zipNote() {
+    var v = form.elements.zip.value.trim(), note = $('[data-care-zipnote]'), p3 = +v.slice(0, 3), ok = RULES.zip(v) && p3 >= 900 && p3 <= 935;
+    if (ok) $('[data-care-zipcity]').textContent = p3 === 911 ? 'Pasadena, CA' : v;
+    note.hidden = !ok;
+  }
+
+  form.addEventListener('submit', function (e) { e.preventDefault(); });
+  card.addEventListener('pointerdown', function () { pointer = true; });
+  card.addEventListener('click', function (e) {
+    var t = e.target.closest('[data-care-next], [data-care-back], [data-care-skip], [data-care-edit]');
+    if (!t) return;
+    if (t.hasAttribute('data-care-next')) next();
+    else if (t.hasAttribute('data-care-back')) { if (i > 0) show(i - 1, true); }
+    else if (t.hasAttribute('data-care-skip')) show(i + 1);
+    else show(1, true);
+  });
+  form.addEventListener('change', function (e) {
+    var t = e.target, set = t.closest('[data-req], [data-req-any]');
+    if (set && set.querySelector('input:checked')) setErr(document.getElementById(set.getAttribute('aria-describedby')), false);
+    if (t.name === 'needs') count();
+    /* single select steps advance on their own after a pointer or shortcut choice (arrow keys only move the selection) */
+    if (t.type === 'radio' && pointer && t.closest('.care-step--auto')) { var at = i; clearTimeout(timer); timer = setTimeout(function () { if (i === at) next(); }, 350); }
+  });
+  form.addEventListener('input', function (e) {
+    var t = e.target;
+    if (t.name === 'zip') { t.value = t.value.replace(/\D/g, '').slice(0, 5); zipNote(); }
+    if (t.name === 'phone') {
+      var d = digits(t.value).slice(0, 10);
+      t.value = d.length > 6 ? '(' + d.slice(0, 3) + ') ' + d.slice(3, 6) + '-' + d.slice(6) : d.length > 3 ? '(' + d.slice(0, 3) + ') ' + d.slice(3) : d;
+    }
+    var rule = t.getAttribute('data-rule');
+    if (rule && t.getAttribute('aria-invalid') === 'true' && RULES[rule](t.value)) { t.setAttribute('aria-invalid', 'false'); setErr(document.getElementById(t.getAttribute('aria-describedby')), false); }
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey) return;
+    var t = e.target, tag = t.tagName, typing = tag === 'TEXTAREA' || (tag === 'INPUT' && !/^(radio|checkbox)$/.test(t.type));
+    if (e.key === 'Enter') {
+      if (tag === 'TEXTAREA' || t.closest('a, button') || i === LAST) return;
+      e.preventDefault(); next();
+      return;
+    }
+    pointer = false;
+    if (typing || e.key.length !== 1) return;
+    var opt = steps[i].querySelector('[data-key="' + e.key.toLowerCase() + '"] input');
+    if (!opt) return;
+    e.preventDefault(); opt.checked = true; opt.focus(); pointer = true;
+    opt.dispatchEvent(new Event('change', { bubbles: true }));
+    pointer = false;
+  });
+  count();
+})();

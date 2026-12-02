@@ -1,0 +1,27 @@
+/* Service · 13 FAQ (966:6217, 1440x687). The accordion behaviour comes from v3/js/15-faq.js through the s15-item / s15-btn hooks. */
+.svc13 { position: relative; overflow: hidden; overflow: clip; }
+.svc13-frame { display: flex; align-items: flex-start; gap: 80px; padding: 80px; }
+.svc13-left { position: relative; flex: none; width: 400px; display: flex; flex-direction: column; align-items: flex-start; gap: 20px; }
+.v3 .svc13-eb { gap: 8px; }
+.v3 .svc13-h2 { max-width: 400px; }
+.svc13-sub { max-width: 340px; font: 400 18px/28px var(--sans); color: var(--body); }
+.svc13-help { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; width: 100%; padding: 28px; border-radius: 16px; background: var(--primary); overflow: hidden; }
+.svc13-help-h { font: 700 22px/30px var(--sans); color: #fff; white-space: nowrap; }
+.svc13-help-p { width: 266px; font: 400 16px/24px var(--sans); color: #fff; }
+.svc13-acc { position: relative; flex: 1 0 0; min-width: 1px; display: flex; flex-direction: column; align-items: flex-start; padding: 12px 40px; border: 1px solid #ede7de; border-radius: 24px; background: #fff; box-shadow: 0 18px 44px rgba(27, 29, 69, .12), 0 2px 4px rgba(27, 29, 69, .05); overflow: hidden; }
+.svc13-item { width: 100%; padding: 22px 0; border-bottom: 1px solid #ede7de; }
+.svc13-item:last-child { border-bottom: 0; }
+.svc13-btn { display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%; text-align: left; }
+.svc13-qt { flex: 1 0 0; min-width: 1px; font: 700 18px/24px var(--sans); color: var(--navy); }
+.svc13-toggle { position: relative; flex: none; display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 16px; background: var(--card); transition: background-color .2s ease-out; }
+.svc13-toggle img { position: absolute; left: 8px; top: 8px; width: 16px; height: 16px; transition: opacity .2s ease-out; }
+.svc13-minus { opacity: 0; }
+.svc13-btn:hover .svc13-toggle { background: var(--primary-soft); }
+.svc13-item.is-open .svc13-toggle { background: var(--primary); }
+.svc13-item.is-open .svc13-plus { opacity: 0; }
+.svc13-item.is-open .svc13-minus { opacity: 1; }
+.svc13-panel { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows .25s ease-out, visibility 0s linear .25s; }
+.svc13-item.is-open .svc13-panel { grid-template-rows: 1fr; visibility: visible; transition-delay: 0s; }
+.svc13-panel-in { min-height: 0; overflow: hidden; }
+.svc13-a { width: 100%; padding-top: 12px; font: 400 18px/28px var(--sans); color: var(--body); }
+html:not(.js) .svc13-panel { grid-template-rows: 1fr; visibility: visible; }

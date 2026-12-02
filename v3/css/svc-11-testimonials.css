@@ -1,0 +1,23 @@
+/* Service · 11 Testimonials wall (966:6090, 1440x1247) */
+.svc11 { position: relative; overflow: hidden; overflow: clip; }
+.svc11-frame { display: flex; flex-direction: column; align-items: center; gap: 56px; padding: 80px; }
+.svc11-head { position: relative; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.v3 .svc11-h2 { width: 920px; text-align: center; }
+.svc11-sub { width: 800px; font: 400 20px/32px var(--sans); color: var(--body); text-align: center; }
+.svc11-wall { position: relative; display: flex; align-items: flex-start; gap: 24px; width: 100%; }
+.svc11-col { flex: 1 0 0; min-width: 1px; display: flex; flex-direction: column; align-items: flex-start; gap: 24px; }
+.svc11-col--low { padding-top: 56px; }
+.svc11-card { display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; width: 100%; padding: 36px 32px 32px; border: 1px solid #ede7de; border-radius: 24px; background: #fff; filter: drop-shadow(0 10px 14px rgba(27, 29, 69, .07)) drop-shadow(0 1px 1px rgba(27, 29, 69, .04)); }
+.svc11-quote { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+.v3 .svc11-mark { font-size: 64px; line-height: 40px; letter-spacing: -.96px; color: var(--accent); white-space: nowrap; }
+.svc11-text { font: italic 400 20px/32px var(--sans); color: var(--navy); }
+.svc11-author { display: flex; align-items: center; gap: 12px; width: 100%; height: 100px; }
+.svc11-avatar { flex: none; display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 22px; background: var(--primary); font: 700 18px/24px var(--sans); color: #fff; }
+.svc11-name { flex: 1 0 0; min-width: 1px; display: flex; flex-direction: column; align-items: flex-start; white-space: nowrap; }
+.svc11-name b { font: 700 18px/24px var(--sans); color: var(--navy); }
+.svc11-name span { font: 500 14px/20px var(--sans); color: var(--muted); }
+.svc11-stars { flex: none; display: flex; align-items: flex-start; gap: 2px; }
+.svc11-photo { position: relative; flex: none; width: 100%; height: 260px; border-radius: 24px; overflow: hidden; }
+.svc11-photo img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; }
+.svc11-foot { position: relative; display: flex; align-items: center; justify-content: space-between; width: 1280px; padding-top: 28px; border-top: 1px solid #ede7de; }
+.svc11-ratings { display: flex; align-items: center; gap: 30px; }

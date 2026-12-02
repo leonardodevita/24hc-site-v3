@@ -1,0 +1,26 @@
+/* Location · Pasadena · 11 Local office + map (965:4663) */
+.loc11 { background: var(--cream); overflow: hidden; overflow: clip; }
+.loc11-frame { display: flex; flex-direction: column; align-items: center; padding: 80px; }
+.loc11-glow { position: absolute; left: 1040px; top: 120px; width: 560px; height: 420px; border-radius: 50%; background: rgba(255, 233, 204, .55); filter: blur(100px); pointer-events: none; }
+.loc11-row { position: relative; display: flex; align-items: center; gap: 48px; }
+.loc11-card { flex: none; width: 460px; display: flex; flex-direction: column; align-items: flex-start; gap: 20px; padding: 36px; border: 1px solid var(--border); border-radius: 24px; background: #fff; box-shadow: var(--e200); }
+.loc11-head { align-self: stretch; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.loc11-eyebrow { display: flex; align-items: center; gap: 10px; font: 700 13px/16px var(--sans); letter-spacing: 1.04px; color: var(--primary); white-space: nowrap; }
+.v3 .loc11-h2 { width: 365px; font-size: 40px; line-height: 48px; letter-spacing: -.4px; }
+.loc11-list { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; }
+.loc11-item { display: flex; align-items: flex-start; gap: 14px; }
+.loc11-ico { flex: none; display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 12px; background: var(--accent-soft); }
+.loc11-txt { display: flex; flex-direction: column; white-space: nowrap; }
+.loc11-t { font: 700 18px/26px var(--sans); color: var(--navy); }
+.loc11-t a:hover { color: var(--primary); }
+.loc11-s { font: 400 15px/22px var(--sans); color: var(--body); }
+.loc11-ctas { display: flex; align-items: flex-start; gap: 12px; }
+.loc11-map { position: relative; flex: none; align-self: stretch; display: block; width: 772px; border: 1px solid var(--border); border-radius: 32px; background: #eeece6; overflow: hidden; }
+.loc11-roads i { position: absolute; background: #fff; }
+.loc11-roads .loc11-park { border-radius: 10px; background: #d7ebd3; }
+.loc11-roads .loc11-blvd { background: var(--peach); }
+.loc11-pin { position: absolute; left: 363px; top: 181px; width: 44px; height: 56px; transition: transform .2s ease-out; }
+.loc11-map:hover .loc11-pin { transform: translateY(-4px); }
+.loc11-label { position: absolute; left: 299px; top: 247px; display: flex; flex-direction: column; align-items: flex-start; padding: 10px 14px; border-radius: 12px; background: #fff; box-shadow: 0 8px 18px rgba(26, 26, 69, .15); white-space: nowrap; }
+.loc11-label b { font: 700 14px/20px var(--sans); color: var(--navy); }
+.loc11-label span { font: 400 13px/18px var(--sans); color: var(--body); }

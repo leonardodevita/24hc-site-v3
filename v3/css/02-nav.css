@@ -128,3 +128,4 @@
   .s02-foot-meta { justify-content: center; }
   .s02-foot-meta p { font-size: 13px; }
 }
+.v3 .s02-svc-arrow { display: none; } /* removed on request: it crowded the row label on hover */

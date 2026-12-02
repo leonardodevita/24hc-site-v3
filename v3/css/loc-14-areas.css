@@ -1,0 +1,18 @@
+/* Location · Pasadena · 14 Neighborhoods + Become a Caregiver (965:4815) */
+.loc14 { background: var(--cream); }
+.loc14-frame { display: flex; align-items: stretch; gap: 24px; padding: 0 80px 80px; }
+.loc14-areas { flex: 1 0 0; min-width: 1px; display: flex; flex-direction: column; align-items: flex-start; gap: 24px; padding: 40px; border: 1px solid var(--border); border-radius: 24px; background: var(--page); }
+.loc14-eyebrow { display: flex; align-items: center; gap: 8px; font: 700 13px/16px var(--sans); letter-spacing: 1.04px; text-transform: uppercase; color: var(--primary); white-space: nowrap; }
+.v3 .loc14-h2 { align-self: stretch; font-size: 30px; line-height: 38px; letter-spacing: -.15px; }
+.loc14-list { align-self: stretch; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 16px; }
+.loc14-link { display: flex; align-items: center; gap: 8px; padding: 12px 0; border-bottom: 1px solid var(--border); font: 500 16px/24px var(--sans); color: var(--navy); transition: color .2s ease-out; }
+.loc14-link span { flex: 1 0 0; min-width: 1px; }
+.loc14-link img:last-child { transition: transform .2s ease-out; }
+.loc14-link:hover { color: var(--primary); }
+.loc14-link:hover img:last-child { transform: translateX(3px); }
+.loc14-ctas { display: flex; align-items: flex-start; gap: 12px; }
+.loc14-join { flex: none; width: 420px; display: flex; flex-direction: column; align-items: flex-start; gap: 20px; padding: 40px; border-radius: 24px; background: var(--primary-soft); }
+.loc14-ico { flex: none; display: flex; align-items: center; justify-content: center; width: 64px; height: 64px; border-radius: 16px; background: var(--primary); }
+.v3 .loc14-join-h { width: 297px; font-size: 28px; line-height: 36px; letter-spacing: -.14px; }
+.loc14-join-p { width: 331px; font: 400 18px/28px var(--sans); color: var(--body); }
+.v3 .loc14-join-btn { width: 100%; margin-top: auto; top: 4px; } /* the Figma column is 4px taller than its card, so the button sits 4px into the bottom padding */

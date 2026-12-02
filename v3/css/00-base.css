@@ -72,3 +72,9 @@ body.v3 { margin: 0; background: var(--cream); color: var(--body); font: 400 16p
 :root { --z: 1; --pad: 80px; }
 @media (max-width: 1023px) { :root { --pad: 40px; } .v3 .eyebrow { white-space: normal; } }
 @media (max-width: 767px) { :root { --pad: 20px; } .v3 .btn { max-width: 100%; } }
+
+/* ---------- Motion: subtle reveal on scroll (00-motion.js) ---------- */
+.v3 .rv { opacity: 0; transform: translateY(14px); }
+.v3 .rv.rv-in { opacity: 1; transform: none; transition: opacity .6s ease, transform .7s cubic-bezier(.2, .8, .2, 1); transition-delay: var(--rv-d, 0ms); }
+/* Sections with one large media block (data-fit) shrink it so the whole section fits one screen */
+.v3 .fit-on > .frame { padding-top: 64px; padding-bottom: 48px; gap: 28px; }

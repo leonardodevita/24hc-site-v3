@@ -1,0 +1,28 @@
+/* Location · Pasadena · 12 FAQ (965:4736) */
+.loc12 { background: var(--cream); overflow: hidden; overflow: clip; }
+.loc12-frame { display: flex; align-items: flex-start; gap: 80px; padding: 80px; }
+.loc12-glow { position: absolute; left: -300px; top: 311.5px; width: 560px; height: 420px; border-radius: 50%; background: rgba(231, 231, 243, .55); filter: blur(100px); pointer-events: none; }
+.loc12-left { position: relative; flex: none; width: 400px; display: flex; flex-direction: column; align-items: flex-start; gap: 20px; }
+.loc12-eyebrow { display: flex; align-items: center; gap: 8px; font: 700 13px/16px var(--sans); letter-spacing: 1.04px; text-transform: uppercase; color: var(--primary); white-space: nowrap; }
+.v3 .loc12-h2 { width: 301px; font-size: 40px; line-height: 48px; letter-spacing: -.4px; }
+.loc12-sub { width: 347px; font: 400 18px/28px var(--sans); color: var(--body); }
+.loc12-help { align-self: stretch; display: flex; flex-direction: column; align-items: flex-start; gap: 14px; padding: 28px; border-radius: 24px; background: var(--primary); }
+.loc12-help-t { font: 700 22px/30px var(--sans); color: #fff; white-space: nowrap; }
+.loc12-help-p { width: 225px; font: 400 16px/24px var(--sans); color: #fff; }
+.loc12-acc { position: relative; flex: 1 0 0; min-width: 1px; display: flex; flex-direction: column; padding: 12px 40px; border: 1px solid var(--border); border-radius: 24px; background: #fff; box-shadow: var(--e200); overflow: hidden; }
+.loc12-item { padding: 22px 0; border-bottom: 1px solid var(--border); }
+.loc12-item:last-child { border-bottom: 0; }
+.v3 .loc12-btn { display: flex; align-items: center; justify-content: space-between; width: 100%; text-align: left; cursor: pointer; }
+.loc12-qt { flex: 1 0 0; min-width: 1px; font: 700 18px/24px var(--sans); color: var(--navy); }
+.loc12-toggle { position: relative; flex: none; display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 16px; background: #fff; transition: background-color .2s ease-out; }
+.loc12-toggle img { position: absolute; left: 8px; top: 8px; transition: opacity .2s ease-out; }
+.loc12-minus { opacity: 0; }
+.loc12-btn:hover .loc12-toggle { background: var(--primary-soft); }
+.loc12-item.is-open .loc12-toggle { background: var(--primary); }
+.loc12-item.is-open .loc12-plus { opacity: 0; }
+.loc12-item.is-open .loc12-minus { opacity: 1; }
+.loc12-panel { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows .25s ease-out, visibility 0s linear .25s; }
+.loc12-item.is-open .loc12-panel { grid-template-rows: 1fr; visibility: visible; transition-delay: 0s; }
+.loc12-panel-in { min-height: 0; overflow: hidden; }
+.loc12-a { padding-top: 12px; font: 400 18px/28px var(--sans); color: var(--body); }
+html:not(.js) .loc12-panel { grid-template-rows: 1fr; visibility: visible; }

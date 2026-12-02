@@ -1,0 +1,12 @@
+/* Service · 15 Service areas (966:6290, 1440x628) */
+.svc15 { position: relative; overflow: hidden; background: var(--navy); }
+.svc15-frame { display: flex; flex-direction: column; align-items: center; gap: 48px; padding: 80px; }
+.svc15-head { position: relative; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.v3 .svc15-eb { color: #fff; }
+.v3 .svc15-h2 { max-width: 800px; color: #fff; text-align: center; }
+.svc15-sub { width: 800px; font: 400 20px/32px var(--sans); color: rgba(255, 255, 255, .82); text-align: center; }
+.svc15-links { position: relative; display: flex; flex-wrap: wrap; align-items: flex-start; align-content: flex-start; gap: 12px; width: 100%; }
+.svc15-links a { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 302px; padding: 14px 18px; border: 1px solid rgba(255, 255, 255, .14); border-radius: 14px; background: rgba(255, 255, 255, .06); font: 500 18px/22px var(--sans); color: #fff; white-space: nowrap; overflow: hidden; transition: background-color .2s ease-out, border-color .2s ease-out; }
+.svc15-links a:hover { background: rgba(255, 255, 255, .12); border-color: rgba(255, 255, 255, .3); }
+.svc15-links img { flex: none; transition: transform .2s ease-out; }
+.svc15-links a:hover img { transform: translateX(3px); }

@@ -1,5 +1,6 @@
 /* 18 · Final CTA (945:4533) */
 .s18 { background: var(--page); }
+.v3 .s18-frame { max-width: none; } /* full bleed: the two photo panels run edge to edge on any screen */
 .s18-frame { display: flex; flex-direction: column; gap: 16px; align-items: center; padding: 80px 0; }
 .s18-header { display: flex; flex-direction: column; gap: 16px; align-items: center; padding-bottom: 32px; }
 .v3 .s18-eyebrow::before { border-radius: 1px; }

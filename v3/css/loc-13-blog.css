@@ -1,0 +1,24 @@
+/* Location · Pasadena · 13 Blog articles (965:4803) */
+.loc13 { background: var(--cream); overflow: hidden; overflow: clip; }
+.loc13-frame { display: flex; flex-direction: column; align-items: flex-start; gap: 48px; padding: 80px; }
+.loc13-glow { position: absolute; left: 1040px; top: 266px; width: 560px; height: 420px; border-radius: 50%; background: rgba(255, 233, 204, .55); filter: blur(100px); pointer-events: none; }
+.loc13-top { position: relative; align-self: stretch; display: flex; align-items: flex-end; justify-content: space-between; }
+.loc13-head { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+.loc13-eyebrow { display: flex; align-items: center; gap: 10px; padding: 8px 16px 8px 12px; font: 700 13px/16px var(--sans); letter-spacing: 1.04px; text-transform: uppercase; color: var(--primary); white-space: nowrap; }
+.v3 .loc13-h2 { font-size: 40px; line-height: 48px; letter-spacing: -.4px; white-space: nowrap; }
+.loc13-sub { font: 400 20px/32px var(--sans); color: var(--body); white-space: nowrap; }
+.loc13-cards { position: relative; align-self: stretch; display: flex; align-items: stretch; gap: 24px; }
+.loc13-card { flex: 1 0 0; min-width: 1px; display: flex; flex-direction: column; border: 1px solid var(--border); border-radius: 24px; background: #fff; overflow: hidden; transition: transform .25s ease-out, box-shadow .25s ease-out; }
+.loc13-card:hover { transform: translateY(-4px); box-shadow: var(--e200); }
+.loc13-card span { display: block; }
+.loc13-img { position: relative; flex: none; height: 220px; }
+.loc13-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.loc13-card .loc13-body { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding: 24px 28px 28px; }
+.loc13-tag { padding: 4px 10px; border-radius: 999px; background: #fff0db; font: 700 12px/16px var(--sans); letter-spacing: .6px; text-transform: uppercase; color: #9e5400; white-space: nowrap; }
+.v3 .loc13-title { align-self: stretch; font-size: 22px; line-height: 30px; }
+.loc13-desc { align-self: stretch; font: 400 16px/24px var(--sans); color: var(--body); }
+.loc13-card .loc13-meta { align-self: stretch; display: flex; align-items: center; gap: 8px; }
+.loc13-meta time { flex: 1 0 0; min-width: 1px; font: 500 14px/20px var(--sans); color: var(--body); }
+.loc13-read { font: 700 15px/20px var(--sans); color: var(--primary); white-space: nowrap; }
+.loc13-meta img { transition: transform .2s ease-out; }
+.loc13-card:hover .loc13-meta img { transform: translateX(3px); }

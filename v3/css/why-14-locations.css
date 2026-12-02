@@ -1,0 +1,28 @@
+/* Why Us 14 · Locations (965:5967) */
+.why14 { background: #3b3e91 url("data:image/svg+xml;utf8,<svg viewBox='0 0 1440 1284' xmlns='http://www.w3.org/2000/svg' preserveAspectRatio='none'><rect x='0' y='0' height='100%' width='100%' fill='url(%23grad)' opacity='1'/><defs><radialGradient id='grad' gradientUnits='userSpaceOnUse' cx='0' cy='0' r='10' gradientTransform='matrix(31 117.65 -131.94 109.95 720 642)'><stop stop-color='rgba(38,40,94,1)' offset='0'/><stop stop-color='rgba(59,62,145,1)' offset='0.5'/><stop stop-color='rgba(79,83,196,1)' offset='1'/></radialGradient></defs></svg>") center / 100% 100% no-repeat; }
+.why14-in { display: flex; flex-direction: column; align-items: center; gap: 48px; padding: 80px; }
+.why14-head, .why14-head-top { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.v3 .why14-eyebrow { color: #fff; }
+.v3 .why14-h2 { width: 920px; color: #fff; text-align: center; }
+.v3 .why14-lead { width: 800px; color: rgba(255, 255, 255, .82); text-align: center; }
+.why14-row { display: flex; align-items: flex-start; gap: 40px; width: 100%; }
+.why14-list { flex: none; display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+.why14-count { font: 700 15px/20px var(--sans); color: rgba(255, 255, 255, .85); white-space: nowrap; }
+.why14-offices { display: flex; flex-wrap: wrap; align-items: flex-start; align-content: flex-start; gap: 16px; width: 576px; }
+.why14-office { width: 280px; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 20px 22px; border: 1px solid rgba(255, 255, 255, .18); border-radius: 16px; background: rgba(255, 255, 255, .07); color: #fff; transition: transform .25s ease-out, background-color .25s ease-out, border-color .25s ease-out; }
+.why14-office:hover { transform: translateY(-4px); background: rgba(255, 255, 255, .14); border-color: rgba(255, 255, 255, .32); }
+.why14-office--on, .why14-office--on:hover { border: 0; background: #fff; color: #35377b; }
+.v3 .why14-office:focus-visible { outline-color: #fff; border-radius: 16px; }
+.v3 .why14-city { width: 100%; font-size: 21px; line-height: 28px; color: inherit; }
+.why14-addr { display: block; width: 100%; font: 400 15px/22px var(--sans); opacity: .72; }
+.why14-office--on .why14-addr { opacity: .75; }
+.why14-map { position: relative; flex: 1 0 0; min-width: 1px; height: 848px; border: 1px solid rgba(255, 255, 255, .15); border-radius: 24px; background: #e9ecf5; overflow: hidden; }
+.why14-map > * { position: absolute; }
+.why14-map-img { left: -1px; top: -1px; width: 584px; height: 848px; }
+.why14-map-img img { width: 100%; height: 100%; object-fit: cover; }
+.why14-pin { width: 28px; height: 36px; }
+.why14-lbl { font: 700 12px/16px var(--sans); color: #35377b; white-space: nowrap; }
+.why14-lbl--city { font-weight: 500; color: #6b6b80; }
+.why14-dot { width: 5px; height: 5px; }
+.v3 .why14-legend { left: 19px; top: 791px; display: flex; align-items: center; gap: 8px; padding: 8px 14px 8px 12px; border-radius: 999px; background: #fff; box-shadow: 0 6px 16px rgba(26, 26, 69, .12); font: 500 13px/18px var(--sans); color: var(--navy); white-space: nowrap; }
+.why14-legend img { width: 10px; height: 10px; }

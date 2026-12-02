@@ -1,0 +1,25 @@
+/* Why Us 12 · Blog (965:5900) */
+.why12 { background: #fffcf8; overflow: hidden; }
+.why12-in { display: flex; flex-direction: column; align-items: center; gap: 48px; padding: 80px; }
+.why12-glow { left: -300px; top: 282px; }
+.why12-row { position: relative; display: flex; align-items: flex-end; justify-content: space-between; width: 1280px; }
+.why12-head { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+.why12-h2 { width: 900px; }
+.why12-lead { white-space: nowrap; }
+.why12-articles { position: relative; display: flex; align-items: flex-start; gap: 24px; width: 100%; }
+.why12-card { flex: 1 0 0; min-width: 1px; height: 516px; display: flex; flex-direction: column; align-items: flex-start; border: 1px solid var(--border); border-radius: 24px; background: #fff; overflow: hidden; transition: transform .25s ease-out, box-shadow .25s ease-out; }
+.why12-card--auto { height: auto; }
+.why12-card:hover { transform: translateY(-4px); box-shadow: var(--e200); }
+.v3 .why12-card:focus-visible { border-radius: 24px; }
+.why12-card span { display: block; }
+.why12-img { position: relative; flex: none; width: 100%; height: 220px; }
+.why12-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.why12-card .why12-body { width: 100%; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding: 24px 28px 28px; }
+.why12-tag { padding: 4px 10px; border-radius: 999px; background: #fff0db; font: 700 12px/16px var(--sans); letter-spacing: .6px; text-transform: uppercase; color: #9e5400; white-space: nowrap; }
+.why12-title { width: 100%; font-size: 22px; line-height: 30px; }
+.why12-ex { width: 100%; font: 400 16px/24px var(--sans); color: var(--body); }
+.why12-card .why12-meta { display: flex; align-items: center; gap: 8px; width: 100%; }
+.why12-meta time { flex: 1 0 0; min-width: 1px; font: 500 14px/20px var(--sans); color: var(--body); }
+.why12-read { font: 700 15px/20px var(--sans); color: #35377b; white-space: nowrap; }
+.why12-meta img { flex: none; width: 18px; height: 18px; transition: transform .2s ease-out; }
+.why12-card:hover .why12-meta img { transform: translateX(3px); }

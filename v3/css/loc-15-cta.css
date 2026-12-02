@@ -1,0 +1,31 @@
+/* Location · Pasadena · 15 Final CTA, two paths (965:4922) */
+.loc15 { background: linear-gradient(172.6101715661158deg, rgba(255, 255, 255, .2) 8.5143%, rgba(255, 233, 204, .2) 86.066%), var(--cream); }
+.loc15-frame { display: flex; flex-direction: column; align-items: center; gap: 56px; padding: 80px; }
+.loc15-head { width: 900px; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.loc15-eyebrow { display: flex; align-items: center; gap: 10px; padding: 8px 16px 8px 0; font: 700 13px/16px var(--sans); letter-spacing: 1.04px; text-transform: uppercase; color: var(--primary); white-space: nowrap; }
+.v3 .loc15-h2 { align-self: stretch; font-size: 52px; line-height: 60px; letter-spacing: -.52px; text-align: center; }
+.loc15-sub { width: 679px; font: 400 20px/32px var(--sans); color: var(--body); text-align: center; }
+.loc15-paths { display: flex; align-items: flex-start; gap: 24px; }
+.loc15-call { flex: none; width: 588px; height: 522px; display: flex; flex-direction: column; align-items: flex-start; gap: 24px; padding: 32px 36px; border-radius: 28px; background: var(--primary); }
+.loc15-call-top { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+.loc15-ico { flex: none; display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 30px; }
+.loc15-ico--accent { background: var(--accent); }
+.loc15-ico--soft { background: var(--primary-soft); }
+.v3 .loc15-t { font-size: 30px; line-height: 38px; letter-spacing: -.15px; color: #fff; white-space: nowrap; }
+.v3 .loc15-t--dark { color: var(--navy); }
+.loc15-call-p { width: 321px; font: 400 18px/28px var(--sans); color: #fff; opacity: .85; }
+.v3 .loc15-num { font-size: 44px; line-height: 52px; letter-spacing: -.66px; color: var(--accent); white-space: nowrap; }
+.loc15-assure { align-self: stretch; display: flex; flex-wrap: wrap; align-items: flex-start; align-content: flex-start; gap: 8px 20px; }
+.loc15-assure li { display: flex; align-items: center; gap: 10px; font: 400 16px/24px var(--sans); color: rgba(255, 255, 255, .9); white-space: nowrap; }
+.loc15-form { flex: none; width: 588px; display: flex; flex-direction: column; align-items: flex-start; gap: 14px; padding: 32px 36px; border-radius: 28px; background: #fff; box-shadow: 0 20px 48px rgba(26, 26, 69, .1); }
+.loc15-form-p { width: 500px; font: 400 16px/24px var(--sans); color: var(--muted); }
+.loc15-field { align-self: stretch; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.loc15-field span { font: 500 14px/20px var(--sans); color: var(--navy); white-space: nowrap; }
+.loc15-field input { width: 100%; height: 56px; margin: 0; padding: 0 16px; border: 1.5px solid var(--border); border-radius: 10px; background: #fff; font: 400 18px/28px var(--sans); color: var(--navy); outline: 0; transition: border-color .2s ease-out, box-shadow .2s ease-out; }
+.loc15-field input::placeholder { color: var(--muted); opacity: 1; }
+.loc15-field input:hover { border-color: #d9d1c4; }
+.loc15-field input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(53, 55, 123, .15); }
+.loc15-two { align-self: stretch; display: flex; align-items: flex-start; gap: 12px; }
+.loc15-two .loc15-field { flex: 1 0 0; min-width: 1px; }
+.v3 .loc15-submit { width: 100%; border: 0; }
+.loc15-legal { width: 281px; font: 400 13px/18px var(--sans); color: var(--muted); }

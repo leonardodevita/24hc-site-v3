@@ -1,0 +1,20 @@
+/* Service · 16 Final CTA (966:6347, 1440x850) */
+.svc16 { background: linear-gradient(172.2deg, rgba(255, 255, 255, .2) 12.387%, rgba(255, 233, 204, .2) 85.349%); }
+.svc16-frame { display: flex; flex-direction: column; align-items: center; gap: 56px; padding: 80px; }
+.svc16-head { display: flex; flex-direction: column; align-items: center; gap: 8px; width: 900px; }
+.v3 .svc16-h2 { max-width: 900px; font-size: 52px; line-height: 60px; letter-spacing: -.52px; text-align: center; text-wrap: balance; }
+.svc16-lead { width: 100%; font: 400 20px/32px var(--sans); color: var(--body); text-align: center; }
+.svc16-paths { display: flex; align-items: stretch; gap: 24px; }
+.svc16-path { position: relative; flex: none; width: 588px; display: flex; flex-direction: column; align-items: flex-start; gap: 16px; padding: 32px 36px; border-radius: 32px; filter: drop-shadow(0 32px 36px rgba(27, 29, 69, .2)) drop-shadow(0 4px 4px rgba(27, 29, 69, .06)); }
+.svc16-path--call { gap: 12px; }
+.svc16-path > * { position: relative; flex: none; }
+.svc16-path .svc16-bg { position: absolute; inset: 0; border-radius: 32px; overflow: hidden; pointer-events: none; }
+.svc16-bg img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; }
+.svc16-bg::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(27, 29, 69, .62), rgba(27, 29, 69, .92)); }
+.svc16-ico { display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 30px; background: var(--accent); }
+.svc16-ico--soft { background: var(--primary-soft); }
+.v3 .svc16-title { font-size: 30px; line-height: 38px; letter-spacing: -.15px; color: #fff; white-space: nowrap; }
+.svc16-text { width: 276px; font: 400 18px/28px var(--sans); color: #fff; opacity: .85; }
+.svc16-text--sm { width: 500px; font: 400 16px/24px var(--sans); color: rgba(255, 255, 255, .86); opacity: 1; }
+.v3 .svc16-phone { font-size: 44px; line-height: 52px; letter-spacing: -.66px; color: var(--accent); white-space: nowrap; }
+.svc16-note { font: 500 14px/20px var(--sans); color: var(--muted); text-align: center; }

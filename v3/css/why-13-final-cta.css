@@ -1,0 +1,32 @@
+/* Why Us 13 · Final CTA (965:5912) */
+.why13 { background: linear-gradient(171.9926781715846deg, rgba(255, 255, 255, .2) 8.5143%, rgba(255, 233, 204, .2) 86.066%); }
+.why13-in { display: flex; flex-direction: column; align-items: center; gap: 56px; padding: 80px; }
+.why13-head { display: flex; flex-direction: column; align-items: center; gap: 8px; width: 900px; }
+.why13-h2 { width: 751px; font-size: 52px; line-height: 60px; letter-spacing: -.52px; text-align: center; }
+.why13-lead { width: 426px; text-align: center; }
+.why13-paths { display: flex; align-items: flex-start; gap: 24px; }
+.why13-call { flex: none; width: 588px; height: 522px; display: flex; flex-direction: column; align-items: flex-start; gap: 24px; padding: 32px 36px; border-radius: 28px; background: var(--primary); }
+.why13-top { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+.why13-ico { flex: none; display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 30px; background: var(--accent); }
+.why13-ico--soft { background: var(--primary-soft); }
+.v3 .why13-t { font-size: 30px; line-height: 38px; letter-spacing: -.15px; color: #fff; white-space: nowrap; }
+.v3 .why13-t--dark { color: var(--navy); }
+.why13-d { width: 321px; font: 400 18px/28px var(--sans); color: #fff; opacity: .85; }
+.v3 .why13-num { font-size: 44px; line-height: 52px; letter-spacing: -.66px; color: var(--accent); white-space: nowrap; }
+.why13-assure { display: flex; flex-wrap: wrap; align-items: flex-start; align-content: flex-start; gap: 8px 20px; width: 100%; }
+.why13-assure li { display: flex; align-items: center; gap: 10px; font: 400 16px/24px var(--sans); color: #fff; white-space: nowrap; }
+.why13-assure li span { opacity: .9; }
+.why13-form { flex: none; width: 588px; display: flex; flex-direction: column; align-items: flex-start; gap: 16px; padding: 32px 36px; border-radius: 28px; background: var(--card); filter: drop-shadow(0 20px 24px rgba(26, 26, 69, .1)); }
+.why13-fd { width: 500px; font: 400 16px/24px var(--sans); color: var(--muted); }
+.why13-progress { width: 516px; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+.why13-step { font: 700 14px/normal var(--sans); color: #6b6d86; white-space: nowrap; }
+.why13-step b { color: #35377b; }
+.why13-bar { position: relative; width: 516px; height: 6px; border-radius: 3px; background: #e7e7f3; overflow: hidden; }
+.why13-bar span { position: absolute; left: 0; top: 0; width: 129px; height: 6px; border-radius: 3px; background: #ff9607; }
+.why13-q { font-size: 22px; line-height: 30px; color: #1b1d45; white-space: nowrap; }
+.why13-choices { display: flex; flex-wrap: wrap; align-items: flex-start; align-content: flex-start; gap: 10px; width: 516px; }
+.why13-choice { flex: none; display: flex; align-items: center; width: 253px; height: 56px; padding: 0 16px; border: 1.5px solid #ede7de; border-radius: 12px; background: #fff; font: 700 16px/normal var(--sans); color: #1b1d45; white-space: nowrap; transition: background-color .2s ease-out, border-color .2s ease-out; }
+.why13-choice:hover, .why13-choice--on { border-color: #35377b; background: #e7e7f3; }
+.v3 .why13-choice:focus-visible { border-radius: 12px; }
+.why13-chat { width: 100%; font: 400 15px/normal var(--sans); color: #6b6d86; text-align: center; }
+.why13-chat a { font-weight: 700; color: #35377b; text-decoration: underline; text-decoration-skip-ink: none; text-underline-position: from-font; text-decoration-thickness: from-font; }

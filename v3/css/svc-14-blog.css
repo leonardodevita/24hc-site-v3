@@ -1,0 +1,22 @@
+/* Service · 14 Blog (966:6266, 1440x956) */
+.svc14 { position: relative; overflow: hidden; overflow: clip; }
+.svc14-frame { display: flex; flex-direction: column; align-items: center; gap: 48px; padding: 80px; }
+.svc14-header { position: relative; display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; width: 1280px; }
+.svc14-head { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+.svc14-sub { font: 400 20px/32px var(--sans); color: var(--body); }
+.svc14-cards { position: relative; display: flex; align-items: stretch; gap: 24px; width: 100%; }
+.svc14-card { flex: 1 0 0; min-width: 1px; min-height: 516px; display: flex; flex-direction: column; align-items: flex-start; border: 1px solid var(--border); border-radius: 24px; background: #fff; overflow: hidden; transition: transform .25s ease-out, box-shadow .25s ease-out; }
+.svc14-card:hover { transform: translateY(-4px); box-shadow: var(--e200); }
+.svc14-img { position: relative; flex: none; display: block; width: 100%; height: 220px; }
+.svc14-img img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; }
+.svc14-body { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; width: 100%; padding: 24px 28px 28px; }
+.svc14-tag { padding: 4px 10px; border-radius: 999px; background: #fff0db; font: 700 12px/16px var(--sans); letter-spacing: .6px; text-transform: uppercase; color: #9e5400; white-space: nowrap; }
+.v3 .svc14-title { display: block; width: 100%; font-size: 22px; line-height: 30px; }
+.svc14-excerpt { display: block; width: 100%; font: 400 16px/24px var(--sans); color: var(--body); }
+.svc14-meta { display: flex; align-items: center; gap: 8px; width: 100%; }
+.svc14-date { flex: 1 0 0; min-width: 1px; font: 500 14px/20px var(--sans); color: var(--body); }
+.svc14-read { font: 700 15px/20px var(--sans); color: #35377b; white-space: nowrap; }
+.svc14-related { position: relative; display: flex; flex-wrap: wrap; align-items: center; align-content: center; justify-content: center; gap: 12px; width: 100%; }
+.svc14-related-l { font: 600 16px/normal var(--sans); color: #1b1d45; white-space: nowrap; }
+.svc14-related a { padding: 10px 18px; border: 1px solid #ede7de; border-radius: 999px; background: #fff; font: 500 15px/18px var(--sans); color: #35377b; white-space: nowrap; transition: border-color .2s ease-out, background-color .2s ease-out; }
+.svc14-related a:hover { border-color: var(--primary); background: var(--primary-soft); }

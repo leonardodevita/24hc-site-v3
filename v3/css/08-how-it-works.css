@@ -31,3 +31,12 @@
 /* Figma clips this group (the CTA glow is cut at its left edge); the clip is lifted while something inside has keyboard focus so the focus ring stays whole */
 .v3 .s08-intro { overflow: hidden; }
 .v3 .s08-intro:has(:focus-visible) { overflow: visible; }
+
+/* Scroll progress: steps light up and the rail fills as the section passes through the viewport (08-how-it-works.js). Without JS the static Figma state stays. */
+.v3 .s08-num { transition: background-color .35s ease, color .35s ease, transform .35s cubic-bezier(.2, .8, .2, 1); }
+.v3 .s08--js .s08-rail { background: linear-gradient(var(--accent), var(--accent)) no-repeat top / 100% calc(var(--p, 0) * 100%), var(--border); }
+.v3 .s08--js .s08-body { opacity: .45; transition: opacity .45s ease; }
+.v3 .s08--js .s08-step--active .s08-body { opacity: 1; }
+.v3 .s08--js .s08-tag { transform: translateX(8px); opacity: 0; transition: transform .45s cubic-bezier(.2, .8, .2, 1) .08s, opacity .45s ease .08s; }
+.v3 .s08--js .s08-step--active .s08-tag { transform: none; opacity: 1; }
+.v3 .s08--js .s08-step--now .s08-num { transform: scale(1.08); }
