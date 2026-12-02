@@ -23,10 +23,10 @@ export default {
     tiles: [
       { icon: 'hand', title: 'Personal Care', text: 'Bathing, dressing, grooming, and toileting, with respect for your loved one’s privacy.', w: 206 },
       { icon: 'utensils', title: 'Meal Preparation', text: 'Keeps their fridge stocked with fresh, healthy meals that fit dietary needs.', w: 191 },
-      { icon: 'sparkles', title: 'Light Housekeeping', text: 'Laundry, dishes, and tidying, so the home stays clean and comfortable.', w: 190 },
       { icon: 'car', title: 'Transportation & Errands', text: 'Rides to appointments, the pharmacy, the grocery store, and social outings.', w: 191 },
-      { icon: 'access', title: 'Mobility Assistance', text: 'Supports safe movement around the home, transferring, and fall prevention.', w: 278 },
-      { icon: 'pill', title: 'Medication Reminders', text: 'Reminders to take medications on the schedule set by your loved one’s doctor.', w: 289 },
+      { icon: 'pill', title: 'Medication Reminders', text: 'Reminders to take medications on the schedule set by your loved one’s doctor.', w: 240 },
+      { icon: 'sparkles', title: 'Light Housekeeping', text: 'Laundry, dishes, and tidying, so the home stays clean and comfortable.', w: 278 },
+      { icon: 'access', title: 'Mobility Assistance', text: 'Supports safe movement around the home, transferring, and fall prevention.', w: 289 },
     ],
     cta: { text: 'Request a call from our Care Manager to talk through your options.', w: 271 },
   },

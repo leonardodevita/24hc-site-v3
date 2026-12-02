@@ -8,7 +8,7 @@ export default {
   hero: {
     h1: 'In-Home Respite Care for Family Caregivers in California',
     sub: 'Short-term and recurring relief, so you can rest while your loved one stays safe at home.',
-    body: 'Caring for a loved one is important work, but it shouldn’t mean neglecting yourself. A respite Caregiver keeps up with their care while you rest, work, travel, or look after your own health. We’ll help you plan a schedule, then match you to the best Caregiver for your family’s needs.',
+    body: 'Caring for a loved one is important work—but it shouldn’t mean neglecting yourself. A respite Caregiver keeps up with their care while you rest, work, travel, or look after your own health. We’ll help you plan a schedule, then match you to the best Caregiver for your family’s needs.',
     form: {
       photo: '06-photo-respite.webp',
       alt: 'A Caregiver spending time with a client',
