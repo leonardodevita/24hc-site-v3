@@ -19,6 +19,19 @@
   }
   if (fits.length) { fit(); addEventListener('resize', fit); addEventListener('load', fit); }
 
+  /* ---- above the fold: the service hero card always shows whole on first load; its photo gives up the height ---- */
+  var card = document.querySelector('.svc03-card'), photo = card && card.querySelector('.svc03-photo');
+  function fold() {
+    photo.style.height = ''; photo.classList.remove('is-off');
+    if (innerWidth < 1024) return;
+    var z = parseFloat(root.style.zoom) || 1, r = card.getBoundingClientRect();
+    var over = (r.top + scrollY + r.height) - (innerHeight - 20);
+    if (over <= 0) return;
+    var h = photo.offsetHeight - over / z;
+    if (h < 72) photo.classList.add('is-off'); else photo.style.height = Math.floor(h) + 'px';
+  }
+  if (photo) { fold(); addEventListener('resize', fold); addEventListener('load', fold); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fold); }
+
   /* ---- reveal ---- */
   if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var SKIP = '.s08-steps, .s03-carousel, [data-no-reveal]';

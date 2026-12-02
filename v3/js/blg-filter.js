@@ -51,4 +51,7 @@
     var q = new URLSearchParams(location.search).get('q');
     if (q) { input.value = q; apply(); }
   }
+  var pre = new URLSearchParams(location.search).get('category');
+  var preChip = pre ? root.querySelector('[data-filter="' + pre.replace(/[^a-z]/g, '') + '"]') : null;
+  if (preChip) preChip.click();
 })();

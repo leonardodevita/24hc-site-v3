@@ -42,3 +42,17 @@ select.svc03-input:invalid { color: var(--muted); }
 .svc03-done-h { font: 600 20px/32px var(--sans); color: var(--navy); }
 .svc03-done-p { font: 500 14px/20px var(--sans); color: var(--muted); }
 .svc03-form.is-sent > :not(.svc03-done) { display: none; }
+
+/* H1 on the same scale as the other inner pages (Why Us, Careers, Services Hub): 52/60 */
+.v3 .svc03-h1 { font-size: 52px; line-height: 60px; letter-spacing: -.52px; }
+/* Above the fold: compact form so the whole card, button and fine print included, shows on first load. 00-motion.js trims the photo to whatever height is left. */
+@media (min-width: 1024px) {
+  .svc03-frame { align-items: flex-start; padding-top: 24px; }
+  .svc03-copy { padding-top: 40px; }
+  .svc03-form { gap: 12px; padding: 20px 32px; }
+  .svc03-field { gap: 6px; }
+  .svc03-input { height: 48px; font-size: 16px; line-height: 24px; }
+  .v3 .svc03-form-h { font-size: 26px; line-height: 32px; }
+  .svc03-photo { height: 160px; }
+  .svc03-photo.is-off { display: none; }
+}

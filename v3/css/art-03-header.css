@@ -1,0 +1,22 @@
+/* Blog post · 03 Article header (967:5127) */
+.art03-frame { display: flex; flex-direction: column; align-items: flex-start; gap: 20px; padding: 48px 80px 40px; }
+.art03-crumbs { display: flex; align-items: center; gap: 8px; font: 500 14px/20px var(--sans); color: var(--muted); white-space: nowrap; }
+.art03-crumbs a:hover { color: var(--primary); text-decoration: underline; }
+.art03-crumbs .art03-crumb-cat { color: var(--navy); }
+.art03-tag { padding: 4px 10px; border-radius: 999px; background: #fff0db; font: 700 12px/16px var(--sans); letter-spacing: .6px; text-transform: uppercase; color: #9e5400; white-space: nowrap; }
+.v3 .art03-h1 { width: 844px; font-size: 52px; line-height: 60px; letter-spacing: -1.2px; }
+.art03-dek { width: 477px; font: 400 20px/32px var(--sans); color: var(--body); }
+.art03-meta { align-self: stretch; display: flex; align-items: center; justify-content: space-between; padding-top: 12px; }
+.art03-byline { display: flex; align-items: center; gap: 14px; }
+.art03-avatar { flex: none; width: 48px; height: 48px; border-radius: 50%; }
+.art03-by { display: flex; flex-direction: column; gap: 2px; white-space: pre; }
+.art03-by-a { font: 600 15px/22px var(--sans); color: var(--navy); }
+.art03-by-b { font: 500 14px/20px var(--sans); color: var(--muted); }
+.art03-share { display: flex; align-items: center; gap: 8px; }
+.art03-share-l { font: 500 14px/20px var(--sans); color: var(--muted); white-space: nowrap; }
+.art03-share-b { flex: none; display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; margin: 0; padding: 0; border: 1px solid var(--border); border-radius: 999px; background: #fff; cursor: pointer; transition: border-color .2s ease-out, background-color .2s ease-out, transform .2s ease-out; }
+.art03-share-b:hover { border-color: var(--primary); background: var(--primary-soft); }
+.art03-share-b:active { transform: scale(.94); }
+.art03-share-b.is-copied { border-color: var(--accent); background: #fff0db; }
+.art03-hero { align-self: stretch; height: 560px; border-radius: 24px; overflow: hidden; }
+.art03-hero img { width: 100%; height: 100%; object-fit: cover; }

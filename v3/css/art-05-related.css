@@ -1,0 +1,13 @@
+/* Blog post · 05 Related articles (967:5332) */
+.art05 { background: var(--cream); overflow: hidden; overflow: clip; }
+.art05-frame { display: flex; flex-direction: column; gap: 40px; padding: 80px; }
+.art05-frame > * { position: relative; }
+.art05-frame > .art05-glow { position: absolute; left: 1040px; top: 145px; width: 560px; height: 420px; border-radius: 50%; background: rgba(255, 233, 204, .55); filter: blur(100px); pointer-events: none; }
+.art05-head { display: flex; align-items: flex-end; justify-content: space-between; }
+.v3 .art05-h2 { font-size: 40px; line-height: 48px; letter-spacing: -1px; white-space: nowrap; }
+.art05-link { display: flex; align-items: center; gap: 8px; font: 700 16px/24px var(--sans); color: var(--primary); white-space: nowrap; }
+.art05-link img { transition: transform .2s ease-out; }
+.art05-link:hover span { text-decoration: underline; }
+.art05-link:hover img { transform: translateX(3px); }
+.art05-cards { display: flex; align-items: stretch; gap: 24px; }
+.art05-cards > * { flex: 1 0 0; min-width: 1px; }
