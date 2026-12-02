@@ -164,3 +164,16 @@
 .v3 .why10-card .why10-thumb, .v3 .why10-card .why10-thumb::after { border-radius: 0; }
 .v3 .why10-card--a .why10-thumb { box-shadow: none; }
 .v3 .why10-play:focus-visible { border-radius: 0; }
+
+/* ---------- Checklists, site-wide: one step below the copy above them, icon pinned to the first line ---------- */
+.v3 :is(.car00-checks, .car07-list, .loc04-tasks, .svc06-items, .svc08-list, .hub06-list, .loc07-checks, .hub03-benefits) > * { font-size: 16px; line-height: 24px; }
+.v3 :is(.s11-match-list, .why08-match-list, .svc10-checks, .art04-card-checks) > * { font-size: 15px; line-height: 22px; }
+.v3 :is(.car00-checks, .car07-list, .loc04-tasks, .svc06-items, .svc08-list, .hub06-list, .loc07-checks, .hub03-benefits, .s11-match-list, .why08-match-list, .svc10-checks, .art04-card-checks, .art04-take-list, .s18-assure, .why13-assure, .loc15-assure, .svc03-assure) > * { align-items: flex-start; white-space: normal; }
+.v3 :is(.car00-checks, .car07-list, .loc04-tasks, .svc06-items, .svc08-list, .hub06-list, .loc07-checks, .hub03-benefits, .s11-match-list, .why08-match-list, .svc10-checks, .art04-card-checks, .art04-take-list, .s18-assure, .why13-assure, .loc15-assure, .svc03-assure) > * > :is(img, span, i):first-child { flex: none; align-self: flex-start; margin-top: calc((1lh - var(--ck, 22px)) / 2); margin-bottom: 0; }
+.v3 :is(.car00-checks, .car07-list, .loc04-tasks, .hub06-list, .svc03-assure) { --ck: 26px; }
+.v3 :is(.svc06-items, .svc08-list, .art04-card-checks, .art04-take-list) { --ck: 20px; }
+.v3 :is(.s18-assure, .why13-assure, .loc15-assure) { --ck: 16px; }
+.v3 .hub03-benefits { --ck: 24px; }
+@media (max-width: 767px) {
+  .v3 :is(.car00-checks, .car07-list, .loc04-tasks, .svc06-items, .svc08-list, .hub06-list, .loc07-checks, .hub03-benefits) > * { font-size: 15px; line-height: 22px; }
+}
