@@ -235,3 +235,13 @@
 /* Badges never wrap or clip their label */
 .v3 .hub03-tag { align-items: center; white-space: nowrap; }
 .v3 .hub03-tag-fixed { width: auto; height: auto; white-space: nowrap; }
+
+/* Boxes in a row always share one height; the footer line of each card sits on the same baseline */
+@media (min-width: 1024px) {
+  .v3 .hub09-cards { align-items: stretch; }
+  .v3 .hub09-card, .v3 .hub09-card--fixed { height: auto; }
+}
+.v3 .hub09-card-body { flex: 1 1 auto; display: flex; flex-direction: column; }
+.v3 [class*="-card-meta"] { margin-top: auto; }
+.v3 .why10-videos { align-items: stretch; }
+.v3 .why10-videos .why10-card, .v3 .car09 .why10-card--a { align-self: stretch; }
