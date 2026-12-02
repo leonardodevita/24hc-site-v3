@@ -22,3 +22,5 @@
 .s18-assure li { display: flex; gap: 8px; align-items: center; font: 500 14px/20px var(--sans); color: #fff; white-space: nowrap; }
 .s18-assure img { width: 16px; height: 16px; }
 .v3 .s18-note { padding-bottom: 48px; font: italic 400 16px/24px var(--sans); color: var(--muted); text-align: center; white-space: nowrap; }
+/* Side by side: the form panel has no assurance row, so it reserves that row's height (28px + 12px gap) to keep titles, copy and buttons on the same lines as the call panel */
+@media (min-width: 1024px) { .v3 .s18-path--form { padding-bottom: 88px; } }
