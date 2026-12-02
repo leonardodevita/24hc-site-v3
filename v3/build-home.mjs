@@ -13,6 +13,24 @@ const R = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
 const cat = dir => fs.existsSync(dir) ? fs.readdirSync(dir).filter(f => /\.(html|css|js)$/.test(f)).sort().map(f => fs.readFileSync(path.join(dir, f), 'utf8')).join('\n') : '';
 const esc = t => String(t).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 
+// Links whose own page is not built yet point at stand-ins in the partials (every city at Pasadena,
+// every article at the sundowning post). Send those to the /to-be-built placeholder instead.
+const TBD = '/to-be-built';
+function stubLinks(html) {
+  const re = /<a\b([^>]*?)href="(\/locations\/pasadena|\/blog\/sundowning-in-dementia)"([^>]*)>([\s\S]*?)<\/a>/g;
+  const links = [...html.matchAll(re)].map(m => {
+    const label = (m[4].replace(/<[^>]+>/g, ' ') + ' ' + (((m[1] + m[3]).match(/aria-label="([^"]*)"/) || [])[1] || '')).replace(/\s+/g, ' ').trim();
+    const generic = /^(Read article|Read the guide)?$/.test(label);
+    const real = m[2].startsWith('/loc') ? /(^|[^h] )Pasadena\b/.test(label) && !/South Pasadena/.test(label) : /Sundowning/.test(label);
+    return { generic, real, empty: !m[4].replace(/<[^>]+>/g, '').trim() };
+  });
+  // image and "Read article" links carry no title: take the verdict of the titled link in the same card
+  links.forEach((l, i) => { if (l.generic) { const o = l.empty ? links.slice(i + 1).find(x => !x.generic) : links.slice(0, i).reverse().find(x => !x.generic); l.real = !!(o && o.real); } });
+  let i = 0;
+  return html.replace(re, (all, a, href, b, inner) => links[i++].real ? all : `<a${a}href="${TBD}"${b}>${inner}</a>`)
+    .replace(/action="\/newsletter" method="post"/g, `action="${TBD}" method="get" onsubmit="location.href='${TBD}';return false"`);
+}
+
 export async function buildSite(out = path.join(ROOT, 'dist')) {
   fs.mkdirSync(path.join(out, 'v3'), { recursive: true });
   const header = R('v3/shared/01-utility.html') + '\n' + R('v3/shared/02-nav.html'), footer = R('v3/shared/19-footer.html');
@@ -38,7 +56,7 @@ ${p.footer === false ? '' : footer}
 <script src="/v3.js" defer></script></body></html>`;
     const file = p.route === '/404' ? '404.html' : path.join(p.route, 'index.html');
     fs.mkdirSync(path.dirname(path.join(out, file)), { recursive: true });
-    fs.writeFileSync(path.join(out, file), html);
+    fs.writeFileSync(path.join(out, file), stubLinks(html));
     routes.push(p.route);
   }
   fs.writeFileSync(path.join(out, 'v3.css'), cat(path.join(ROOT, 'v3/css')));
