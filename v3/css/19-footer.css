@@ -1,0 +1,24 @@
+/* 19 · Footer (945:4563) */
+.s19 { background: var(--page); }
+.s19-frame { display: flex; flex-direction: column; align-items: flex-start; padding: 0 24px 24px; }
+.s19-card { display: flex; flex-direction: column; gap: 56px; align-items: flex-start; width: 100%; padding: 88px 56px 40px; overflow: hidden; border-radius: 40px; background: var(--navy); }
+.s19-band { display: flex; align-items: flex-end; justify-content: space-between; width: 100%; }
+.s19-copy { display: flex; flex-direction: column; gap: 16px; align-items: flex-start; white-space: nowrap; }
+.v3 .s19-h2 { font-size: 52px; line-height: 60px; letter-spacing: -.52px; color: #fff; }
+.s19-lead { font: 400 20px/32px var(--sans); color: rgba(255, 255, 255, .82); }
+.s19-actions { display: flex; gap: 16px; align-items: center; }
+.s19-top { display: flex; align-items: flex-start; justify-content: space-between; width: 100%; padding-top: 56px; border-top: 1px solid rgba(255, 255, 255, .14); }
+.s19-brand { display: flex; flex-direction: column; gap: 16px; align-items: flex-start; width: 340px; }
+.s19-logo { display: block; width: 200px; height: 51px; }
+.s19-logo img { width: 100%; height: 100%; object-fit: contain; }
+.s19-about { width: 312px; font: 400 16px/24px var(--sans); color: rgba(255, 255, 255, .78); }
+.s19-cols { display: flex; gap: 64px; align-items: flex-start; white-space: nowrap; }
+.s19-col, .s19-col ul { display: flex; flex-direction: column; gap: 14px; align-items: flex-start; }
+.s19-coltitle { font: 700 13px/16px var(--sans); letter-spacing: 1.04px; text-transform: uppercase; color: var(--accent); }
+.s19-col a { display: block; font: 400 16px/24px var(--sans); color: rgba(255, 255, 255, .86); transition: color .2s ease-out; }
+.s19-col a:hover, .s19-legal a:hover { color: #fff; }
+.s19-bottom { display: flex; align-items: flex-start; justify-content: space-between; width: 100%; padding-top: 24px; border-top: 1px solid rgba(255, 255, 255, .14); font: 500 14px/20px var(--sans); color: rgba(255, 255, 255, .7); }
+.s19-legalline { white-space: pre; }
+.s19-legal { display: flex; gap: 24px; align-items: flex-start; white-space: nowrap; }
+.s19-legal a { transition: color .2s ease-out; }
+.v3 .s19 :focus-visible { outline-color: #fff; }

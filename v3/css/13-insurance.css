@@ -1,0 +1,34 @@
+/* 13 · Long-Term Care Insurance (945:4246) */
+.s13 { background: var(--page); }
+.s13 .s13-frame { display: flex; flex-direction: column; align-items: flex-start; gap: 56px; padding: 80px; }
+.s13 .s13-header { display: flex; flex-direction: column; align-items: flex-start; gap: 20px; width: 800px; }
+.s13 .s13-h2 { width: 601px; font-size: 52px; line-height: 60px; letter-spacing: -.52px; }
+.s13 .s13-sub { width: 794px; font: 400 20px/32px var(--sans); color: var(--body); }
+.s13 .s13-row { display: flex; align-items: flex-start; gap: 24px; width: 100%; }
+.s13 .s13-help { flex: none; width: 560px; display: flex; flex-direction: column; align-items: flex-start; gap: 56px; padding: 32px; background: var(--navy); border-radius: 28px; overflow: hidden; }
+.s13 .s13-copy { display: flex; flex-direction: column; align-items: flex-start; gap: 28px; width: 100%; }
+.s13 .s13-h3 { font: 700 22px/30px var(--sans); color: var(--navy); white-space: nowrap; }
+.s13 .s13-help .s13-h3 { color: #fff; }
+.s13 .s13-list { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; width: 100%; }
+.s13 .s13-item { display: flex; align-items: flex-start; gap: 14px; width: 100%; font: 500 20px/28px var(--sans); color: #fff; }
+.s13 .s13-item > span:last-child { flex: 1 0 0; min-width: 1px; }
+.s13 .s13-item--narrow > span:last-child { flex: none; width: 258px; }
+.s13 .s13-ico { position: relative; flex: none; width: 32px; height: 32px; }
+.s13 .s13-ico img { position: absolute; max-width: none; }
+.s13 .s13-ico--coverage img { top: 4.17%; right: 5.58%; bottom: 4.17%; left: 5.57%; width: 88.85%; height: 91.66%; }
+.s13 .s13-ico--care-plan img { top: 4.27%; left: 4.17%; width: 91.66%; height: 91.46%; }
+.s13 .s13-ico--claims img { top: 4.17%; left: 15.35%; width: 69.3%; height: 91.66%; }
+.s13 .s13-ico--invoices img { top: 4.17%; left: 6.18%; width: 87.64%; height: 91.66%; }
+.s13 .s13-cta { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; width: 100%; }
+.s13 .s13-micro { width: 100%; font: italic 400 15px/22px var(--sans); color: rgba(255, 255, 255, .72); }
+.s13 .s13-insurers { flex: 1 0 0; min-width: 1px; align-self: stretch; display: flex; flex-direction: column; align-items: flex-start; background: var(--card); border: 1px solid var(--border); border-radius: 28px; box-shadow: 0 10px 28px rgba(27, 29, 69, .07), 0 1px 2px rgba(27, 29, 69, .04); overflow: hidden; }
+.s13 .s13-insurers-head { flex: none; display: flex; align-items: flex-start; width: 100%; padding: 32px 36px; border-bottom: 1px solid var(--border); }
+.s13 .s13-logos { flex: 1 0 0; min-height: 1px; width: 100%; display: grid; grid-template-columns: 231.6667fr 231.6667fr 230.6667fr; grid-template-rows: 1fr 1fr; }
+.s13 .s13-logo { display: flex; align-items: center; justify-content: center; min-width: 0; border-bottom: 1px solid var(--border); border-right: 1px solid var(--border); overflow: hidden; }
+.s13 .s13-logo:nth-child(3n) { border-right: 0; }
+.s13 .s13-logo img { flex: none; width: 135px; height: 55px; object-fit: contain; }
+.s13 .s13-note { flex: none; display: flex; align-items: center; gap: 12px; width: 100%; padding: 20px 36px; background: var(--primary-soft); font: 600 15px/22px var(--sans); color: var(--primary); white-space: nowrap; transition: color .2s ease-out; }
+.s13 .s13-note:hover { color: var(--navy); }
+.s13 .s13-note:focus-visible { outline-offset: -3px; }
+.s13 .s13-shield { position: relative; flex: none; width: 20px; height: 20px; overflow: hidden; }
+.s13 .s13-shield img { position: absolute; top: 10%; left: 15%; width: 70%; height: 80%; }

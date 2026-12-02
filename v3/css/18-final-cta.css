@@ -1,0 +1,23 @@
+/* 18 · Final CTA (945:4533) */
+.s18 { background: var(--page); }
+.s18-frame { display: flex; flex-direction: column; gap: 16px; align-items: center; padding: 80px 0; }
+.s18-header { display: flex; flex-direction: column; gap: 16px; align-items: center; padding-bottom: 32px; }
+.v3 .s18-eyebrow::before { border-radius: 1px; }
+.s18-h2 { font-size: 52px; line-height: 60px; letter-spacing: -.52px; text-align: center; white-space: nowrap; }
+.s18-lead { font: 400 20px/32px var(--sans); color: var(--body); text-align: center; white-space: nowrap; }
+.s18-paths { display: flex; align-items: flex-start; width: 100%; }
+.s18-path { position: relative; display: flex; flex: 1 0 0; min-width: 1px; height: 800px; flex-direction: column; gap: 12px; align-items: flex-start; justify-content: flex-end; padding: 48px; overflow: hidden; }
+.s18-path > * { position: relative; flex: none; }
+.s18-path--form { border-left: 1px solid rgba(255, 255, 255, .25); }
+.s18-path .s18-bg { position: absolute; inset: 0; pointer-events: none; }
+.s18-bg img { position: absolute; width: 100%; height: 100%; object-fit: cover; }
+.s18-bg i { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(27, 29, 69, .1) 0%, rgba(27, 29, 69, .25) 40%, rgba(27, 29, 69, .94) 100%); }
+.s18-path--form .s18-bg i { background: linear-gradient(180deg, rgba(27, 29, 69, .1) 0%, rgba(27, 29, 69, .25) 40%, rgba(27, 29, 69, .94) 100%), linear-gradient(90deg, rgba(53, 55, 123, .25) 0%, rgba(53, 55, 123, .25) 100%); }
+.v3 .s18-title { font-size: 40px; line-height: 48px; letter-spacing: -.4px; color: #fff; white-space: nowrap; }
+.s18-text { font: 400 16px/24px var(--sans); color: rgba(255, 255, 255, .9); }
+.s18-actions { display: flex; gap: 12px; align-items: center; padding-top: 8px; }
+.s18-assure { display: flex; flex-wrap: wrap; gap: 6px 20px; align-items: flex-start; align-content: flex-start; width: 100%; }
+.v3 .s18-assure { padding-top: 8px; }
+.s18-assure li { display: flex; gap: 8px; align-items: center; font: 500 14px/20px var(--sans); color: #fff; white-space: nowrap; }
+.s18-assure img { width: 16px; height: 16px; }
+.v3 .s18-note { padding-bottom: 48px; font: italic 400 16px/24px var(--sans); color: var(--muted); text-align: center; white-space: nowrap; }

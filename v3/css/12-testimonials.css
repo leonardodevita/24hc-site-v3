@@ -1,0 +1,36 @@
+/* 12 · Testimonials (945:4138) */
+/* Figtree Italic (the page font link only loads upright styles; the quotes use the real italic as in Figma). Also used by section 13. */
+@font-face { font-family: 'Figtree'; font-style: italic; font-weight: 400; font-display: swap; src: url(/v3/12-figtree-italic.woff2) format('woff2'); }
+.s12 .s12-frame { display: flex; flex-direction: column; align-items: center; gap: 24px; padding: 80px; }
+.s12 .s12-glow { position: absolute; left: -300px; top: 380px; width: 560px; height: 420px; border-radius: 50%; background: rgba(231, 231, 243, .6); filter: blur(100px); pointer-events: none; }
+.s12 .s12-header { position: relative; display: flex; flex-direction: column; align-items: center; gap: 20px; }
+.s12 .s12-h2 { font-size: 52px; line-height: 60px; letter-spacing: -.52px; text-align: center; white-space: nowrap; }
+.s12 .s12-h2 span { color: var(--accent); }
+.s12 .s12-sub { font: 400 20px/32px var(--sans); color: var(--body); text-align: center; white-space: nowrap; }
+.s12 .s12-wall { position: relative; display: flex; align-items: flex-start; gap: 24px; width: 100%; padding-top: 32px; }
+.s12 .s12-col { flex: 1 0 0; min-width: 1px; height: 703px; display: flex; flex-direction: column; gap: 24px; }
+.s12 .s12-card { flex: none; width: 100%; display: flex; flex-direction: column; align-items: flex-start; gap: 16px; padding: 32px; background: var(--card); border: 1px solid var(--border); border-radius: 24px; box-shadow: 0 10px 28px rgba(27, 29, 69, .07), 0 1px 2px rgba(27, 29, 69, .04); overflow: hidden; }
+.s12 .s12-mark { display: block; font-size: 64px; line-height: 40px; color: var(--accent) !important; white-space: nowrap; }
+.s12 .s12-quote { font: italic 400 20px/32px var(--sans); color: var(--navy); }
+.s12 .s12-author { display: flex; align-items: center; gap: 14px; width: 100%; padding-top: 20px; border-top: 1px solid var(--border); }
+.s12 .s12-avatar { flex: none; display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 22px; background: var(--primary); font: 700 18px/24px var(--sans); color: #fff; }
+.s12 .s12-name { flex: 1 0 0; min-width: 1px; display: flex; flex-direction: column; align-items: flex-start; white-space: nowrap; }
+.s12 .s12-name b { font: 700 16px/24px var(--sans); color: var(--navy); }
+.s12 .s12-name span { font: 500 14px/20px var(--sans); color: var(--muted); }
+.s12 .s12-stars { flex: none; display: flex; gap: 2px; }
+.s12 .s12-photo { position: relative; flex: 1 0 0; min-height: 1px; width: 100%; border-radius: 24px; overflow: hidden; }
+.s12 .s12-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.s12 .s12-foot { position: relative; display: flex; align-items: center; justify-content: space-between; width: 100%; padding-top: 32px; border-top: 1px solid var(--border); }
+.s12 .s12-ratings { display: flex; align-items: center; gap: 40px; }
+.s12 .s12-rating { display: flex; align-items: center; gap: 8px; }
+.s12 .s12-stars20 { display: flex; gap: 2px; }
+.s12 .s12-score { font: 600 16px/normal var(--sans); color: #35377b; white-space: nowrap; }
+.s12 .s12-div { flex: none; width: 1px; height: 28px; background: var(--border); }
+.s12 .s12-logo { position: relative; flex: none; overflow: hidden; }
+.s12 .s12-logo img { position: absolute; max-width: none; }
+.s12 .s12-logo--yelp { width: 63px; height: 24px; }
+.s12 .s12-logo--yelp img { left: -204.4%; top: -31.88%; width: 846.15%; height: 176.81%; }
+.s12 .s12-logo--google { width: 24px; height: 24px; }
+.s12 .s12-logo--google img { left: -1167.86%; top: -16.67%; width: 1833.33%; height: 145.24%; }
+.s12 .s12-logo--bbb { width: 138px; height: 36px; }
+.s12 .s12-logo--bbb img { left: -316.39%; top: -9.57%; width: 427.78%; height: 129.79%; }

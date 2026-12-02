@@ -1,0 +1,21 @@
+// Full page screenshot of the built home at 1440px plus the y/height of every section. Usage: node v3/shot-full.mjs <outDir> <out.png> <boxes.json>
+import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path';
+import { createRequire } from 'node:module';
+import { buildHome } from './build-home.mjs';
+const { chromium } = createRequire(import.meta.url)('playwright');
+const [outDir, png, boxesFile] = process.argv.slice(2);
+const dir = await buildHome(path.resolve(outDir));
+const TYPES = { html: 'text/html', css: 'text/css', js: 'text/javascript', svg: 'image/svg+xml', png: 'image/png', webp: 'image/webp', jpg: 'image/jpeg', woff2: 'font/woff2' };
+const srv = http.createServer((q, r) => { let p = decodeURIComponent(q.url.split('?')[0]); if (p.endsWith('/')) p += 'index.html'; const f = path.join(dir, p); if (!f.startsWith(dir) || !fs.existsSync(f)) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'content-type': TYPES[f.split('.').pop()] || 'application/octet-stream' }); fs.createReadStream(f).pipe(r); }).listen(0);
+const b = await chromium.launch();
+const pg = await b.newPage({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1, reducedMotion: 'reduce' });
+pg.on('console', m => m.type() === 'error' && console.log('console error:', m.text()));
+pg.on('response', r => r.status() >= 400 && console.log('HTTP', r.status(), r.url()));
+await pg.goto(`http://localhost:${srv.address().port}/`, { waitUntil: 'networkidle' });
+await pg.evaluate(async () => { for (const i of document.images) i.loading = 'eager'; await Promise.all([...document.images].map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r; }))); await document.fonts.ready; });
+await pg.waitForTimeout(500);
+const boxes = await pg.evaluate(() => { const r = [{ y: 0, h: document.querySelector('.s03').getBoundingClientRect().bottom + scrollY }]; for (let n = 4; n <= 19; n++) { const e = document.querySelector('.s' + String(n).padStart(2, '0')); const q = e.getBoundingClientRect(); r.push({ y: Math.round(q.top + scrollY), h: Math.round(q.height) }); } return r; });
+fs.writeFileSync(boxesFile, JSON.stringify(boxes));
+await pg.screenshot({ path: png, fullPage: true });
+console.log('page height', await pg.evaluate(() => document.documentElement.scrollHeight), 'scrollWidth', await pg.evaluate(() => document.documentElement.scrollWidth));
+await b.close(); srv.close();

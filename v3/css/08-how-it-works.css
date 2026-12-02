@@ -1,0 +1,33 @@
+/* 08 · How It Works (Figma 945:3939, 1440x854) */
+.v3 .s08 { position: relative; background: var(--page); overflow: hidden; }
+.v3 .s08-frame { display: flex; align-items: flex-start; gap: 96px; padding: 80px; }
+.v3 .s08-glow { position: absolute; left: 1040px; top: 240px; width: 560px; height: 380px; border-radius: 50%; background: rgba(231, 231, 243, .55); filter: blur(100px); pointer-events: none; }
+.v3 .s08-intro { position: relative; flex: none; width: 440px; display: flex; flex-direction: column; align-items: flex-start; gap: 24px; }
+.v3 .s08-pill { padding: 7px 16px; border: 1px solid rgba(27, 29, 69, .25); border-radius: 999px; font: 700 13px/16px var(--sans); letter-spacing: 1.04px; text-transform: uppercase; color: var(--navy); white-space: nowrap; }
+.v3 .s08-h2 { width: 362px; font-size: 40px; line-height: 48px; letter-spacing: -.4px; }
+.v3 .s08-lead { width: 339px; font: 400 18px/28px var(--sans); color: var(--body); }
+.v3 .s08-lead p + p { margin-top: 28px; }
+.v3 .s08-call { display: flex; align-items: center; gap: 8px; font: 400 18px/28px var(--sans); color: var(--body); white-space: nowrap; }
+.v3 .s08-call a { display: flex; align-items: center; gap: 8px; font: 700 18px/24px var(--sans); color: var(--navy); }
+.v3 .s08-call a:hover span { text-decoration: underline; }
+.v3 .s08-note { width: 254px; font: 400 16px/24px var(--sans); color: var(--muted); }
+.v3 .s08-note a:hover { text-decoration: underline; }
+.v3 .s08-steps { position: relative; flex: 1 0 0; min-width: 1px; display: flex; flex-direction: column; }
+.v3 .s08-step { display: flex; align-items: flex-start; gap: 28px; width: 100%; }
+.v3 .s08-marker { flex: none; align-self: stretch; display: flex; flex-direction: column; align-items: center; gap: 8px; padding-bottom: 8px; }
+.v3 .s08-step--last .s08-marker { padding-bottom: 0; }
+.v3 .s08-num { flex: none; display: flex; align-items: center; justify-content: center; width: 56px; height: 56px; border-radius: 999px; background: var(--navy); font-size: 22px; line-height: 30px; }
+.v3 .s08-num { color: #fff; }
+.v3 .s08-step--active .s08-num { background: var(--accent); }
+.v3 .s08-step--active .s08-num { color: var(--navy); }
+.v3 .s08-rail { flex: 1 0 0; min-height: 1px; width: 2px; border-radius: 1px; background: var(--border); }
+.v3 .s08-step--active .s08-rail { background: var(--accent); }
+.v3 .s08-body { flex: 1 0 0; min-width: 1px; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: 10px 0 40px; }
+.v3 .s08-step--last .s08-body { padding-bottom: 0; }
+.v3 .s08-top { display: flex; align-items: center; justify-content: space-between; width: 100%; }
+.v3 .s08-title { font-size: 26px; line-height: 34px; letter-spacing: -.13px; white-space: nowrap; }
+.v3 .s08-tag { flex: none; padding: 5px 12px; border-radius: 999px; background: var(--accent-soft); font: 700 12px/18px var(--sans); letter-spacing: .72px; text-transform: uppercase; color: var(--navy); white-space: nowrap; }
+.v3 .s08-text { font: 400 16px/24px var(--sans); color: var(--body); }
+/* Figma clips this group (the CTA glow is cut at its left edge); the clip is lifted while something inside has keyboard focus so the focus ring stays whole */
+.v3 .s08-intro { overflow: hidden; }
+.v3 .s08-intro:has(:focus-visible) { overflow: visible; }

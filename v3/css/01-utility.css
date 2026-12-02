@@ -1,0 +1,7 @@
+/* 01 · Utility Bar (945:3646) */
+.s01 { position: relative; z-index: 45; background: var(--primary-strong); }
+.s01-in { display: flex; align-items: center; justify-content: space-between; height: 40px; padding: 10px 80px; }
+.s01-meta { display: flex; align-items: center; gap: 28px; }
+.s01-item { display: flex; align-items: center; gap: 8px; font: 500 14px/20px var(--sans); color: #fff; white-space: nowrap; }
+@media (max-width: 1023px) { .s01-in { padding: 10px var(--pad); } }
+@media (max-width: 767px) { .s01-in { justify-content: center; } .s01-in > .s01-item { display: none; } .s01-meta { gap: 20px; } .s01-item { font-size: 13px; } }
