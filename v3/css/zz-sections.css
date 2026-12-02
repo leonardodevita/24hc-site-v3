@@ -182,7 +182,9 @@
 /* Check icons are the size of the text they sit beside */
 .v3 :is(.car00-checks, .car07-list, .loc04-tasks, .svc06-items, .svc08-list, .hub06-list, .loc07-checks, .hub03-benefits, .s11-match-list, .why08-match-list, .svc10-checks, .art04-card-checks, .art04-take-list, .s18-assure, .why13-assure, .loc15-assure, .svc03-assure) { --ck: 1.1em; }
 .v3 :is(.car00-checks, .car07-list, .loc04-tasks, .svc06-items, .svc08-list, .hub06-list, .loc07-checks, .hub03-benefits, .s11-match-list, .why08-match-list, .svc10-checks, .art04-card-checks, .art04-take-list, .s18-assure, .why13-assure, .loc15-assure, .svc03-assure) > * > :is(img, span, i):first-child { width: var(--ck); height: var(--ck); }
-.v3 :is(.car00-checks, .car07-list, .loc04-tasks, .svc06-items, .svc08-list, .hub06-list, .loc07-checks, .hub03-benefits, .s11-match-list, .why08-match-list, .svc10-checks, .art04-card-checks, .art04-take-list, .s18-assure, .why13-assure, .loc15-assure, .svc03-assure) > * > :is(span, i):first-child > img { width: 58%; height: 58%; }
+.v3 :is(.car00-checks, .car07-list, .loc04-tasks, .svc06-items, .svc08-list, .hub06-list, .loc07-checks, .hub03-benefits, .s11-match-list, .why08-match-list, .svc10-checks, .art04-card-checks, .art04-take-list, .s18-assure, .why13-assure, .loc15-assure, .svc03-assure) > * > :is(span, i):first-child > img { width: 100%; height: 100%; }
+.v3 :is(.s11-check, .car07-ck, .hub06-check, .loc04-chk, .svc10-checks i, .why04-check, .why07-ck, .why08-ck) > img { width: 58% !important; height: 58% !important; }
+.v3 :is(.car00-checks, .car07-list, .loc04-tasks, .svc06-items, .svc08-list, .hub06-list, .loc07-checks, .hub03-benefits, .s11-match-list, .why08-match-list, .svc10-checks, .art04-card-checks, .art04-take-list, .s18-assure, .why13-assure, .loc15-assure, .svc03-assure) > * { gap: 10px; }
 .v3 .why09-ck { width: 1.25em; height: 1.25em; }
 .v3 .why09-ck img { width: 58%; height: 58%; }
 
@@ -267,3 +269,4 @@ html.cm-open { overflow: hidden; }
 html.care-embed body.pg-care { background: #fffcf8; }
 html.care-embed .care-card { max-width: none; border: 0; border-radius: 0; box-shadow: none; }
 @media (min-width: 768px) and (max-width: 1023px) { .cm-box { --h: calc(100dvh - 48px); width: calc(100vw - 48px); } }
+.v3 :is(.hub03-benefits, .car00-checks, .svc03-assure) > * > :is(span, i):first-child > img { width: 58% !important; height: 58% !important; }
