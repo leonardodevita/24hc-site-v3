@@ -1,0 +1,20 @@
+/* Location · Pasadena · 03 Credibility (965:4243) */
+.loc03 { background: var(--cream); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.loc03-frame { display: flex; align-items: center; gap: 24px; height: 100px; padding: 24px 80px; }
+.loc03-ratings { flex: none; display: flex; align-items: center; gap: 30px; }
+.loc03-rating { display: flex; align-items: center; gap: 8px; }
+.loc03-stars { display: flex; align-items: center; gap: 2px; }
+.loc03-score { font: 600 16px/normal var(--sans); color: var(--primary); white-space: nowrap; }
+.loc03-logo { position: relative; display: block; flex: none; overflow: hidden; }
+.loc03-logo img { position: absolute; max-width: none; }
+.loc03-badge { flex: none; display: flex; align-items: center; }
+.loc03-badge--inc { gap: 16px; }
+.loc03-badge--w2 { gap: 14px; }
+.v3 .loc03-inc { flex: none; display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 12px; background: var(--navy); font-size: 20px; line-height: normal; color: #fff; white-space: nowrap; }
+.loc03-w2 { flex: none; display: flex; align-items: center; justify-content: center; width: 52px; height: 52px; }
+.loc03-w2-in { position: relative; flex: none; display: block; width: 56px; height: 56px; overflow: hidden; }
+.loc03-w2-in img { position: absolute; max-width: none; }
+.loc03-txt { display: flex; flex-direction: column; white-space: nowrap; }
+.loc03-txt--gap { gap: 2px; }
+.loc03-t { font: 700 18px/24px var(--sans); color: var(--navy); }
+.loc03-s { font: 500 14px/20px var(--sans); color: var(--muted); }

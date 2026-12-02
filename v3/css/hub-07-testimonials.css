@@ -1,0 +1,37 @@
+/* Services Hub · 07 · Testimonials wall (966:4956) */
+.hub07 { background: #fffcf8; overflow: hidden; overflow: clip; }
+.hub07-in { display: flex; flex-direction: column; align-items: center; gap: 56px; padding: 80px; }
+.hub07-glow { position: absolute; left: 1040px; top: 289px; width: 560px; height: 420px; border-radius: 50%; background: rgba(255, 233, 204, .55); filter: blur(100px); pointer-events: none; }
+.hub07-head { position: relative; flex: none; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.hub07-eyebrow { display: flex; align-items: center; gap: 10px; padding: 8px 16px 8px 12px; border-radius: 999px; font: 700 13px/16px var(--sans); letter-spacing: 1.04px; text-transform: uppercase; color: var(--primary); white-space: nowrap; }
+.hub07-eyebrow img { flex: none; width: 8px; height: 8px; }
+.v3 .hub07-h2 { width: 920px; font-size: 40px; line-height: 48px; letter-spacing: -.4px; text-align: center; }
+.hub07-sub { width: 800px; font: 400 20px/32px var(--sans); color: var(--body); text-align: center; }
+.hub07-wall { position: relative; flex: none; width: 100%; display: flex; align-items: flex-start; gap: 24px; }
+.hub07-col { flex: 1 0 0; min-width: 1px; display: flex; flex-direction: column; align-items: flex-start; gap: 24px; }
+.hub07-col--offset { padding-top: 56px; }
+.hub07-card { flex: none; width: 100%; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; padding: 36px 32px 32px; border: 1px solid #ede7de; border-radius: 24px; background: #fff; filter: drop-shadow(0 10px 14px rgba(27, 29, 69, .07)) drop-shadow(0 1px 1px rgba(27, 29, 69, .04)); }
+.hub07-q { flex: none; display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+.v3 .hub07-mark { display: block; font-size: 64px; line-height: 40px; letter-spacing: -.96px; color: var(--accent); white-space: nowrap; }
+.hub07-quote { font: italic 400 20px/32px var(--sans); color: var(--navy); }
+.hub07-author { flex: none; width: 100%; height: 100px; display: flex; align-items: center; gap: 12px; }
+.hub07-avatar { flex: none; display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 22px; background: var(--primary); font: 700 18px/24px var(--sans); color: #fff; }
+.hub07-name { flex: 1 0 0; min-width: 1px; display: flex; flex-direction: column; align-items: flex-start; white-space: nowrap; }
+.hub07-name b { font: 700 18px/24px var(--sans); color: var(--navy); }
+.hub07-name span { font: 500 14px/20px var(--sans); color: var(--muted); }
+.hub07-stars { flex: none; display: flex; align-items: flex-start; gap: 2px; margin-left: 12px; }
+.hub07-photo { position: relative; flex: none; width: 100%; height: 260px; border-radius: 24px; overflow: hidden; }
+.hub07-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.hub07-foot { position: relative; flex: none; width: 1280px; display: flex; align-items: center; justify-content: space-between; padding-top: 28px; border-top: 1px solid #ede7de; }
+.hub07-ratings { display: flex; align-items: center; gap: 30px; }
+.hub07-rating { display: flex; align-items: center; gap: 8px; }
+.hub07-stars20 { display: flex; align-items: center; gap: 2px; }
+.hub07-score { font: 600 16px/normal var(--sans); color: #35377b; white-space: nowrap; }
+.hub07-logo { position: relative; flex: none; overflow: hidden; }
+.hub07-logo img { position: absolute; max-width: none; }
+.hub07-logo--yelp { width: 63px; height: 24px; }
+.hub07-logo--yelp img { left: -204.4%; top: -31.88%; width: 846.15%; height: 176.81%; }
+.hub07-logo--google { width: 24px; height: 24px; }
+.hub07-logo--google img { left: -1167.86%; top: -16.67%; width: 1833.33%; height: 145.24%; }
+.hub07-logo--bbb { width: 138px; height: 36px; }
+.hub07-logo--bbb img { left: -316.39%; top: -9.57%; width: 427.78%; height: 129.79%; }

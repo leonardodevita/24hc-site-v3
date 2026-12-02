@@ -1,0 +1,44 @@
+/* Location · Pasadena · 07 Pasadena Caregiving Services, accordion (965:4398) */
+.loc07 { background: var(--navy); overflow: hidden; overflow: clip; }
+.loc07-frame { display: flex; align-items: flex-start; gap: 80px; padding: 80px; }
+.loc07-glow { position: absolute; border-radius: 50%; filter: blur(100px); pointer-events: none; }
+.loc07-glow--accent { left: 1040px; top: 871px; width: 600px; height: 600px; background: rgba(255, 150, 7, .07); }
+.loc07-glow--indigo { left: -320px; top: -360px; width: 800px; height: 800px; background: rgba(74, 77, 171, .34); }
+.loc07-intro { position: sticky; top: 120px; flex: none; width: 440px; display: flex; flex-direction: column; align-items: flex-start; gap: 24px; }
+.loc07-eyebrow { display: flex; align-items: center; gap: 8px; font: 700 13px/16px var(--sans); letter-spacing: 1.04px; text-transform: uppercase; color: rgba(255, 255, 255, .84); white-space: nowrap; }
+.v3 .loc07-h2 { width: 367px; font-size: 40px; line-height: 48px; letter-spacing: -.4px; color: #fff; }
+.loc07-sub { width: 398px; font: 400 20px/32px var(--sans); color: rgba(255, 255, 255, .84); }
+.loc07-actions { align-self: stretch; display: flex; flex-direction: column; gap: 12px; }
+.v3 .loc07-btn { width: 100%; }
+.loc07-call { display: flex; align-items: center; gap: 10px; font: 700 16px/24px var(--sans); color: #fff; white-space: nowrap; }
+.loc07-call:hover span { text-decoration: underline; }
+.loc07-list { position: relative; flex: 1 0 0; min-width: 1px; display: flex; flex-direction: column; border: 1px solid var(--border); border-radius: 24px; background: var(--page); box-shadow: 0 32px 72px rgba(27, 29, 69, .2), 0 4px 8px rgba(27, 29, 69, .06); overflow: hidden; }
+.loc07-item { transition: background-color .25s ease-out; }
+.loc07-item + .loc07-item { border-top: 1px solid var(--border); }
+.loc07-item.is-open { background: var(--card); }
+.v3 .loc07-row { display: flex; align-items: center; gap: 24px; width: 100%; padding: 28px 32px; text-align: left; cursor: pointer; transition: padding .25s ease-out; }
+.v3 .loc07-item.is-open .loc07-row { padding-bottom: 16px; }
+.v3 .loc07-row:focus-visible { outline-offset: -4px; border-radius: 12px; }
+.loc07-ico { position: relative; flex: none; display: flex; align-items: center; justify-content: center; width: 56px; height: 56px; border-radius: 14px; background: var(--accent-soft); transition: background-color .25s ease-out; }
+.loc07-item.is-open .loc07-ico { background: var(--accent); }
+.loc07-ico .on, .loc07-item.is-open .loc07-ico .off { display: none; }
+.loc07-item.is-open .loc07-ico .on { display: block; }
+.loc07-txt { flex: 1 0 0; min-width: 1px; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+.loc07-t { align-self: stretch; font: 700 21px/30px var(--sans); color: var(--navy); }
+.loc07-d { max-width: 100%; font: 400 16px/24px var(--sans); color: var(--body); }
+.loc07-tog { flex: none; display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border: 1px solid var(--border); border-radius: 999px; background: var(--card); transition: background-color .25s ease-out, border-color .25s ease-out; }
+.loc07-item.is-open .loc07-tog { border-color: var(--primary); background: var(--primary); }
+.loc07-tog .minus, .loc07-item.is-open .loc07-tog .plus { display: none; }
+.loc07-item.is-open .loc07-tog .minus { display: block; }
+.loc07-row:hover .loc07-tog { border-color: var(--primary); }
+.loc07-panel { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows .25s ease-out, visibility 0s linear .25s; }
+.loc07-item.is-open .loc07-panel { grid-template-rows: 1fr; visibility: visible; transition: grid-template-rows .25s ease-out; }
+.loc07-panel-in { min-height: 0; overflow: hidden; }
+.loc07-panel-pad { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; padding: 0 32px 28px 112px; }
+.loc07-checks { align-self: stretch; display: flex; flex-wrap: wrap; align-items: flex-start; align-content: flex-start; gap: 10px 24px; }
+.loc07-checks li { flex: none; width: 295px; display: flex; align-items: center; gap: 10px; font: 400 16px/24px var(--sans); color: var(--navy); }
+.loc07-checks li span { flex: 1 0 0; min-width: 1px; }
+.loc07-link { display: flex; align-items: center; gap: 8px; font: 700 16px/24px var(--sans); color: var(--primary); white-space: nowrap; }
+.loc07-link span { text-decoration: underline; text-underline-position: from-font; }
+.loc07-link img { transition: transform .2s ease-out; }
+.loc07-link:hover img { transform: translateX(3px); }

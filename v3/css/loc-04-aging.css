@@ -1,0 +1,26 @@
+/* Location · Pasadena · 04 In-home caregiving (965:4293) */
+.loc04 { background: var(--cream); overflow: hidden; overflow: clip; }
+.loc04-frame { display: flex; align-items: center; gap: 80px; padding: 80px; }
+.loc04-glow { position: absolute; left: 1040px; top: 176px; width: 560px; height: 420px; border-radius: 50%; background: rgba(255, 233, 204, .55); filter: blur(100px); pointer-events: none; }
+.loc04-media { position: relative; flex: none; width: 560px; height: 600px; }
+.loc04-photo { position: absolute; inset: 0; border-radius: 32px; overflow: hidden; }
+.loc04-photo img { width: 100%; height: 100%; object-fit: cover; }
+.loc04-stat { position: absolute; left: -40px; top: 380px; width: 320px; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 28px 32px; border-radius: 24px; background: var(--primary); box-shadow: 0 16px 40px rgba(27, 29, 69, .25); color: #fff; overflow: hidden; }
+.v3 .loc04-stat-n { font-size: 64px; line-height: 68px; letter-spacing: -.64px; color: var(--accent); white-space: nowrap; }
+.loc04-stat-l { font: 400 16px/24px var(--sans); }
+.loc04-stat-s { width: 148px; font: 500 12px/20px var(--sans); }
+.loc04-copy { position: relative; flex: 1 0 0; min-width: 1px; display: flex; flex-direction: column; align-items: flex-start; gap: 22px; }
+.loc04-eyebrow { display: flex; align-items: center; gap: 8px; font: 700 13px/16px var(--sans); letter-spacing: 1.04px; text-transform: uppercase; color: var(--primary); white-space: nowrap; }
+.v3 .loc04-h2 { width: 577px; font-size: 40px; line-height: 48px; letter-spacing: -.4px; }
+.loc04-body { align-self: stretch; font: 400 18px/28px var(--sans); color: var(--body); }
+.loc04-body strong { font-weight: 700; color: var(--navy); }
+.loc04-body em { font-style: italic; color: var(--primary); }
+.loc04-body a { text-decoration: underline; text-underline-position: from-font; }
+.loc04-tasks { align-self: stretch; display: grid; grid-template-columns: 1fr 1fr; gap: 12px 16px; }
+.loc04-tasks li { display: flex; align-items: center; gap: 10px; font: 400 18px/28px var(--sans); color: var(--navy); white-space: nowrap; }
+.loc04-chk { flex: none; display: flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 999px; background: var(--success-soft); }
+.loc04-cta { align-self: stretch; display: flex; flex-direction: column; align-items: flex-start; gap: 16px; padding: 24px 28px; border: 1px solid var(--border); border-radius: 20px; background: var(--card); box-shadow: 0 10px 28px rgba(27, 29, 69, .07), 0 1px 2px rgba(27, 29, 69, .04); }
+.loc04-cta-txt { align-self: stretch; display: flex; flex-direction: column; gap: 4px; }
+.loc04-cta-t { font: 700 22px/30px var(--sans); color: var(--navy); }
+.loc04-cta-s { font: 400 16px/24px var(--sans); color: var(--body); }
+.loc04-cta-btns { display: flex; align-items: center; gap: 12px; }

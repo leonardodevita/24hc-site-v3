@@ -1,0 +1,22 @@
+/* Location · Pasadena · 02 Hero (965:4171, below the shared navigation) */
+.loc02 { background: var(--cream); overflow: hidden; overflow: clip; }
+.loc02-frame { display: flex; flex-direction: column; gap: 40px; padding: 40px 80px 64px; }
+.loc02-glow { position: absolute; left: 880px; top: 30px; width: 620px; height: 620px; border-radius: 50%; background: rgba(255, 233, 204, .75); filter: blur(100px); pointer-events: none; }
+.loc02-content { position: relative; display: flex; align-items: center; gap: 60px; height: 460px; }
+.loc02-copy { flex: none; width: 640px; display: flex; flex-direction: column; align-items: flex-start; gap: 18px; }
+.loc02-crumbs { display: flex; align-items: center; gap: 8px; font: 500 14px/20px var(--sans); color: var(--body); white-space: nowrap; }
+.loc02-crumbs a:hover { color: var(--primary); text-decoration: underline; }
+.loc02-pill { display: flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; background: var(--accent-soft); font: 700 13px/16px var(--sans); letter-spacing: 1.04px; text-transform: uppercase; color: var(--navy); white-space: nowrap; }
+.v3 .loc02-h1 { width: 531px; font-size: 56px; line-height: 62px; letter-spacing: -.56px; }
+.loc02-sub { width: 587px; font: 400 18px/28px var(--sans); color: var(--body); }
+.loc02-ctas { display: flex; align-items: center; gap: 16px; }
+.loc02-photo { position: relative; flex: none; width: 580px; height: 460px; border: 1px solid rgba(27, 29, 69, .06); border-radius: 32px; box-shadow: 0 18px 44px rgba(27, 29, 69, .12), 0 2px 4px rgba(27, 29, 69, .05); }
+.loc02-photo img { position: absolute; left: -1px; top: -1px; width: 580px; height: 460px; max-width: none; object-fit: cover; border-radius: 32px; }
+.loc02-facts { position: relative; display: flex; align-items: center; height: 110px; padding: 24px 28px; border: 1px solid var(--border); border-radius: 24px; background: var(--card); box-shadow: 0 18px 44px rgba(27, 29, 69, .12), 0 2px 4px rgba(27, 29, 69, .05); overflow: hidden; }
+.loc02-fact { flex: 1 0 0; min-width: 1px; display: flex; align-items: flex-start; gap: 12px; padding: 0 20px; }
+.loc02-fact + .loc02-fact { border-left: 1px solid var(--border); }
+.loc02-fact-ico { flex: none; display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 12px; background: var(--primary-soft); }
+.loc02-fact-txt { flex: 1 0 0; min-width: 1px; display: flex; flex-direction: column; gap: 2px; }
+.loc02-fact-k { font: 700 13px/16px var(--sans); letter-spacing: 1.04px; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+.loc02-fact-v { font: 700 14px/20px var(--sans); color: var(--navy); }
+.loc02-fact-s { font: 500 14px/20px var(--sans); color: var(--body); }
