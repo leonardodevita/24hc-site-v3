@@ -4,7 +4,7 @@
 .why06-head { display: flex; flex-direction: column; align-items: center; gap: 16px; }
 .v3 .why06-eyebrow { color: var(--accent-soft); }
 .v3 .why06-h2 { width: 860px; color: #fff; text-align: center; }
-.v3 .why06-lead { width: 452px; color: #fff; text-align: center; }
+.v3 .why06-lead { width: 640px; color: #fff; text-align: center; }
 .why06-stats { display: flex; align-items: center; justify-content: space-between; width: 1280px; }
 .why06-stat { flex: none; width: 280px; display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; }
 .v3 .why06-n { width: 100%; font-size: 64px; line-height: 70px; color: var(--accent); }

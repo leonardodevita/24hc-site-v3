@@ -8,12 +8,12 @@
 .why08-row { position: relative; display: flex; align-items: center; justify-content: space-between; width: 100%; }
 .why08-main { flex: none; width: 650px; display: flex; flex-direction: column; align-items: flex-start; gap: 40px; }
 .why08-fw { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; width: 100%; }
-.why08-intro { width: 438px; font: 600 18px/28px var(--sans); color: var(--navy); }
+.why08-intro { width: 600px; font: 600 18px/28px var(--sans); color: var(--navy); }
 .why08-factors { display: flex; flex-wrap: wrap; align-items: flex-start; align-content: flex-start; gap: 24px 16px; width: 100%; }
 .why08-factor { flex: none; display: flex; align-items: flex-start; gap: 12px; }
 .why08-n { flex: none; display: flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 15px; background: var(--subtle); font: 700 14px/20px var(--sans); color: var(--primary); }
 .why08-ft { flex: none; font: 400 18px/28px var(--sans); color: var(--navy); }
-.why08-text { width: 431px; font: 400 20px/32px var(--sans); color: var(--body); }
+.why08-text { width: 560px; font: 400 20px/32px var(--sans); color: var(--body); }
 .why08-ctas { display: flex; align-items: flex-start; gap: 16px; }
 .why08-profile { flex: none; width: 520px; display: flex; flex-direction: column; align-items: center; gap: 20px; padding: 40px 40px 36px; border-radius: 24px; background: var(--card); filter: drop-shadow(0 24px 28px rgba(26, 26, 69, .14)); }
 .why08-label { padding: 6px 12px; border-radius: 999px; background: var(--accent-soft); font: 500 14px/20px var(--sans); color: var(--navy); white-space: nowrap; }
@@ -31,5 +31,5 @@
 .why08-bar { position: relative; width: 100%; height: 8px; border-radius: 4px; background: var(--border); overflow: hidden; }
 .why08-bar span { position: absolute; left: 0; top: 0; width: 360px; height: 8px; border-radius: 4px; background: var(--success); }
 .why08-match-list { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
-.why08-match-list li { display: flex; align-items: center; gap: 10px; font: 400 16px/24px var(--sans); color: var(--navy); }
+.why08-match-list li { display: flex; align-items: flex-start; gap: 10px; font: 400 16px/24px var(--sans); color: var(--navy); }
 .why08-ck { flex: none; display: flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 11px; background: var(--success-soft); }
