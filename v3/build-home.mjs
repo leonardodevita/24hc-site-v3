@@ -50,8 +50,9 @@ export async function buildSite(out = path.join(ROOT, 'dist')) {
 <link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Fraunces:opsz,wght,SOFT,WONK@9..144,600,0,1&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/v3.css"><script>document.documentElement.classList.add('js');(function(){var d=document.documentElement;function z(){var w=window.innerWidth,k=w>=1024&&w<1440?w/1440:1;d.style.zoom=k===1?'':k;d.style.setProperty('--z',k)}z();addEventListener('resize',z)})()</script></head>
 <body class="v3 pg-${key}${p.bodyClass ? ' ' + p.bodyClass : ''}">
+<a class="np-skip" href="#main">Skip to main content</a>
 ${p.header === false ? '' : header}
-<main id="main">
+<main id="main" tabindex="-1">
 ${body}
 </main>
 ${p.footer === false ? '' : footer}
