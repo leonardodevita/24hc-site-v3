@@ -273,3 +273,24 @@
 .v3 .svc12-link { font-weight: 700; color: #35377b; } /* orange text on the white card was 2.2:1 */
 /* Home services tabs under 1024: the scroller must be as wide as the screen, otherwise the last tabs cannot be reached */
 @media (max-width: 1023px) { .v3 .s06-tabs { align-self: stretch; width: calc(100% + 2 * var(--pad)); max-width: 100vw; box-sizing: border-box; } }
+
+/* Ratings row on phones: Yelp, Google and BBB in one line (one star + score instead of five stars) */
+@media (max-width: 767px) {
+  .v3 .s03-ratings { flex-wrap: nowrap; justify-content: center; gap: 14px; width: 100%; }
+  .v3 .s03-ratings .s03-rate { flex: none; gap: 5px; }
+  .v3 .s03-ratings .s03-stars img:nth-child(n+2) { display: none; }
+  .v3 .s03-ratings .s03-stars img { width: 18px; height: 18px; }
+  .v3 .s03-ratings .s03-logo--yelp { width: 52px; height: 20px; }
+  .v3 .s03-ratings .s03-logo--google { width: 20px; height: 20px; }
+  .v3 .s03-ratings .s03-logo--bbb { width: 107px; height: 28px; }
+}
+@media (max-width: 359px) { .v3 .s03-ratings { gap: 10px; } .v3 .s03-ratings .s03-logo--bbb { width: 92px; height: 24px; } }
+/* Same one-line treatment for the ratings rows of testimonials, Services Hub and Pasadena */
+@media (max-width: 767px) {
+  .v3 :is(.s12-ratings, .hub07-ratings, .loc03-ratings, .loc10-ratings) { flex-wrap: nowrap; justify-content: center; gap: 14px; width: 100%; }
+  .v3 :is(.s12-rating, .hub07-rating, .loc03-rating, .loc10-rating) { flex: none; gap: 5px; }
+  .v3 :is(.s12-stars20, .hub07-stars20, .loc03-stars, .loc10-stars20) img:nth-child(n+2), .v3 .s12-div { display: none; }
+  .v3 :is(.s12-stars20, .hub07-stars20, .loc03-stars, .loc10-stars20) img { width: 18px; height: 18px; }
+  .v3 :is(.s12-ratings .s12-logo, .hub07-ratings .hub07-logo, .loc03-ratings .loc03-logo, .loc10-ratings .loc10-logo) { zoom: .8; }
+}
+@media (max-width: 359px) { .v3 :is(.s12-ratings, .hub07-ratings, .loc03-ratings, .loc10-ratings) { gap: 10px; } .v3 :is(.s12-ratings .s12-logo, .hub07-ratings .hub07-logo, .loc03-ratings .loc03-logo, .loc10-ratings .loc10-logo) { zoom: .68; } }
