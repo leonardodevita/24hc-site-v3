@@ -257,3 +257,11 @@
 .np-areas-lt .hub10-area--on, .np-areas-lt .hub10-area--on:hover { border: 0; background: #35377b; color: #fff; }
 .np-areas-lt .hub10-area--on .hub10-view { color: #ffd29a; }
 .np-areas-lt .hub10-map { border-color: #ede7de; box-shadow: 0 24px 48px rgba(27, 29, 69, .1); }
+/* Resources · dementia: both cards share the height of the taller one */
+.v3 .np-two .hub11-paths { align-items: stretch; }
+.v3 .np-two .hub11-path { height: auto; align-self: stretch; }
+
+/* ---------- Full-width photo band: a visual pause between content sections ---------- */
+.np-photo { position: relative; display: block; height: clamp(260px, 36vw, 560px); overflow: hidden; background: #1b1d45; }
+.v3 .np-photo img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; }
+.np-photo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(27, 29, 69, .18), rgba(27, 29, 69, 0) 30%, rgba(27, 29, 69, 0) 70%, rgba(27, 29, 69, .22)); pointer-events: none; }

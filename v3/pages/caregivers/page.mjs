@@ -1,4 +1,4 @@
-import { sec, lightHero, faq, faqRefs, finalCta, testimonials, cards, head, btn, btnSecondary } from '../../lib/compose.mjs';
+import { sec, lightHero, faq, faqRefs, finalCta, testimonials, cards, head, btn, btnSecondary, photo } from '../../lib/compose.mjs';
 export default {
   route: '/our-caregivers',
   title: 'Our Caregivers | 24 Hour Caregivers',
@@ -23,6 +23,7 @@ export default {
         <li class="np-rel-tile np-rel-tile--wide np-rel-tile--row"><div class="np-rel-art np-rel-chat" aria-hidden="true"><span class="np-rel-bub"><i></i><i class="is-short"></i></span><span class="np-rel-bub np-rel-bub--me">${av()}<i></i></span></div><h3 class="serif">Direct contact with your Caregiver</h3></li>
       </ul></div></section>`;
     })(),
+    photo('06-photo-companion.webp', 'A Caregiver organizing a client’s weekly medications in the kitchen', '50% 35%'),
     cards({ id: 'training', eyebrow: 'Training', h2: 'Training That Continues After Hiring', lead: '[2 sentences: training through our CareAcademy partnership, and how it continues after hiring.]', cards: [1, 2, 3].map(n => ({ i: 'book', t: `[Training topic ${n}]`, d: 'Placeholder: training topic, to confirm with Allen.', ph: true })) }),
     sec('whyus/08-matching.html', $ => {
       $.id('matching').cls('dk').text('.why00-eyebrow', 'Caregiver Compatibility Matching').text('.why08-head h2', 'Matched to Your Loved One’s Needs and Personality').text('.why00-lead', '[2 sentences: what we consider when we match, and what happens if the fit isn’t right.]').remove('.why08-text').html('.why08-ctas', btn('How We Match Clients With Caregivers', '/why-us#matching'));

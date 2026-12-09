@@ -117,3 +117,6 @@ export const link = (label, href) => `<a class="np-link" href="${href}" target="
 export const card = c => `<li class="np-card${c.ph ? ' np-card--ph' : ''}">${ico(c.i)}<h3 class="np-t">${esc(c.t)}</h3><p class="np-d">${esc(c.d)}</p>${c.phone || c.link ? `<div class="np-contact">${c.phone ? btnPhone(c.phone[0], c.phone[1]) : ''}${c.link ? link(c.link[0], c.link[1]) : ''}</div>` : ''}</li>`;
 export const head = o => `<header class="np-head${o.center ? ' np-head--center' : ''}">${eyebrow(o.eyebrow)}<h2 class="serif np-h2">${esc(o.h2)}</h2>${o.lead ? `<p class="np-lead">${esc(o.lead)}</p>` : ''}</header>`;
 export const cards = o => `<section class="np-sec${o.dark ? ' dk' : ''}${o.alt ? ' np-alt' : ''}${o.cls ? ' ' + o.cls : ''}"${o.id ? ` id="${o.id}"` : ''}><div class="frame np-in">${head(o)}${o.cards && o.cards.length ? `<ul class="np-grid np-grid--${o.cols || 3}">${o.cards.map(card).join('')}</ul>` : ''}${o.after || ''}</div></section>`;
+
+// Full-width photo band: a visual pause between content sections (no copy on it).
+export const photo = (file, alt, pos = '50% 50%') => `<section class="np-photo"><img src="/v3/${file}" alt="${esc(alt)}" width="1600" height="900" loading="lazy" decoding="async" style="object-position:${pos}"></section>`;

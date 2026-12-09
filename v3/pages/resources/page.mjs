@@ -1,4 +1,4 @@
-import { sec, darkHero, faq, faqRefs, finalCta, areas, cards, card, head, ico, btn, btnPhone, link, esc, eyebrow } from '../../lib/compose.mjs';
+import { sec, darkHero, faq, faqRefs, finalCta, areas, cards, card, head, ico, btn, btnPhone, link, esc, eyebrow, photo } from '../../lib/compose.mjs';
 const ext = u => 'https://' + u;
 export default {
   route: '/resources',
@@ -18,6 +18,7 @@ export default {
       view: city => city === 'Los Angeles' ? 'Los Angeles Department of Aging · aging.lacity.org →' : '[Area Agency on Aging] →',
       first: { t: 'Eldercare Locator', d: 'Free national directory · (800) 677-1116 · eldercare.acl.gov →', href: ext('eldercare.acl.gov') } }),
     // 05 · Paying for care: image + list
+    photo('hero-laugh.webp', 'A client and her Caregiver laughing together on the sofa', '50% 30%'),
     sec('careers/06-role.html', $ => {
       $.id('paying').text('.why00-eyebrow', 'Paying for care').text('h2', 'Medicare, Insurance and Other Benefits')
         .text('.why00-lead', 'Medicare may cover part-time home health care, when ordered by a doctor. It does not pay for nonmedical home care. Long-term care insurance and veterans benefits may help cover nonmedical home care. 24 Hour Caregivers works with most long-term care insurance providers. Call us to find out if you’re eligible for home care benefits with your policy.')

@@ -229,6 +229,7 @@ export default function renderService(d) {
     </ul>
   </div>
 </section>
+<section class="np-photo"><img src="/v3/hero-walk.webp" alt="A Caregiver and a client walking together outside" width="1600" height="900" loading="lazy" decoding="async" style="object-position:50% 30%"></section>
 <section class="svc09" id="process" data-node-id="966:5946">
   <div class="frame svc09-frame">
     <div class="svc09-intro">
