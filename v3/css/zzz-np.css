@@ -199,3 +199,47 @@
 .v3 .dk .s17-area--on { background: var(--accent-soft); box-shadow: 0 0 0 2px var(--accent); }
 .v3 .dk .s17-area--on .s17-city { color: #1b1d45; }
 .v3 .dk .s17-area--on .s17-view { color: #35377b; }
+
+/* ---------- Our Caregivers · Reliable home care (illustrated bento) ---------- */
+.np-rel-in { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; gap: 64px; padding: 96px 80px; }
+.np-rel-copy { display: flex; flex-direction: column; align-items: flex-start; gap: 32px; }
+.np-rel-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 0; padding: 0; list-style: none; }
+.np-rel-tile { display: flex; flex-direction: column; justify-content: space-between; gap: 28px; min-height: 220px; padding: 28px; border: 1px solid var(--border); border-radius: 24px; background: #fff; box-shadow: 0 18px 40px rgba(27, 29, 69, .07); }
+.np-rel-tile h3 { font-size: 22px; line-height: 28px; letter-spacing: -.2px; color: #1b1d45; }
+.np-rel-tile--wide { grid-column: 1 / -1; }
+.np-rel-tile--row { flex-direction: row-reverse; align-items: center; min-height: 0; }
+.np-rel-tile--row h3 { flex: 1; }
+.np-rel-tile--navy { border: 0; background: linear-gradient(160deg, #35377b, #26285e); }
+.np-rel-tile--navy h3 { color: #fff; }
+.np-rel-tile--peach { border: 0; background: #ffe9cc; }
+.np-rel-art { display: flex; align-items: center; }
+.np-rel-av { flex: none; display: block; width: 40px; height: 40px; border-radius: 50%; overflow: hidden; box-shadow: 0 0 0 2px #fff, 0 0 0 4px #ff9607; }
+.np-rel-av img { width: 100%; height: 100%; object-fit: cover; }
+.np-rel-week { gap: 10px; }
+.np-rel-day { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 14px 8px 16px; border-radius: 16px; background: #f3f3fa; }
+.np-rel-day b { font: 700 12px/16px var(--sans); letter-spacing: .96px; text-transform: uppercase; color: #35377b; }
+.np-rel-swap { gap: 14px; }
+.np-rel-swap .np-rel-av { width: 52px; height: 52px; }
+.np-rel-swap .is-out { opacity: .45; filter: grayscale(1); box-shadow: 0 0 0 2px #35377b, 0 0 0 4px rgba(255, 255, 255, .4); }
+.np-rel-swap .is-in img { object-position: 50% 20%; transform: scaleX(-1); }
+.np-rel-arrow { display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 50%; background: #ff9607; color: #1b1d45; }
+.np-rel-note { flex-direction: column; align-items: stretch; gap: 10px; padding: 16px; border-radius: 16px; background: #fff; box-shadow: 0 10px 24px rgba(27, 29, 69, .1); }
+.np-rel-note-top { display: flex; align-items: center; gap: 12px; margin-bottom: 4px; }
+.np-rel-note-top .np-rel-av { width: 28px; height: 28px; box-shadow: none; }
+.np-rel-note i, .np-rel-bub i { display: block; height: 8px; border-radius: 4px; background: #e7e7f3; }
+.np-rel-note-top i { flex: none; width: 45%; background: #c9c9e6; }
+.np-rel-art i.is-short { width: 60%; }
+.np-rel-chat { flex: none; flex-direction: column; align-items: stretch; gap: 10px; width: 240px; }
+.np-rel-bub { display: flex; flex-direction: column; gap: 8px; align-self: flex-start; width: 170px; padding: 14px 16px; border-radius: 18px 18px 18px 4px; background: #f3f3fa; }
+.np-rel-bub--me { flex-direction: row; align-items: center; gap: 10px; align-self: flex-end; border-radius: 18px 18px 4px 18px; background: #35377b; }
+.np-rel-bub--me i { flex: 1; background: rgba(255, 255, 255, .5); }
+.np-rel-bub--me .np-rel-av { width: 28px; height: 28px; box-shadow: 0 0 0 2px #ff9607; }
+@media (max-width: 1023px) { .np-rel-in { grid-template-columns: 1fr; gap: 40px; padding: 64px var(--pad); } }
+@media (max-width: 767px) {
+  .np-rel-in { padding: 48px var(--pad); } .np-rel-copy { align-items: stretch; gap: 24px; }
+  .np-rel-grid { grid-template-columns: 1fr; gap: 12px; } .np-rel-tile { min-height: 0; padding: 24px; gap: 20px; }
+  .np-rel-tile--row { flex-direction: column; align-items: stretch; } .np-rel-chat { width: 100%; }
+  .np-rel-week { gap: 6px; } .np-rel-day { padding: 12px 4px 14px; } .np-rel-day .np-rel-av { width: 32px; height: 32px; } .np-rel-day b { font-size: 11px; letter-spacing: .6px; }
+  .np-rel-tile h3 { font-size: 20px; line-height: 26px; }
+}
+.v3 .np-rel-tile--navy h3 { color: #fff; }
