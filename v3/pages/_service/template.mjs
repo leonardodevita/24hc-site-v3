@@ -175,7 +175,7 @@ export default function renderService(d) {
     </div>
   </div>
 </section>
-<section class="svc07" id="no-contract" data-node-id="966:5879">
+<section class="svc07 dk" id="no-contract" data-node-id="966:5879">
   <div class="frame svc07-frame">
     <div class="s05-card">
       <div class="s05-copy">
@@ -255,7 +255,7 @@ export default function renderService(d) {
     </ol>
   </div>
 </section>
-<section class="svc10" id="matching" data-node-id="966:6009">
+<section class="svc10 dk" id="matching" data-node-id="966:6009">
   <div class="frame svc10-frame">
     ${glow('lav', -300, 215)}
     <header class="svc10-head">
@@ -332,7 +332,7 @@ export default function renderService(d) {
         <p class="svc00-eb">${esc(ltc.eyebrow)}</p>
         <h2 class="svc12-h2 serif"${w(ltc.h2w)}>${esc(ltc.h2)}</h2>
         <p class="svc12-body"${w(ltc.bodyw)}>${esc(ltc.body)}</p>
-        <a class="svc12-link" href="/#insurance"><span>Learn how we help with claims</span><img src="/v3/svc-ltc-arrow.svg" alt="" width="18" height="18"></a>
+        <a class="svc12-link" href="/long-term-care-insurance"><span>Learn how we help with claims</span><img src="/v3/svc-ltc-arrow.svg" alt="" width="18" height="18"></a>
         <p class="svc12-note">Coverage and reimbursement depend on your policy.</p>
       </div>
       <ul class="svc12-logos" aria-label="Long-term care insurers we work with">

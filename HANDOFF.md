@@ -80,3 +80,10 @@ The service template frame is the layout for all 6 service pages; each page take
 2. Service template (6 pages), Services Hub, Care Request.
 3. Why Us, Careers, Location, Blog index, Blog post.
 4. Tablet and mobile pass, motion pass, link check.
+
+## Update 2026-12-09 (Figma sync)
+- New pages composed from existing section partials with `v3/lib/compose.mjs` (page.mjs exports `body`): `/resources`, `/faq`, `/long-term-care-insurance`, `/service-areas`, `/about-us`, `/our-caregivers`. Their Figma frames: `1014:2322`, `1015:2418`, `1015:2977`, `1015:3492`, `1016:2708`, `1017:2829`. Copy with `[brackets]` is placeholder from the copy doc.
+- `v3/css/zzz-np.css`: styles of the new pages, the `.dk` dark-break modifier (indigo background, cards keep their colours) and the Home services section as horizontal tabs on desktop. `v3/js/np-pages.js`: accordions and FAQ chips of the new pages.
+- Copy of 12/08 applied to Why Us, Careers and the Care Request form. Why Us: 3 stats, locations section removed.
+- Nav and footer now link to the new pages. Only city and article stand-ins are still marked `data-tbd`.
+- Not pixel-compared against Figma: the new pages were checked by eye at 1440 and 390, not with `v3/compare.mjs`.

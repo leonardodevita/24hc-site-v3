@@ -17,7 +17,7 @@ const esc = t => String(t).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replac
 // every article at the sundowning post, some nav items at a section of Home or Why Us).
 // Mark them data-tbd: v3/js/tbd.js shows a "To be built at a later phase." message on click instead of navigating.
 function stubLinks(html) {
-  const re = /<a\b([^>]*?)href="(\/locations\/pasadena|\/blog\/sundowning-in-dementia|\/#[a-z-]+|\/why-us#[a-z-]+)"([^>]*)>([\s\S]*?)<\/a>/g;
+  const re = /<a\b([^>]*?)href="(\/locations\/pasadena|\/blog\/sundowning-in-dementia)"([^>]*)>([\s\S]*?)<\/a>/g;
   const links = [...html.matchAll(re)].map(m => {
     const attrs = m[1] + m[3];
     if (m[2].includes('#')) return { generic: false, real: /data-mega/.test(attrs) }; // the mega menu trigger keeps working

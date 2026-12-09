@@ -1,0 +1,145 @@
+/* 2026-12-09 · new pages (Resources, FAQs, LTC Insurance, Service Areas, About Us, Our Caregivers), dark "break" sections and Home tabs.
+   Loaded last. The new pages are composed in v3/lib/compose.mjs from existing section partials. */
+
+/* ---------- Dark section modifier: indigo background, light text on the background, cards keep their own colours ---------- */
+.v3 section.dk, .v3 nav.dk { --navy: #fff; --body: rgba(255, 255, 255, .8); --muted: rgba(255, 255, 255, .66); --border: rgba(255, 255, 255, .18); background: radial-gradient(900px 520px at 8% 0%, rgba(74, 77, 171, .38), transparent 70%), var(--primary-strong); color: var(--body); }
+.v3 .dk :is(.art03-share-b, .art04-author, .art04-callout, .art04-faq, .art04-toc, .blg03-search, .blg04-card, .blg05-card, .blg05-chip, .blg05-cta-ico, .blg06-ico, .blg06-input, .blg07-ico--soft, .blg07-path--form, .btn--phone, .car03-net, .car03-net-ico, .car03-plate, .car05-card, .car05-ico, .car06-ico, .car07-card, .car07-ck, .car10-acc, .car10-toggle, .car11-card, .car11-done, .car11-done-ico, .car11-input, .car11-select, .car12-card, .car12-ico, .care-allen, .care-badge, .care-badge--ok, .care-card, .care-chip, .care-foot, .care-head, .care-input, .care-key, .care-next-i, .care-note, .care-radio, .care-row, .care-row-ico, .care-summary, .care-textarea, .care-tile, .care-tile-ico, .care-trust, .care-urgent, .cm-box, .cm-x, .hub03-card, .hub03-feat, .hub03-tag--accent, .hub03-tag--soft, .hub04-cols, .hub04-ico, .hub04-plan, .hub04-tag, .hub04-track, .hub06-card, .hub06-check, .hub06-note, .hub07-card, .hub08-acc, .hub08-toggle, .hub09-card, .hub10-area--on, .hub10-legend, .hub11-ico--soft, .hub11-path--form, .loc02-fact-ico, .loc02-facts, .loc02-pill, .loc04-chk, .loc04-cta, .loc05-stat, .loc06-card, .loc06-ico, .loc07-ico, .loc07-list, .loc07-tog, .loc08-step, .loc10-card, .loc11-card, .loc11-ico, .loc11-label, .loc12-acc, .loc12-toggle, .loc13-card, .loc14-areas, .loc14-join, .loc15-form, .loc15-ico--soft, .s02-banner, .s02-bar, .s02-burger, .s02-foot, .s02-item, .s02-map, .s02-mega, .s02-tel, .s02-tile, .s03-av, .s03-card, .s04-stat, .s05-assure, .s05-card, .s05-chip, .s06-panel, .s06-tab, .s07-badge, .s07-employees, .s07-hours, .s07-rating, .s08-tag, .s09-badge, .s10-card, .s11-check, .s11-label, .s11-match, .s11-panel, .s11-profile, .s12-card, .s13-insurers, .s13-note, .s14-badge, .s15-acc, .s15-help, .s15-toggle, .s16-tag, .s17-area, .s17-legend, .s17-map, .svc03-card, .svc03-input, .svc05-ico, .svc05-tile, .svc08-list, .svc09-card, .svc09-tag, .svc10-n, .svc10-profile, .svc11-card, .svc12-card, .svc13-acc, .svc13-toggle, .svc14-card, .svc16-ico--soft, .why00-eyebrow--pill, .why03-lic, .why03-lic-ico, .why03-plate, .why04-card, .why04-check, .why04-ico, .why04-q, .why05-card, .why05-chip, .why05-ico, .why06-div, .why06-pill, .why07-ck, .why07-col, .why07-table, .why07-td--us, .why07-x, .why08-ck, .why08-label, .why08-match, .why08-n, .why08-profile, .why09-card, .why09-ico, .why10-card, .why11-card, .why12-card, .why13-bar, .why13-choice, .why13-choice--on, .why13-form, .why13-ico--soft, .why14-legend, .why14-office--on, .np-card, .np-feature, .btn, .car08-steps > li, .hub11-path, .loc14-areas, .loc14-join) { --navy: #1b1d45; --body: #4a4c68; --muted: #6b6d86; --border: #ede7de; }
+.v3 .dk :is(.why00-eyebrow, [class$="-eyebrow"], [class$="-label"]):not(.dk :is(.art03-share-b, .art04-author, .art04-callout, .art04-faq, .art04-toc, .blg03-search, .blg04-card, .blg05-card, .blg05-chip, .blg05-cta-ico, .blg06-ico, .blg06-input, .blg07-ico--soft, .blg07-path--form, .btn--phone, .car03-net, .car03-net-ico, .car03-plate, .car05-card, .car05-ico, .car06-ico, .car07-card, .car07-ck, .car10-acc, .car10-toggle, .car11-card, .car11-done, .car11-done-ico, .car11-input, .car11-select, .car12-card, .car12-ico, .care-allen, .care-badge, .care-badge--ok, .care-card, .care-chip, .care-foot, .care-head, .care-input, .care-key, .care-next-i, .care-note, .care-radio, .care-row, .care-row-ico, .care-summary, .care-textarea, .care-tile, .care-tile-ico, .care-trust, .care-urgent, .cm-box, .cm-x, .hub03-card, .hub03-feat, .hub03-tag--accent, .hub03-tag--soft, .hub04-cols, .hub04-ico, .hub04-plan, .hub04-tag, .hub04-track, .hub06-card, .hub06-check, .hub06-note, .hub07-card, .hub08-acc, .hub08-toggle, .hub09-card, .hub10-area--on, .hub10-legend, .hub11-ico--soft, .hub11-path--form, .loc02-fact-ico, .loc02-facts, .loc02-pill, .loc04-chk, .loc04-cta, .loc05-stat, .loc06-card, .loc06-ico, .loc07-ico, .loc07-list, .loc07-tog, .loc08-step, .loc10-card, .loc11-card, .loc11-ico, .loc11-label, .loc12-acc, .loc12-toggle, .loc13-card, .loc14-areas, .loc14-join, .loc15-form, .loc15-ico--soft, .s02-banner, .s02-bar, .s02-burger, .s02-foot, .s02-item, .s02-map, .s02-mega, .s02-tel, .s02-tile, .s03-av, .s03-card, .s04-stat, .s05-assure, .s05-card, .s05-chip, .s06-panel, .s06-tab, .s07-badge, .s07-employees, .s07-hours, .s07-rating, .s08-tag, .s09-badge, .s10-card, .s11-check, .s11-label, .s11-match, .s11-panel, .s11-profile, .s12-card, .s13-insurers, .s13-note, .s14-badge, .s15-acc, .s15-help, .s15-toggle, .s16-tag, .s17-area, .s17-legend, .s17-map, .svc03-card, .svc03-input, .svc05-ico, .svc05-tile, .svc08-list, .svc09-card, .svc09-tag, .svc10-n, .svc10-profile, .svc11-card, .svc12-card, .svc13-acc, .svc13-toggle, .svc14-card, .svc16-ico--soft, .why00-eyebrow--pill, .why03-lic, .why03-lic-ico, .why03-plate, .why04-card, .why04-check, .why04-ico, .why04-q, .why05-card, .why05-chip, .why05-ico, .why06-div, .why06-pill, .why07-ck, .why07-col, .why07-table, .why07-td--us, .why07-x, .why08-ck, .why08-label, .why08-match, .why08-n, .why08-profile, .why09-card, .why09-ico, .why10-card, .why11-card, .why12-card, .why13-bar, .why13-choice, .why13-choice--on, .why13-form, .why13-ico--soft, .why14-legend, .why14-office--on, .np-card) *) { color: #fff; }
+.v3 .dk [class$="-glow"] { opacity: .35; }
+.v3 .dk .np-link { color: #fff; }
+.v3 .dk :is(.np-card, .np-feature) .np-link { color: var(--primary); }
+
+/* ---------- Compact indigo hero ---------- */
+.v3 .np-hero .hub02-in { height: auto; min-height: 368px; }
+.v3 .np-hero .hub02-head { gap: 16px; }
+.v3 .np-hero .hub02-sub { width: auto; max-width: 760px; }
+.np-hero-eyebrow { display: inline-flex; align-items: center; gap: 10px; font: 700 13px/16px var(--sans); letter-spacing: 1.04px; text-transform: uppercase; color: #fff; }
+.np-hero-eyebrow::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+.np-hero-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px 20px; margin-top: 8px; }
+.np-hero-call { font: 400 16px/24px var(--sans); color: rgba(255, 255, 255, .8); }
+.np-hero-call a { font-weight: 700; color: #fff; }
+.np-hero-micro { font: 700 12px/16px var(--sans); letter-spacing: .96px; text-transform: uppercase; color: rgba(255, 255, 255, .7); }
+.v3 .np-cover { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+/* ---------- Generic section: header + cards ---------- */
+.np-sec { position: relative; background: var(--cream); overflow: clip; }
+.np-alt { background: var(--subtle) !important; }
+.np-in { display: flex; flex-direction: column; align-items: flex-start; gap: 48px; padding: 80px; }
+.np-sec--tight .np-in { padding-bottom: 24px; }
+.np-head { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; max-width: 820px; }
+.np-head--center { align-items: center; text-align: center; margin: 0 auto; }
+.v3 .np-h2 { font-size: 40px; line-height: 48px; letter-spacing: -.4px; }
+.np-lead { font: 400 18px/28px var(--sans); color: var(--body); }
+.np-grid { display: grid; gap: 24px; width: 100%; }
+.np-grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.np-grid--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.np-card { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; padding: 32px; border: 1px solid var(--border); border-radius: 20px; background: var(--card); box-shadow: var(--e100); transition: transform .25s ease-out, box-shadow .25s ease-out; }
+.np-card:hover { transform: translateY(-4px); box-shadow: var(--e200); }
+.np-card--ph { border-style: dashed; border-color: #c9b89a; background: rgba(255, 255, 255, .72); box-shadow: none; }
+.np-ico { display: flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 14px; background: var(--accent-soft); }
+.np-ico img { width: 26px; height: 26px; }
+.np-t { font: 700 20px/28px var(--sans); color: #1b1d45; }
+.np-d { font: 400 16px/26px var(--sans); color: #4a4c68; }
+.np-contact { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; margin-top: auto; padding-top: 6px; }
+.v3 .np-link { font: 600 15px/22px var(--sans); color: var(--primary); text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
+.v3 .np-link:hover { color: var(--accent); }
+.np-after { display: flex; width: 100%; margin-top: 8px; }
+.np-after--center { justify-content: center; }
+.np-cardp { font: 400 18px/28px var(--sans); color: var(--body); margin: 4px 0 8px; }
+
+/* Resources 03 · two cards + featured hotline */
+.np-frow { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 24px; width: 100%; }
+.np-feature { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; padding: 36px; border-radius: 20px; background: var(--primary); color: rgba(255, 255, 255, .84); }
+.v3 .np-feature .serif { font-size: 28px; line-height: 36px; letter-spacing: -.28px; color: #fff; }
+.np-feature p { font: 400 17px/28px var(--sans); }
+.v3 .np-feature .np-link { color: #fff; }
+.np-feature .btn { margin-top: auto; }
+/* Resources 05 · list rows with links */
+.np-rowlinks { display: block; margin-top: 4px; }
+.np-role .car06-copy .np-after { margin-top: 24px; }
+/* Resources 06 · two resources */
+.v3 .np-two .hub11-path { height: auto; }
+.v3 .np-two .hub11-top .np-link { color: #fff; }
+/* Resources 07 · static list */
+.v3 .np-static .hub08-item .hub08-panel { grid-template-rows: 1fr; visibility: visible; }
+.v3 .np-static .hub08-q { padding: 22px 0 0; }
+.v3 .np-static .hub08-a p + p { margin-top: 6px; }
+
+/* FAQ page */
+.np-chips { background: var(--cream); }
+.np-chips-in { display: flex; flex-wrap: wrap; gap: 10px; padding: 48px 80px 0; }
+.v3 .np-chip { padding: 10px 18px; border: 1px solid var(--border); border-radius: 999px; background: #fff; font: 600 15px/20px var(--sans); color: var(--navy); white-space: nowrap; transition: background-color .2s ease-out, color .2s ease-out, border-color .2s ease-out; }
+.v3 .np-chip:hover { border-color: var(--primary); }
+.v3 .np-chip.is-on { background: var(--primary); border-color: var(--primary); color: #fff; }
+.v3 .np-faqgroup .hub08-in { padding-top: 48px; padding-bottom: 48px; }
+.v3 .np-faqgroup { scroll-margin-top: 96px; }
+
+/* Our Caregivers · hiring band */
+.np-band { background: var(--cream); }
+.np-band-in { padding: 0 80px 80px; }
+.np-band-card { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 32px 40px; border-radius: 24px; background: var(--primary); }
+.v3 .np-band-card .serif { font-size: 30px; line-height: 38px; letter-spacing: -.3px; color: #fff; }
+
+@media (max-width: 1023px) {
+  .np-in { gap: 36px; padding: 64px var(--pad); }
+  .np-chips-in { padding: 40px var(--pad) 0; }
+  .np-band-in { padding: 0 var(--pad) 64px; }
+  .np-grid--3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .np-frow { grid-template-columns: minmax(0, 1fr); }
+  .v3 .np-h2 { font-size: 34px; line-height: 42px; }
+}
+@media (max-width: 767px) {
+  .np-in { gap: 28px; padding: 48px var(--pad); }
+  .np-head { align-items: center; text-align: center; margin: 0 auto; }
+  .v3 .np-h2 { font-size: 28px; line-height: 36px; letter-spacing: -.28px; }
+  .np-lead { font-size: 17px; line-height: 27px; }
+  .np-grid--3, .np-grid--2 { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .np-card { padding: 24px; }
+  .np-card:hover { transform: none; }
+  .np-feature { padding: 28px 24px; }
+  .np-contact .btn, .np-feature .btn, .np-after .btn { width: 100%; }
+  .np-after { justify-content: center; }
+  .np-hero-actions { flex-direction: column; width: 100%; }
+  .np-hero-actions .btn { width: 100%; max-width: 360px; }
+  .np-chips-in { flex-wrap: nowrap; overflow-x: auto; padding-top: 28px; padding-bottom: 4px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .np-chips-in::-webkit-scrollbar { display: none; }
+  .v3 .np-chip { flex: none; min-height: 44px; display: inline-flex; align-items: center; }
+  .np-band-in { padding-bottom: 48px; }
+  .np-band-card { flex-direction: column; align-items: stretch; text-align: center; padding: 28px 24px; }
+  .v3 .np-band-card .serif { font-size: 24px; line-height: 32px; }
+  .v3 .np-faqgroup .hub08-in { padding-top: 32px; padding-bottom: 32px; }
+}
+
+/* composed sections: headings are not tied to the Figma line breaks of their source section */
+.v3 .np-wide .hub11-head h2 { width: auto; max-width: 900px; }
+.v3 .np-static .hub08-sub { width: auto; }
+/* dark breaks on existing sections: values that are hardcoded in their own files */
+.v3 .dk .car04-stat .serif, .v3 .dk .car04-stat p { color: #fff; }
+.v3 .dk .car04-l { color: rgba(255, 255, 255, .8); }
+.v3 .dk .car04-stat + .car04-stat { border-color: rgba(255, 255, 255, .18); }
+
+/* secondary buttons that sit directly on a dark break */
+.v3 .dk .btn--secondary { border-color: rgba(255, 255, 255, .6); color: #fff; }
+.v3 .dk .btn--secondary .ico img.d { filter: brightness(0) invert(1); }
+.v3 .dk .btn--secondary:hover { background: #fff; color: var(--primary); }
+.v3 .dk :is(.art03-share-b, .art04-author, .art04-callout, .art04-faq, .art04-toc, .blg03-search, .blg04-card, .blg05-card, .blg05-chip, .blg05-cta-ico, .blg06-ico, .blg06-input, .blg07-ico--soft, .blg07-path--form, .btn--phone, .car03-net, .car03-net-ico, .car03-plate, .car05-card, .car05-ico, .car06-ico, .car07-card, .car07-ck, .car10-acc, .car10-toggle, .car11-card, .car11-done, .car11-done-ico, .car11-input, .car11-select, .car12-card, .car12-ico, .care-allen, .care-badge, .care-badge--ok, .care-card, .care-chip, .care-foot, .care-head, .care-input, .care-key, .care-next-i, .care-note, .care-radio, .care-row, .care-row-ico, .care-summary, .care-textarea, .care-tile, .care-tile-ico, .care-trust, .care-urgent, .cm-box, .cm-x, .hub03-card, .hub03-feat, .hub03-tag--accent, .hub03-tag--soft, .hub04-cols, .hub04-ico, .hub04-plan, .hub04-tag, .hub04-track, .hub06-card, .hub06-check, .hub06-note, .hub07-card, .hub08-acc, .hub08-toggle, .hub09-card, .hub10-area--on, .hub10-legend, .hub11-ico--soft, .hub11-path--form, .loc02-fact-ico, .loc02-facts, .loc02-pill, .loc04-chk, .loc04-cta, .loc05-stat, .loc06-card, .loc06-ico, .loc07-ico, .loc07-list, .loc07-tog, .loc08-step, .loc10-card, .loc11-card, .loc11-ico, .loc11-label, .loc12-acc, .loc12-toggle, .loc13-card, .loc14-areas, .loc14-join, .loc15-form, .loc15-ico--soft, .s02-banner, .s02-bar, .s02-burger, .s02-foot, .s02-item, .s02-map, .s02-mega, .s02-tel, .s02-tile, .s03-av, .s03-card, .s04-stat, .s05-assure, .s05-card, .s05-chip, .s06-panel, .s06-tab, .s07-badge, .s07-employees, .s07-hours, .s07-rating, .s08-tag, .s09-badge, .s10-card, .s11-check, .s11-label, .s11-match, .s11-panel, .s11-profile, .s12-card, .s13-insurers, .s13-note, .s14-badge, .s15-acc, .s15-help, .s15-toggle, .s16-tag, .s17-area, .s17-legend, .s17-map, .svc03-card, .svc03-input, .svc05-ico, .svc05-tile, .svc08-list, .svc09-card, .svc09-tag, .svc10-n, .svc10-profile, .svc11-card, .svc12-card, .svc13-acc, .svc13-toggle, .svc14-card, .svc16-ico--soft, .why00-eyebrow--pill, .why03-lic, .why03-lic-ico, .why03-plate, .why04-card, .why04-check, .why04-ico, .why04-q, .why05-card, .why05-chip, .why05-ico, .why06-div, .why06-pill, .why07-ck, .why07-col, .why07-table, .why07-td--us, .why07-x, .why08-ck, .why08-label, .why08-match, .why08-n, .why08-profile, .why09-card, .why09-ico, .why10-card, .why11-card, .why12-card, .why13-bar, .why13-choice, .why13-choice--on, .why13-form, .why13-ico--soft, .why14-legend, .why14-office--on, .np-card) .btn--secondary { border-color: var(--primary); color: var(--primary); }
+.v3 .dk :is(.art03-share-b, .art04-author, .art04-callout, .art04-faq, .art04-toc, .blg03-search, .blg04-card, .blg05-card, .blg05-chip, .blg05-cta-ico, .blg06-ico, .blg06-input, .blg07-ico--soft, .blg07-path--form, .btn--phone, .car03-net, .car03-net-ico, .car03-plate, .car05-card, .car05-ico, .car06-ico, .car07-card, .car07-ck, .car10-acc, .car10-toggle, .car11-card, .car11-done, .car11-done-ico, .car11-input, .car11-select, .car12-card, .car12-ico, .care-allen, .care-badge, .care-badge--ok, .care-card, .care-chip, .care-foot, .care-head, .care-input, .care-key, .care-next-i, .care-note, .care-radio, .care-row, .care-row-ico, .care-summary, .care-textarea, .care-tile, .care-tile-ico, .care-trust, .care-urgent, .cm-box, .cm-x, .hub03-card, .hub03-feat, .hub03-tag--accent, .hub03-tag--soft, .hub04-cols, .hub04-ico, .hub04-plan, .hub04-tag, .hub04-track, .hub06-card, .hub06-check, .hub06-note, .hub07-card, .hub08-acc, .hub08-toggle, .hub09-card, .hub10-area--on, .hub10-legend, .hub11-ico--soft, .hub11-path--form, .loc02-fact-ico, .loc02-facts, .loc02-pill, .loc04-chk, .loc04-cta, .loc05-stat, .loc06-card, .loc06-ico, .loc07-ico, .loc07-list, .loc07-tog, .loc08-step, .loc10-card, .loc11-card, .loc11-ico, .loc11-label, .loc12-acc, .loc12-toggle, .loc13-card, .loc14-areas, .loc14-join, .loc15-form, .loc15-ico--soft, .s02-banner, .s02-bar, .s02-burger, .s02-foot, .s02-item, .s02-map, .s02-mega, .s02-tel, .s02-tile, .s03-av, .s03-card, .s04-stat, .s05-assure, .s05-card, .s05-chip, .s06-panel, .s06-tab, .s07-badge, .s07-employees, .s07-hours, .s07-rating, .s08-tag, .s09-badge, .s10-card, .s11-check, .s11-label, .s11-match, .s11-panel, .s11-profile, .s12-card, .s13-insurers, .s13-note, .s14-badge, .s15-acc, .s15-help, .s15-toggle, .s16-tag, .s17-area, .s17-legend, .s17-map, .svc03-card, .svc03-input, .svc05-ico, .svc05-tile, .svc08-list, .svc09-card, .svc09-tag, .svc10-n, .svc10-profile, .svc11-card, .svc12-card, .svc13-acc, .svc13-toggle, .svc14-card, .svc16-ico--soft, .why00-eyebrow--pill, .why03-lic, .why03-lic-ico, .why03-plate, .why04-card, .why04-check, .why04-ico, .why04-q, .why05-card, .why05-chip, .why05-ico, .why06-div, .why06-pill, .why07-ck, .why07-col, .why07-table, .why07-td--us, .why07-x, .why08-ck, .why08-label, .why08-match, .why08-n, .why08-profile, .why09-card, .why09-ico, .why10-card, .why11-card, .why12-card, .why13-bar, .why13-choice, .why13-choice--on, .why13-form, .why13-ico--soft, .why14-legend, .why14-office--on, .np-card) .btn--secondary .ico img.d { filter: none; }
+.v3 .dk :is(.art03-share-b, .art04-author, .art04-callout, .art04-faq, .art04-toc, .blg03-search, .blg04-card, .blg05-card, .blg05-chip, .blg05-cta-ico, .blg06-ico, .blg06-input, .blg07-ico--soft, .blg07-path--form, .btn--phone, .car03-net, .car03-net-ico, .car03-plate, .car05-card, .car05-ico, .car06-ico, .car07-card, .car07-ck, .car10-acc, .car10-toggle, .car11-card, .car11-done, .car11-done-ico, .car11-input, .car11-select, .car12-card, .car12-ico, .care-allen, .care-badge, .care-badge--ok, .care-card, .care-chip, .care-foot, .care-head, .care-input, .care-key, .care-next-i, .care-note, .care-radio, .care-row, .care-row-ico, .care-summary, .care-textarea, .care-tile, .care-tile-ico, .care-trust, .care-urgent, .cm-box, .cm-x, .hub03-card, .hub03-feat, .hub03-tag--accent, .hub03-tag--soft, .hub04-cols, .hub04-ico, .hub04-plan, .hub04-tag, .hub04-track, .hub06-card, .hub06-check, .hub06-note, .hub07-card, .hub08-acc, .hub08-toggle, .hub09-card, .hub10-area--on, .hub10-legend, .hub11-ico--soft, .hub11-path--form, .loc02-fact-ico, .loc02-facts, .loc02-pill, .loc04-chk, .loc04-cta, .loc05-stat, .loc06-card, .loc06-ico, .loc07-ico, .loc07-list, .loc07-tog, .loc08-step, .loc10-card, .loc11-card, .loc11-ico, .loc11-label, .loc12-acc, .loc12-toggle, .loc13-card, .loc14-areas, .loc14-join, .loc15-form, .loc15-ico--soft, .s02-banner, .s02-bar, .s02-burger, .s02-foot, .s02-item, .s02-map, .s02-mega, .s02-tel, .s02-tile, .s03-av, .s03-card, .s04-stat, .s05-assure, .s05-card, .s05-chip, .s06-panel, .s06-tab, .s07-badge, .s07-employees, .s07-hours, .s07-rating, .s08-tag, .s09-badge, .s10-card, .s11-check, .s11-label, .s11-match, .s11-panel, .s11-profile, .s12-card, .s13-insurers, .s13-note, .s14-badge, .s15-acc, .s15-help, .s15-toggle, .s16-tag, .s17-area, .s17-legend, .s17-map, .svc03-card, .svc03-input, .svc05-ico, .svc05-tile, .svc08-list, .svc09-card, .svc09-tag, .svc10-n, .svc10-profile, .svc11-card, .svc12-card, .svc13-acc, .svc13-toggle, .svc14-card, .svc16-ico--soft, .why00-eyebrow--pill, .why03-lic, .why03-lic-ico, .why03-plate, .why04-card, .why04-check, .why04-ico, .why04-q, .why05-card, .why05-chip, .why05-ico, .why06-div, .why06-pill, .why07-ck, .why07-col, .why07-table, .why07-td--us, .why07-x, .why08-ck, .why08-label, .why08-match, .why08-n, .why08-profile, .why09-card, .why09-ico, .why10-card, .why11-card, .why12-card, .why13-bar, .why13-choice, .why13-choice--on, .why13-form, .why13-ico--soft, .why14-legend, .why14-office--on, .np-card) .btn--secondary:hover { background: var(--primary); color: #fff; }
+
+/* ---------- Home 06 · services as horizontal tabs (desktop); mobile keeps the stacked layout of 06-services.css ---------- */
+@media (min-width: 1024px) {
+  .v3 .s06-frame { flex-direction: column; align-items: center; gap: 40px; }
+  .v3 .s06-selector { width: 100%; align-items: center; gap: 40px; }
+  .v3 .s06-head { align-items: center; text-align: center; gap: 16px; }
+  .v3 .s06-title { width: auto; }
+  .v3 .s06-sub { width: auto; max-width: 760px; }
+  .v3 .s06-tabs { flex-direction: row; align-items: flex-end; justify-content: space-between; border-bottom: 1px solid rgba(255, 255, 255, .16); }
+  .v3 .s06-tab, .v3 .s06-tab:last-child { width: auto; padding: 16px 10px 15px; margin-bottom: -1px; border-top: 0; border-bottom: 3px solid transparent; }
+  .v3 .s06-tab[aria-selected="true"] { border-bottom-color: var(--accent); }
+  .v3 .s06-tab-label { font-size: 18px; line-height: 26px; letter-spacing: 0; color: rgba(255, 255, 255, .78); }
+  .v3 .s06-dot { display: none; }
+  .v3 .s06-panels { flex: none; width: 100%; }
+  .v3 .s06-panel { flex-direction: row; align-items: stretch; gap: 12px; }
+  .v3 .s06-photo { width: 560px; height: auto; min-height: 420px; }
+  .v3 .s06-content { flex: 1 1 0; min-width: 0; padding: 28px 32px 24px 36px; }
+}
