@@ -7,7 +7,7 @@ export default {
   body: () => [
     darkHero({ eyebrow: 'Resources for families', h1: 'Senior Care Resources for California Families', sub: 'Free programs, helplines and guides for families caring for an aging loved one at home. The state of California or national nonprofits run most of these services.', btn: 'Request Care', micro: 'Free consultation. No obligation.' }),
     // 03 · Statewide support: two cards + featured hotline
-    `<section class="np-sec" id="statewide"><div class="frame np-in">${head({ eyebrow: 'Statewide support', h2: 'California Programs for Older Adults and Family Caregivers', lead: 'California funds local programs for older adults, adults with disabilities, and the family members who care for them. One phone call connects you to the services in your county.' })}
+    `<section class="np-sec" id="statewide"><div class="frame np-in">${head({ center: true, eyebrow: 'Statewide support', h2: 'California Programs for Older Adults and Family Caregivers', lead: 'California funds local programs for older adults, adults with disabilities, and the family members who care for them. One phone call connects you to the services in your county.' })}
 <div class="np-frow"><ul class="np-grid np-grid--2">${[
       { i: 'hand', t: 'California Caregiver Resource Centers', d: 'Eleven nonprofit centers offer family caregivers counseling, training, respite and help with care planning.', link: ['aging.ca.gov/Caregiver_Resources', ext('aging.ca.gov/Caregiver_Resources')] },
       { i: 'shield', t: 'HICAP (Health Insurance Counseling and Advocacy Program)', d: 'Free, unbiased counseling on Medicare and long-term care insurance.', phone: ['(800) 434-0222', 'tel:+18004340222'], link: ['aging.ca.gov/hicap', ext('aging.ca.gov/hicap')] },

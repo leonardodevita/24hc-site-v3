@@ -87,3 +87,4 @@ The service template frame is the layout for all 6 service pages; each page take
 - Copy of 12/08 applied to Why Us, Careers and the Care Request form. Why Us: 3 stats, locations section removed.
 - Nav and footer now link to the new pages. Only city and article stand-ins are still marked `data-tbd`.
 - Not pixel-compared against Figma: the new pages were checked by eye at 1440 and 390, not with `v3/compare.mjs`.
+- Second pass 2026-12-09: Why Us mini form now has its four steps and confirmation (`v3/js/why-mini-form.js`, prototype only, nothing is sent), "Our mission" is a dark break, Care Request last button reads "Continue". Side by side against Figma done by eye for Home, Why Us and Resources; the differences left are the code-side redesigns already in the repo (Why Us mission bubbles, bento "Apart", licence certificate).

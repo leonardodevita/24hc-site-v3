@@ -187,3 +187,6 @@
 .v3 .dk.blg06 .blg06-frame { padding-top: 64px; padding-bottom: 64px; }
 .v3 .dk .blg06-card .btn--secondary .ico img.d { filter: none; }
 .v3 .dk .blg06-card .btn--secondary:hover { background: #35377b; color: #fff; }
+/* Home-style eyebrow (line + label) sitting directly on a dark section */
+.v3 .dk .eyebrow { color: #fff; }
+.v3 .dk :is([class*="-card"], [class*="-panel"], [class*="-form"]) .eyebrow { color: var(--primary); }
