@@ -246,7 +246,7 @@ const steps = [
         <p>Text me appointment reminders, follow-ups and updates. Reply STOP to opt out, HELP for help. Msg &amp; data rates may apply. <a href="${LIVE}/privacy-policy" target="_blank" rel="noopener">Privacy Policy</a> · <a href="${LIVE}/sms-terms" target="_blank" rel="noopener">SMS Terms</a></p>
       </div>
     </div>
-    ${foot(`<p class="care-hint">Private &amp; secure${img('care-hint-lock.svg', 16)}</p>`, 'Get my free caregiver match', 'data-care-next data-care-submit')}`),
+    ${foot(`<p class="care-hint">Private &amp; secure${img('care-hint-lock.svg', 16)}</p>`, 'Continue', 'data-care-next data-care-submit')}`),
 
   /* 09 Thank you */
   step(9, '967:6246', 'Request received|All done', `
