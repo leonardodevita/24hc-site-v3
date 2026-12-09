@@ -5,9 +5,9 @@ export default {
   desc: 'Caregivers serving families in 16 Service Areas across California.',
   body: () => [
     darkHero({ eyebrow: 'Service areas', h1: 'Home Care Services Across California', sub: '[1 to 2 sentences: Caregivers serving families in 16 Service Areas across California.]', btn: 'Request Care' }),
-    areas({ id: 'find-your-area', eyebrow: 'Find your service area', h2: 'Our California Service Areas', sub: '[1 sentence.]', noButton: true, view: city => `View ${city} Home Care →` }),
+    areas({ id: 'find-your-area', eyebrow: 'Find your service area', h2: 'Our California Service Areas', sub: '[1 sentence.]', noButton: true, light: true, view: city => `View ${city} Home Care →` }),
     sec('careers/07-requirements.html', $ => {
-      $.id('local-care').text('.why00-eyebrow', 'Local care').text('.car07-copy h2', 'Local Caregivers Who Know Your Community').text('.why00-lead', '[2 to 3 sentences: Caregivers who live and work in the area, and faster starts.]').text('.car07-copy .btn', 'Request Care').hrefs('.car07-copy .btn', '/care-request')
+      $.id('local-care').cls('np-alt').text('.why00-eyebrow', 'Local care').text('.car07-copy h2', 'Local Caregivers Who Know Your Community').text('.why00-lead', '[2 to 3 sentences: Caregivers who live and work in the area, and faster starts.]').text('.car07-copy .btn', 'Request Care').hrefs('.car07-copy .btn', '/care-request')
         .text('.car07-card h3', 'Don’t see your city?').remove('.car07-list').append('.car07-card', `<p class="np-cardp">[1 to 2 sentences: our Caregivers may still serve your area. Call to check.]</p>${btnPhone()}`);
     }),
     sec('home/06-services.html', $ => { $.text('.s06-eyebrow', 'Our services').text('.s06-title', 'Services Available in Every Area').remove('.s06-sub'); }),

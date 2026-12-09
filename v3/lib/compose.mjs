@@ -106,6 +106,7 @@ export const areas = o => sec('hub/10-areas.html', $ => {
   if (o.view) $.all('.hub10-area').forEach(a => { const city = a.querySelector('.hub10-city').text.trim(); a.querySelector('.hub10-view').set_content(esc(o.view(city))); });
   if (o.first) { const li = $.one('.hub10-offices li'); li.insertAdjacentHTML('beforebegin', li.toString()); const a = $.one('.hub10-area'); a.setAttribute('href', o.first.href); a.setAttribute('target', '_blank'); a.setAttribute('rel', 'noopener'); a.querySelector('.hub10-city').set_content(esc(o.first.t)); a.querySelector('.hub10-view').set_content(esc(o.first.d)); const second = $.one('.hub10-area', 1); second.setAttribute('class', second.getAttribute('class').replace(/\s*hub10-area--on/, '')); }
   if (o.noButton) $.remove('.frame > .btn, .hub10-in > .btn'); else $.hrefs('.btn--inverse', '/service-areas');
+  if (o.light) $.cls('np-areas-lt');
   if (o.id) $.id(o.id);
 });
 

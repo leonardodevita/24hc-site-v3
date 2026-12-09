@@ -243,3 +243,17 @@
   .np-rel-tile h3 { font-size: 20px; line-height: 26px; }
 }
 .v3 .np-rel-tile--navy h3 { color: #fff; }
+
+/* ---------- Service Areas page: light variant of the list + map (the hero above is already indigo) ---------- */
+.v3 .hub10.np-areas-lt { background: var(--cream); }
+.np-areas-lt .hub10-glow--indigo { background: rgba(255, 150, 7, .1); }
+.np-areas-lt .hub10-eyebrow { color: var(--primary); }
+.v3 .np-areas-lt .hub10-h2 { color: #1b1d45; }
+.np-areas-lt .hub10-sub { color: #4a4c68; }
+.np-areas-lt .hub10-count { color: #1b1d45; }
+.np-areas-lt .hub10-area { border-color: #ede7de; background: #fff; color: #1b1d45; box-shadow: 0 6px 16px rgba(27, 29, 69, .05); }
+.np-areas-lt .hub10-area .hub10-view { color: #35377b; opacity: 1; }
+.np-areas-lt .hub10-area:hover { border-color: #35377b; background: #f3f3fa; }
+.np-areas-lt .hub10-area--on, .np-areas-lt .hub10-area--on:hover { border: 0; background: #35377b; color: #fff; }
+.np-areas-lt .hub10-area--on .hub10-view { color: #ffd29a; }
+.np-areas-lt .hub10-map { border-color: #ede7de; box-shadow: 0 24px 48px rgba(27, 29, 69, .1); }
