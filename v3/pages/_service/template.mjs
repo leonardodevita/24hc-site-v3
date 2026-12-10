@@ -3,6 +3,8 @@
 // Each service page keeps its copy in v3/pages/svc-<key>/data.mjs; the layout lives only here and in v3/css/svc-*.css.
 // Optional "w" values in the data are the text box widths of the Figma frame (they fix the line breaks of that page).
 
+import { whoCard } from '../../lib/who.mjs';
+
 const esc = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const w = n => (n ? ` style="width:${n}px"` : '');
 const TEL = 'tel:+18666817778';
@@ -88,25 +90,7 @@ export default function renderService(d) {
       </ul>
       ${ratings('svc03-ratings')}
     </div>
-    <div class="svc03-card" data-node-id="966:5693">
-      <div class="svc03-photo"><img src="/v3/${hero.form.photo}" alt="${esc(hero.form.alt)}" width="576" height="220"></div>
-      <form class="svc03-form" data-svc-form action="/care-request" method="get" novalidate>
-        <h2 class="svc03-form-h serif">${esc(hero.form.head)}</h2>
-        <p class="svc03-form-p"${w(hero.form.subw)}>${hero.form.subHtml || esc(hero.form.sub)}</p>
-        <div class="svc03-row">
-          <div class="svc03-field"><label for="svc-zip">ZIP code</label><input class="svc03-input" id="svc-zip" name="zip" type="text" inputmode="numeric" autocomplete="postal-code" pattern="[0-9]{5}" maxlength="5" placeholder="e.g. 90064" required></div>
-          <div class="svc03-field"><label for="svc-who">Who needs care?</label><select class="svc03-input" id="svc-who" name="who" required><option value="" selected disabled hidden>Select one</option><option>My parent</option><option>My spouse</option><option>Myself</option><option>Someone else</option></select></div>
-        </div>
-        <div class="svc03-field"><label for="svc-phone">Phone number</label><input class="svc03-input" id="svc-phone" name="phone" type="tel" autocomplete="tel" placeholder="(555) 555-5555" required></div>
-        <div class="svc03-field"><label for="svc-more">Tell us more</label><input class="svc03-input" id="svc-more" name="message" type="text" placeholder="What does your loved one need help with?"></div>
-        <button class="btn btn--primary svc03-submit" type="submit"><span>Request A Call Back</span><i class="chip"><span class="ico"><img class="d" src="/v3/btn-arrow-up-right.svg" alt="" width="18" height="18"><img class="h" src="/v3/btn-arrow-right-a.svg" alt="" width="18" height="18"></span></i></button>
-        <p class="svc03-fine"><img src="/v3/svc-lock.svg" alt="" width="14" height="14">Free and no obligation. We never share your information.</p>
-        <div class="svc03-done" role="status" hidden>
-          <p class="svc03-done-h">Thank you for your message. Our Care Manager will contact you soon.</p>
-          <p class="svc03-done-p">We return calls Monday through Friday, 9am to 5pm. If this is an emergency, please contact your local emergency services.</p>
-        </div>
-      </form>
-    </div>
+    ${whoCard({ src: 'hero', tag: 'h2', photo: hero.form.photo, alt: hero.form.alt })}
   </div>
 </section>
 <section class="svc04" id="credibility" data-node-id="966:5709" aria-label="24 Hour Caregivers in numbers">
@@ -421,13 +405,7 @@ export default function renderService(d) {
         <a class="svc16-phone serif" href="${TEL}">${PHONE}</a>
         ${btnPrimary('Call Now', TEL)}
       </div>
-      <div class="svc16-path" data-node-id="966:6364">
-        <div class="svc16-bg" aria-hidden="true"><img src="/v3/18-path-form.webp" alt="" loading="lazy"></div>
-        <span class="svc16-ico svc16-ico--soft" aria-hidden="true"><img src="/v3/svc-cta-callback.svg" alt="" width="26" height="26"></span>
-        <h3 class="svc16-title serif">Complete the Care Request Form</h3>
-        <p class="svc16-text svc16-text--sm">Answer a few questions, and we’ll call you within 24 hours.</p>
-        ${btnPrimary('Request Care')}
-      </div>
+      ${whoCard()}
     </div>
     <p class="svc16-note">Free consultation. No commitment. You pay nothing until you sign the service agreement.</p>
   </div>

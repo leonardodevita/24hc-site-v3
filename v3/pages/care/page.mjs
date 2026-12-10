@@ -116,6 +116,7 @@ const steps = [
   /* 02 About them */
   step(2, '967:5815', 'Your loved one', `
     <div class="care-q">
+      <button type="button" class="care-whochip" data-care-who-chip data-care-edit hidden><span></span><i>${img('care-check-sm.svg', 10.8)}</i></button>
       ${head('Personal details', 'Please share some details.', 'This helps us find an ideal Caregiver match.', { w: 600, id: 2 })}
       <fieldset class="care-set" data-req aria-describedby="care-gender-err">
         <legend class="care-legend">Gender</legend>

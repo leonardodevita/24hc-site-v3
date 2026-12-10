@@ -31,6 +31,7 @@
     stepno.lastChild.textContent = label[label.length - 1];
     alertBox.textContent = '';
     if (i === LAST - 1) summary();
+    if (i === LAST && window.self !== window.top) parent.postMessage({ care: 'done' }, location.origin);
     window.scrollTo(0, 0);
     var target = (i === 6 || i === 8 ? $('.care-input', s) : i === 7 ? $('.care-textarea', s) : null) || $('.care-h', s);
     target.focus({ preventScroll: true });
@@ -115,4 +116,23 @@
     pointer = false;
   });
   count();
+
+  /* Answer carried over from a "Who needs care?" card (service hero or Final CTA): /care-request?who=parent opens on Step 2 with it selected. */
+  var WHO = { myself: 'Myself', parent: 'My parent', grandparent: 'My grandparent', spouse: 'My spouse', sibling: 'My sibling', someone: 'Someone else' };
+  var chip = $('[data-care-who-chip]'), embedded = window.self !== window.top;
+  function keyOf(v) { for (var k in WHO) if (WHO[k] === v) return k; return ''; }
+  function chipSync() { var v = val('who'); if (chip) { chip.hidden = !(v && card.classList.contains('care-prefill')); chip.firstElementChild.textContent = 'Who needs care: ' + v; } }
+  function setWho(k, jump) {
+    var el = WHO[k] && form.querySelector('[name="who"][value="' + WHO[k] + '"]'); if (!el) return;
+    el.checked = true; card.classList.add('care-prefill'); chipSync();
+    if (jump && i <= 1) show(2);
+  }
+  form.addEventListener('change', function (e) {
+    if (e.target.name !== 'who') return;
+    chipSync();
+    if (embedded) parent.postMessage({ care: 'who', who: keyOf(e.target.value) }, location.origin);
+  });
+  addEventListener('message', function (e) { if (e.origin === location.origin && e.data && e.data.care === 'set-who') setWho(e.data.who, true); });
+  var q = new URLSearchParams(location.search).get('who');
+  if (q) setWho(q, true);
 })();

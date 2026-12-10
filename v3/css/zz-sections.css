@@ -250,17 +250,21 @@
 
 /* ---------- Request Care dialog ---------- */
 html.cm-open { overflow: hidden; }
-.cm { position: fixed; inset: 0; z-index: 1000; display: none; align-items: center; justify-content: center; background: rgba(13, 14, 40, .62); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); zoom: calc(1 / var(--z, 1)); }
-.cm.is-open { display: flex; animation: cm-fade .2s ease-out; }
-/* As large as the screen allows, keeping the flow's own 1440 x 866 proportion so every step fits without scrolling */
-.cm-box { --h: min(100dvh - 40px, 880px); position: relative; height: var(--h); width: min(100vw - 40px, calc(var(--h) * 1.663)); border-radius: 28px; background: #fffcf8; box-shadow: 0 40px 100px rgba(8, 9, 30, .5); }
+.cm { position: fixed; inset: 0; z-index: 1000; display: none; align-items: center; justify-content: center; background: rgba(20, 21, 58, .6); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); zoom: calc(1 / var(--z, 1)); }
+.cm.is-open { display: flex; animation: cm-fade .25s ease-out; }
+.cm.is-open .cm-box { animation: cm-rise .25s ease-out; }
+/* 1152 x 720 on desktop (the 1440 x 900 layout at 80%), smaller when the screen is; the flow scales itself so every step fits without scrolling */
+.cm-box { --h: min(100dvh - 40px, 720px); position: relative; height: var(--h); width: min(100vw - 40px, calc(var(--h) * 1.6)); border-radius: 28px; background: #fffcf8; box-shadow: 0 40px 100px rgba(8, 9, 30, .5); }
 .cm-frame { display: block; width: 100%; height: 100%; border: 0; border-radius: 28px; opacity: 0; transition: opacity .2s ease-out; }
 .cm.is-ready .cm-frame { opacity: 1; }
 .cm-x { position: absolute; right: -14px; top: -14px; display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 0; border-radius: 50%; background: #fff; color: var(--navy, #1b1d45); box-shadow: 0 6px 20px rgba(8, 9, 30, .35); cursor: pointer; }
 .cm-x:hover { background: var(--accent-soft, #ffe9cc); }
 .cm-x:focus-visible { outline: 3px solid var(--accent, #ff9607); outline-offset: 2px; }
 @keyframes cm-fade { from { opacity: 0; } }
-@media (max-width: 767px) {
+@keyframes cm-rise { from { transform: translateY(12px); } }
+@media (prefers-reduced-motion: reduce) { .cm.is-open, .cm.is-open .cm-box { animation: none; } }
+/* Under 1024px the dialog is full screen and the flow uses its mobile layout */
+@media (max-width: 1023px) {
   .cm-box { width: 100vw; height: 100dvh; border-radius: 0; }
   .cm-frame { border-radius: 0; }
   .cm-x { right: 12px; top: 12px; width: 40px; height: 40px; }
@@ -268,7 +272,6 @@ html.cm-open { overflow: hidden; }
 /* The flow inside the dialog: no outer page, the card is the dialog */
 html.care-embed body.pg-care { background: #fffcf8; }
 html.care-embed .care-card { max-width: none; border: 0; border-radius: 0; box-shadow: none; }
-@media (min-width: 768px) and (max-width: 1023px) { .cm-box { --h: calc(100dvh - 48px); width: calc(100vw - 48px); } }
 .v3 :is(.hub03-benefits, .car00-checks, .svc03-assure) > * > :is(span, i):first-child > img { width: 58% !important; height: 58% !important; }
 
 /* Care flow: the trust bar is a rounded inset strip that sits fully inside the card (it used to run off the bottom edge) */

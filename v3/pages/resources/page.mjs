@@ -30,7 +30,7 @@ export default {
       $.after('.car06-list', `<div class="np-after">${btn('Explore Long-Term Care Insurance', '/long-term-care-insurance')}</div>`).cls('np-role');
     }),
     // 06 · Dementia support: two self-contained resources (dark)
-    sec('hub/11-final-cta.html', $ => {
+    sec('_parts/two-paths.html', $ => {
       $.id('dementia').cls('dk np-two np-wide').text('.hub11-eyebrow', 'Dementia support').text('.hub11-head h2', 'Help for Families Living With Dementia').remove('.hub11-sub').remove('.hub11-note');
       $.text('.hub11-path h3', 'Alzheimer’s Association 24/7 Helpline').text('.hub11-text', 'Free, confidential support from dementia specialists in more than 200 languages.');
       const big = $.one('.hub11-top a.serif'); big.set_content('(800) 272-3900'); big.setAttribute('href', 'tel:+18002723900'); $.one('.hub11-top a.btn').setAttribute('href', 'tel:+18002723900');

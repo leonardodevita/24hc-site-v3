@@ -1,0 +1,83 @@
+/* "Who needs care?" card (Figma 966:5693 service hero, 1122:3388 Final CTA). One component site-wide: v3/lib/who.mjs + v3/js/who.js */
+.who { position: relative; flex: none; display: flex; flex-direction: column; width: 588px; overflow: hidden; border: 1px solid var(--border); border-radius: 28px; background: #fff; box-shadow: 0 4px 8px rgba(27, 29, 69, .06), 0 32px 72px rgba(27, 29, 69, .2); text-align: left; }
+.who-body { flex: 1 0 auto; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; padding: 36px 36px 32px; }
+.who-photo { position: relative; flex: none; height: 132px; overflow: hidden; }
+.who-photo img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; }
+.who--photo .who-body { padding: 24px 32px; }
+.who-step { align-self: stretch; display: flex; flex-direction: column; gap: 10px; }
+.who-stepno { display: flex; align-items: center; gap: 8px; font: 500 14px/20px var(--sans); color: var(--muted); white-space: nowrap; }
+.who-stepno b { font-weight: 700; color: var(--navy); }
+.who-prog { height: 6px; border-radius: 999px; background: #ede7de; overflow: hidden; }
+.who-prog i { display: block; width: 54px; height: 6px; border-radius: 999px; background: linear-gradient(90deg, #ffab2e, #f58b00); }
+.who-hd { align-self: stretch; display: flex; flex-direction: column; gap: 6px; }
+.who-over { font: 700 13px/16px var(--sans); letter-spacing: 1.04px; text-transform: uppercase; color: var(--primary); }
+.v3 .who-h { font-size: 28px; line-height: 34px; letter-spacing: 0; color: var(--navy); text-align: left; }
+.who-sub { font: 400 16px/24px var(--sans); color: var(--body); }
+.who-tiles { align-self: stretch; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.who-tile { position: relative; display: flex; align-items: center; gap: 12px; height: 64px; padding: 12px 12px 12px 14px; border: 1px solid var(--border); border-radius: 20px; background: #fff; box-shadow: var(--e100); cursor: pointer; transition: box-shadow .2s ease-out, border-color .2s ease-out, background-color .2s ease-out; }
+.who-ico { flex: none; display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; background: var(--accent-soft); transition: background-color .2s ease-out; }
+.who-ico img { width: 28px; height: 28px; }
+.who-t { flex: 1 1 0; min-width: 0; font: 700 15px/24px var(--sans); color: var(--navy); }
+.who-ck { flex: none; display: none; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%; background: var(--primary); }
+@media (hover: hover) { .who-tile:hover { border-color: #d9d1c4; box-shadow: var(--e200); } }
+.who-tile.is-on { border-color: var(--primary); box-shadow: inset 0 0 0 1px var(--primary), var(--e200); background: var(--primary-soft); }
+.who-tile.is-on .who-ico { background: #fff; }
+.who-tile.is-on .who-ck { display: flex; }
+.v3 .who-tile:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; border-radius: 20px; }
+.who-hint { display: flex; align-items: center; gap: 6px; font: 500 14px/20px var(--sans); color: var(--muted); }
+.who-fine { display: flex; align-items: center; gap: 8px; font: 500 14px/20px var(--sans); color: var(--muted); }
+.who-fine img { flex: none; }
+
+/* Final CTA rows: call card and "Who needs care?" card side by side, 588px each, same height (508px in Figma) */
+.v3 :is(.hub11-paths, .loc15-paths, .why13-paths, .blg07-paths, .svc16-paths) { align-items: stretch; }
+.v3 :is(.hub11-path--call, .loc15-call, .why13-call, .blg07-path--call, .svc16-path--call) { height: auto; min-height: 508px; }
+.v3 :is(.hub11-path--call, .loc15-call, .why13-call) { justify-content: center; }
+.v3 .np-two .hub11-path--call { min-height: 0; }
+
+/* Service hero: the card fills the right column (498px at 1440) under its photo header */
+.svc03-frame > .who { flex: 1 0 0; width: auto; min-width: 1px; }
+
+/* Home Final CTA (945:4533): one full-width photo, call block bottom left, card right. The card never covers the person on the left. */
+.s18-one { position: relative; display: flex; align-items: stretch; width: 100%; height: 800px; overflow: hidden; background: var(--navy); }
+.s18-one .s18-bg { position: absolute; inset: 0; pointer-events: none; }
+/* Figma crop of the 1600x900 photo: x from 24%, y from 8%, 76% wide. Keeps the client's face in the left half, clear of the card. */
+.s18-one .s18-bg img { position: absolute; left: -31.58%; top: -10.66%; width: 131.58%; height: 133.2%; max-width: none; object-fit: cover; }
+.s18-one .s18-bg i { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(27, 29, 69, .05) 0%, rgba(27, 29, 69, .2) 45%, rgba(27, 29, 69, .9) 100%); }
+.s18-call { position: relative; flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end; gap: 12px; padding: 48px 48px 64px 80px; }
+.s18-side { position: relative; flex: none; display: flex; align-items: center; justify-content: flex-end; width: 680px; padding: 48px 80px 48px 48px; }
+.s18-side .who { width: 560px; }
+
+@media (max-width: 1023px) {
+  .v3 :is(.hub11-paths, .loc15-paths, .why13-paths, .blg07-paths, .svc16-paths) { flex-direction: column; align-items: stretch; align-self: center; width: 100%; max-width: 588px; }
+  .v3 :is(.hub11-path--call, .loc15-call, .why13-call, .blg07-path--call, .svc16-path--call) { flex: none; width: 100%; min-height: 0; }
+  .who { width: 100%; }
+  .svc03-frame > .who { flex: none; align-self: center; width: 100%; max-width: 576px; }
+  /* Home: the photo sits whole on top and fades into navy, the call block starts below the faces (never over them); the card goes below on cream */
+  .s18-one { flex-direction: column; height: auto; background: none; overflow: visible; }
+  .s18-one .s18-bg { position: relative; inset: auto; aspect-ratio: 16 / 9; max-height: 420px; overflow: hidden; background: var(--navy); }
+  .s18-one .s18-bg img { left: 0; top: 0; width: 100%; height: 100%; object-position: 50% 30%; }
+  .s18-one .s18-bg i { background: linear-gradient(180deg, rgba(27, 29, 69, 0) 55%, var(--navy) 100%); }
+  .s18-call { flex: none; padding: 8px var(--pad) 36px; background: var(--navy); }
+  .s18-side { width: 100%; justify-content: center; padding: 32px var(--pad) 0; }
+  .s18-side .who { width: 100%; max-width: 588px; }
+}
+@media (max-width: 767px) {
+  .who { border-radius: 24px; }
+  .who-body, .who--photo .who-body { padding: 24px 20px; }
+  .v3 .who-h { font-size: 24px; line-height: 30px; }
+  .who-tile { padding: 10px; gap: 10px; border-radius: 16px; }
+  .who-ico { width: 36px; height: 36px; }
+  .who-ico img { width: 24px; height: 24px; }
+  .who-t { font-size: 14px; line-height: 18px; }
+  .who-ck { display: none !important; }
+  .who-fine { align-items: flex-start; font-size: 13px; }
+  .who-fine img { margin-top: 3px; }
+  .s18-call .s18-assure { flex-direction: column; }
+}
+@media (max-width: 359px) { .who-tiles { grid-template-columns: 1fr; } }
+
+/* Care Request, Step 2: the answer chosen on the page before the dialog opened (popup state 1121:3310). Click goes back to Step 1. */
+.care-whochip { align-self: flex-start; display: inline-flex; align-items: center; gap: 10px; margin-bottom: -4px; padding: 8px 12px 8px 14px; border: 0; border-radius: 999px; box-shadow: inset 0 0 0 2px var(--primary); background: var(--primary-soft); font: 600 14px/24px var(--sans); color: var(--primary); cursor: pointer; }
+.care-whochip[hidden] { display: none; }
+.care-whochip i { display: flex; align-items: center; justify-content: center; width: 18px; height: 18px; border-radius: 9px; background: var(--primary); }
+.who-photo.is-off { display: none; }

@@ -20,7 +20,7 @@
   if (fits.length) { fit(); addEventListener('resize', fit); addEventListener('load', fit); }
 
   /* ---- above the fold: the service hero card always shows whole on first load; its photo gives up the height ---- */
-  var card = document.querySelector('.svc03-card'), photo = card && card.querySelector('.svc03-photo');
+  var card = document.querySelector('.svc03-frame > .who'), photo = card && card.querySelector('.who-photo');
   function fold() {
     photo.style.height = ''; photo.classList.remove('is-off');
     if (innerWidth < 1024) return;

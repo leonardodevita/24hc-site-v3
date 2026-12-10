@@ -2,11 +2,13 @@
 //   v3/shared/01-utility.html, 02-nav.html, 19-footer.html  -> header and footer of every page
 //   v3/pages/<key>/page.mjs   -> export default { route, title, desc, body?, header?, footer?, bodyClass? }
 //   v3/pages/<key>/*.html     -> section partials, concatenated in filename order (used when page.mjs has no body)
+//   <who-card></who-card> in any partial -> the shared "Who needs care?" card (v3/lib/who.mjs)
 //   v3/css/*.css, v3/js/*.js  -> concatenated into /v3.css and /v3.js (shared by all pages)
 //   assets/v3/*               -> /v3/*      assets/img/* -> /img/*
 // Usage: node v3/build-home.mjs [outDir]   (default: dist)
 import fs from 'node:fs';
 import path from 'node:path';
+import { whoCard } from './lib/who.mjs';
 
 const ROOT = new URL('..', import.meta.url).pathname;
 const R = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
@@ -59,7 +61,8 @@ ${p.footer === false ? '' : footer}
 <script src="/v3.js" defer></script></body></html>`;
     const file = p.route === '/404' ? '404.html' : path.join(p.route, 'index.html');
     fs.mkdirSync(path.dirname(path.join(out, file)), { recursive: true });
-    fs.writeFileSync(path.join(out, file), stubLinks(html));
+    // <who-card></who-card> in a partial is the shared "Who needs care?" card (v3/lib/who.mjs)
+    fs.writeFileSync(path.join(out, file), stubLinks(html.replace(/<who-card><\/who-card>/g, () => whoCard())));
     routes.push(p.route);
   }
   fs.writeFileSync(path.join(out, 'v3.css'), cat(path.join(ROOT, 'v3/css')));

@@ -24,34 +24,43 @@
     return;
   }
   if (document.body.classList.contains('pg-care')) return;
-  let dlg, frame, last;
+  // The flow stays loaded while the page is open: closing keeps the answers, reopening resumes on the same step.
+  let dlg, frame, last, loaded = false, done = false;
+  const others = () => [...document.body.children].filter(el => el !== dlg && el.tagName !== 'SCRIPT');
   const build = () => {
     dlg = document.createElement('div'); dlg.className = 'cm'; dlg.setAttribute('role', 'dialog'); dlg.setAttribute('aria-modal', 'true'); dlg.setAttribute('aria-label', 'Request Care');
     dlg.innerHTML = '<div class="cm-box"><iframe class="cm-frame" title="Request Care"></iframe><button class="cm-x" type="button" aria-label="Close"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>';
     document.body.appendChild(dlg);
     frame = dlg.querySelector('.cm-frame');
-    frame.addEventListener('load', () => dlg.classList.add('is-ready'));
+    frame.addEventListener('load', () => { if (frame.getAttribute('src')) { loaded = true; dlg.classList.add('is-ready'); } });
     dlg.addEventListener('click', e => { if (e.target === dlg || e.target.closest('.cm-x')) close(); });
   };
-  const open = src => {
+  const open = (src, opener) => {
     if (!dlg) build();
-    last = document.activeElement;
-    dlg.classList.remove('is-ready'); frame.src = src;
+    last = opener || document.activeElement;
+    const who = new URL(src, location.href).searchParams.get('who');
+    if (loaded && !done && frame.contentWindow) {
+      if (who) frame.contentWindow.postMessage({ care: 'set-who', who }, location.origin);
+      dlg.classList.add('is-ready');
+    } else { loaded = done = false; dlg.classList.remove('is-ready'); frame.src = src; }
     root.classList.add('cm-open'); dlg.classList.add('is-open');
+    others().forEach(el => { el.inert = true; });
     dlg.querySelector('.cm-x').focus();
   };
   const close = () => {
     if (!dlg || !dlg.classList.contains('is-open')) return;
-    dlg.classList.remove('is-open', 'is-ready'); root.classList.remove('cm-open'); frame.src = 'about:blank';
+    dlg.classList.remove('is-open'); root.classList.remove('cm-open');
+    others().forEach(el => { el.inert = false; });
     if (last && last.focus) last.focus();
   };
+  window.careModal = { open, close };
   document.addEventListener('click', e => {
     const a = e.target.closest('a[href]'); if (!a || e.defaultPrevented) return;
     if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.target === '_blank') return;
     const u = new URL(a.href, location.href);
     if (u.origin !== location.origin || u.pathname.replace(/\/$/, '') !== '/care-request') return;
-    e.preventDefault(); open(u.pathname + u.search + u.hash);
+    e.preventDefault(); open(u.pathname + u.search + u.hash, a);
   });
   addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
-  addEventListener('message', e => { if (e.origin === location.origin && e.data === 'care-close') close(); });
+  addEventListener('message', e => { if (e.origin !== location.origin) return; if (e.data === 'care-close') close(); else if (e.data && e.data.care === 'done') done = true; });
 })();
