@@ -5,7 +5,7 @@ export default {
   title: 'Senior Care Resources for California Families | 24 Hour Caregivers',
   desc: 'Free programs, helplines and guides for families caring for an aging loved one at home.',
   body: () => [
-    darkHero({ eyebrow: 'Resources for families', h1: 'Senior Care Resources for California Families', sub: 'Free programs, helplines and guides for families caring for an aging loved one at home. The state of California or national nonprofits run most of these services.', btn: 'Request Care', micro: 'Free consultation. No obligation.' }),
+    darkHero({ crumbs: [['Home', '/'], ['Resources']], eyebrow: 'Resources for families', h1: 'Senior Care Resources for California Families', sub: 'Free programs, helplines and guides for families caring for an aging loved one at home. The state of California or national nonprofits run most of these services.', btn: 'Request Care', micro: 'Free consultation. No obligation.' }),
     // 03 · Statewide support: two cards + featured hotline
     `<section class="np-sec" id="statewide"><div class="frame np-in">${head({ center: true, eyebrow: 'Statewide support', h2: 'California Programs for Older Adults and Family Caregivers', lead: 'California funds local programs for older adults, adults with disabilities, and the family members who care for them. One phone call connects you to the services in your county.' })}
 <div class="np-frow"><ul class="np-grid np-grid--2">${[

@@ -1,0 +1,28 @@
+/* ===== Figma sync 2026-12-10 ===== */
+
+/* Maps level with their list (note "Maps · same height as the list"): the row stretches, the map card takes the list height
+   and its artwork (pins and labels sit at pixel coordinates on a fixed artboard) is scaled as one unit to the card height. */
+.hub10-map-in { position: absolute; left: 0; top: 0; width: 584px; height: 848px; }
+@media (min-width: 1024px) {
+  .v3 .hub10-loc, .v3 .s17-locations { align-items: stretch; }
+  .v3 .hub10-map, .v3 .s17-map { height: auto; container-type: size; }
+  @supports (zoom: tan(atan2(1cqh, 1px))) {
+    .hub10-map-in { zoom: tan(atan2(100cqh, 848px)); }
+    .s17-ca { zoom: tan(atan2(100cqh, 760px)); }
+  }
+}
+
+/* Breadcrumbs on every page (Figma: Medium 14/20, 8px gap, chevron between items). np-crumb is the shared one; dark heroes use --dk. */
+.np-crumb { font: 500 14px/20px var(--sans); color: var(--muted); }
+.np-crumb ol { display: flex; flex-wrap: wrap; align-items: center; justify-content: inherit; gap: 0 8px; margin: 0; padding: 0; list-style: none; }
+.np-crumb li { display: flex; align-items: center; gap: 8px; }
+.np-crumb li + li::before { content: ''; flex: none; width: 14px; height: 14px; background: currentColor; -webkit-mask: url(/v3/svc-crumb-chev.svg) center / contain no-repeat; mask: url(/v3/svc-crumb-chev.svg) center / contain no-repeat; opacity: .8; }
+.np-crumb a { transition: color .2s ease-out; }
+.np-crumb a:hover { color: var(--navy); }
+.np-crumb [aria-current] { color: var(--navy); }
+.np-crumb--dk { color: rgba(255, 255, 255, .72); }
+.np-crumb--dk a:hover, .np-crumb--dk [aria-current] { color: #fff; }
+.hub02-head .np-crumb ol { justify-content: center; }
+/* The hero grows by the breadcrumb row (Services Hub 400px in Figma) */
+.v3 .hub02-in { height: auto; min-height: 400px; }
+@media (max-width: 1023px) { .v3 .hub02-in { min-height: 0; } .np-crumb a, .np-crumb [aria-current] { padding: 12px 0; } }

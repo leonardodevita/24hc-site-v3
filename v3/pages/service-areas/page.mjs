@@ -4,7 +4,7 @@ export default {
   title: 'Home Care Services Across California | 24 Hour Caregivers',
   desc: 'Caregivers serving families in 16 Service Areas across California.',
   body: () => [
-    darkHero({ eyebrow: 'Service areas', h1: 'Home Care Services Across California', sub: '[1 to 2 sentences: Caregivers serving families in 16 Service Areas across California.]', btn: 'Request Care' }),
+    darkHero({ crumbs: [['Home', '/'], ['Service Areas']], eyebrow: 'Service areas', h1: 'Home Care Services Across California', sub: '[1 to 2 sentences: Caregivers serving families in 16 Service Areas across California.]', btn: 'Request Care' }),
     areas({ id: 'find-your-area', eyebrow: 'Find your service area', h2: 'Our California Service Areas', sub: '[1 sentence.]', noButton: true, light: true, view: city => `View ${city} Home Care →` }),
     photo('12-photo-together.webp', 'A Caregiver and a client sitting together by the pool of a California home', '50% 55%'),
     sec('careers/07-requirements.html', $ => {

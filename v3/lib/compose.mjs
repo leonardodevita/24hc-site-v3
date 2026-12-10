@@ -54,9 +54,13 @@ export function sec(file, fn) {
 }
 
 // ---------- shared sections of the new pages ----------
-// Compact indigo hero (Services Hub hero) with optional eyebrow, CTA row and microcopy.
+// Breadcrumb trail: [[label, href], ..., [current label]]. The last item is the current page.
+export const crumbs = (items, dark) => `<nav class="np-crumb${dark ? ' np-crumb--dk' : ''}" aria-label="Breadcrumb"><ol>${items.map(([t, href], i) => `<li>${i < items.length - 1 ? `<a href="${href}">${esc(t)}</a>` : `<span aria-current="page">${esc(t)}</span>`}</li>`).join('')}</ol></nav>`;
+
+// Compact indigo hero (Services Hub hero) with breadcrumb, optional eyebrow, CTA row and microcopy.
 export const darkHero = o => sec('hub/02-hero.html', $ => {
   $.cls('np-hero').text('h1', o.h1).text('.hub02-sub', o.sub);
+  $.remove('.np-crumb'); if (o.crumbs) $.before('h1', crumbs(o.crumbs, true));
   if (o.eyebrow) $.before('h1', `<p class="np-hero-eyebrow">${esc(o.eyebrow)}</p>`);
   let extra = '';
   if (o.btn) extra += `<div class="np-hero-actions">${btn(o.btn)}<p class="np-hero-call">or call <a href="${TEL}">(866) 681-7778</a></p></div>`;

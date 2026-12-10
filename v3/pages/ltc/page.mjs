@@ -4,7 +4,7 @@ export default {
   title: 'Using Long-Term Care Insurance for Home Care | 24 Hour Caregivers',
   desc: 'Your policy may help cover the cost of in-home care, and our team helps you use it.',
   body: () => [
-    darkHero({ eyebrow: 'Long-term care insurance', h1: 'Using Long-Term Care Insurance for Home Care', sub: '[1 to 2 sentences: your policy may help cover the cost of in-home care, and our team helps you use it.]', btn: 'Request Care', micro: 'Coverage and reimbursement depend on your policy.' }),
+    darkHero({ crumbs: [['Home', '/'], ['Resources', '/resources'], ['Long-Term Care Insurance']], eyebrow: 'Long-term care insurance', h1: 'Using Long-Term Care Insurance for Home Care', sub: '[1 to 2 sentences: your policy may help cover the cost of in-home care, and our team helps you use it.]', btn: 'Request Care', micro: 'Coverage and reimbursement depend on your policy.' }),
     cards({ id: 'how-it-works', cls: 'np-sec--tight', eyebrow: 'How it works', h2: 'Home Care Coverage in Long-Term Care Policies', lead: '[2 to 3 sentences: plain explanation of how policies typically cover in-home care, and that each policy differs.]' }),
     cards({ id: 'how-we-help', dark: true, cols: 2, eyebrow: 'How we help', h2: 'Help With Your Claim, From Start to Finish', cards: [
       { i: 'shield', t: 'Understand your coverage and eligibility', d: '[1 sentence.]' }, { i: 'calendar', t: 'Plan care around your policy benefits', d: '[1 sentence.]' },
