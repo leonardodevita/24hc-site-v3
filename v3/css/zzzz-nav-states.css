@@ -7,9 +7,8 @@
 .v3 .s02-item:hover, .v3 .s02-item:focus-visible { background: var(--accent-soft); color: var(--primary); }
 .v3 .s02-item[aria-current], .v3 .s02-item.is-section { color: var(--primary); }
 .v3 .s02-item[aria-current]::after, .v3 .s02-item.is-section::after { content: ''; position: absolute; left: 0; right: 0; bottom: -2px; height: 2px; border-radius: 1px; background: var(--accent); }
-.v3 .s02-item[aria-expanded="true"] { background: var(--primary); color: #fff; }
-.v3 .s02-item[aria-expanded="true"]::after { content: none; }
-.v3 .s02-item[aria-expanded="true"] .s02-chev img { filter: brightness(0) invert(1); }
+/* Open (its panel is showing) looks exactly like hover: one hover colour on the whole bar, with or without a panel. The chevron flips. */
+.v3 .s02-item[aria-expanded="true"] { background: var(--accent-soft); color: var(--primary); }
 
 /* Links inside the panels */
 .v3 .s02-svc, .v3 .s02-link { transition: background-color .15s ease-out, color .15s ease-out, box-shadow .15s ease-out; }
