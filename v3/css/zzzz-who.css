@@ -94,3 +94,6 @@ body.pg-apply { background: var(--subtle); }
 .care-drop + .care-err { margin-top: -20px; }
 label.care-legend { float: none; display: block; margin-bottom: 0; }
 @media (max-width: 767px) { .care-drop { height: 120px; font-size: 16px; } }
+
+/* Home Final CTA on screens wider than 1440: the photo stays full bleed, the call block and the card keep the width of the menu bar (1280px, centred) */
+@media (min-width: 1024px) { .s18-one { padding-inline: max(0px, calc((100% - 1440px) / 2)); } }
