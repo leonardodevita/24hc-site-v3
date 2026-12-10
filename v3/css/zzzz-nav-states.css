@@ -1,0 +1,43 @@
+/* Navigation states in brand colours (Figma 951:3776, 1126:3590, 1126:3876; note "Navigation · hover, open and current states").
+   Hover and current never share a background. Orange is only used for icons, bars and underlines, never for text. */
+.s02-ic { flex: none; width: 18px; height: 18px; background: var(--primary); -webkit-mask: var(--i) center / contain no-repeat; mask: var(--i) center / contain no-repeat; transition: background-color .15s ease-out; }
+
+/* Top bar */
+.v3 .s02-item { position: relative; transition: background-color .15s ease-out, color .15s ease-out; }
+.v3 .s02-item:hover, .v3 .s02-item:focus-visible { background: var(--accent-soft); color: var(--primary); }
+.v3 .s02-item[aria-current], .v3 .s02-item.is-section { color: var(--primary); }
+.v3 .s02-item[aria-current]::after, .v3 .s02-item.is-section::after { content: ''; position: absolute; left: 0; right: 0; bottom: -2px; height: 2px; border-radius: 1px; background: var(--accent); }
+.v3 .s02-item[aria-expanded="true"] { background: var(--primary); color: #fff; }
+.v3 .s02-item[aria-expanded="true"]::after { content: none; }
+.v3 .s02-item[aria-expanded="true"] .s02-chev img { filter: brightness(0) invert(1); }
+
+/* Links inside the panels */
+.v3 .s02-svc, .v3 .s02-link { transition: background-color .15s ease-out, color .15s ease-out, box-shadow .15s ease-out; }
+.v3 .s02-svc { border-radius: 12px; }
+.v3 .s02-tile { transition: border-color .15s ease-out; }
+.v3 :is(.s02-svc, .s02-link):is(:hover, :focus-visible) { background: #fff4e3; color: var(--primary); }
+.v3 .s02-svc:is(:hover, :focus-visible) .s02-svc-t { color: var(--primary); }
+.v3 .s02-svc:is(:hover, :focus-visible) .s02-tile { border-color: var(--accent); box-shadow: inset 0 0 0 .5px var(--accent); }
+.v3 .s02-link:is(:hover, :focus-visible) .s02-ic { background: var(--accent); }
+.v3 :is(.s02-svc, .s02-link)[aria-current] { background: #f3f3fa; box-shadow: inset 3px 0 0 var(--accent); color: var(--primary); }
+.v3 .s02-svc[aria-current] .s02-svc-t { color: var(--primary); }
+.v3 .s02-link[aria-current] .s02-ic { background: var(--primary); }
+.v3 .s02-svc[aria-current] .s02-tile { border-color: #ede7de; box-shadow: none; }
+/* Article cards: the title turns indigo and underlines, the photo scales inside its mask */
+.v3 .s02-post:is(:hover, :focus-visible) { background: none; }
+.v3 .s02-post-t { transition: color .15s ease-out; }
+.v3 .s02-post:is(:hover, :focus-visible) .s02-post-t, .v3 .s02-post[aria-current] .s02-post-t { color: var(--primary); text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+.v3 .s02 :is(.s02-item, .s02-svc, .s02-link, .s02-post):focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+
+/* Touch: no hover state. Drawer: open accordion header in indigo. */
+@media (hover: none) {
+  .v3 .s02-item:hover { background: none; color: var(--navy); }
+  .v3 :is(.s02-svc, .s02-link):hover:not([aria-current]) { background: none; color: var(--navy); }
+  .v3 .s02-link:hover:not([aria-current]) .s02-ic { background: var(--primary); }
+  .v3 .s02-svc:hover .s02-tile { border-color: #ede7de; box-shadow: none; }
+}
+@media (max-width: 1023px) {
+  .v3 .s02-mega .is-exp > .s02-over, .v3 .s02-mega .is-exp > .s02-services-head .s02-over { color: var(--primary); }
+  .v3 :is(.s02-svc, .s02-link)[aria-current] { padding-left: 12px; }
+}
+@media (prefers-reduced-motion: reduce) { .v3 .s02-item, .v3 .s02-svc, .v3 .s02-link, .s02-ic { transition: none; } }

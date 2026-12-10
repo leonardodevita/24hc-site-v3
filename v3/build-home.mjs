@@ -35,6 +35,23 @@ function stubLinks(html) {
     .replace(/action="\/newsletter" method="post"/g, 'action="#" data-tbd');
 }
 
+// Navigation: mark the current page (aria-current="page") on the top bar and inside the mega menu panels,
+// and the current section on the top bar (any /services/* page marks Services, and so on). Styles in v3/css/zzzz-nav-states.css.
+const SECTION = [
+  [/^\/services(\/|$)/, '/services'],
+  [/^\/(service-areas|locations)(\/|$)/, '/service-areas'],
+  [/^\/(resources|blog|faq|long-term-care-insurance|testimonials)(\/|$)/, '/resources'],
+  [/^\/(careers|caregiver-application)(\/|$)/, '/careers'],
+];
+function markNav(header, route) {
+  const sect = (SECTION.find(([re]) => re.test(route)) || [])[1];
+  return header.replace(/<a class="(s02-item|s02-link[^"]*|s02-svc|s02-post)" href="([^"#]+)"/g, (all, cls, href) => {
+    if (href === route) return `${all} aria-current="page"`;
+    if (cls === 's02-item' && href === sect) return all.replace('class="s02-item"', 'class="s02-item is-section"');
+    return all;
+  });
+}
+
 export async function buildSite(out = path.join(ROOT, 'dist')) {
   fs.mkdirSync(path.join(out, 'v3'), { recursive: true });
   const header = R('v3/shared/01-utility.html') + '\n' + R('v3/shared/02-nav.html'), footer = R('v3/shared/19-footer.html');
@@ -62,7 +79,7 @@ ${p.footer === false ? '' : footer}
     const file = p.route === '/404' ? '404.html' : path.join(p.route, 'index.html');
     fs.mkdirSync(path.dirname(path.join(out, file)), { recursive: true });
     // <who-card></who-card> in a partial is the shared "Who needs care?" card (v3/lib/who.mjs)
-    fs.writeFileSync(path.join(out, file), stubLinks(html.replace(/<who-card><\/who-card>/g, () => whoCard())));
+    fs.writeFileSync(path.join(out, file), markNav(stubLinks(html.replace(/<who-card><\/who-card>/g, () => whoCard())), p.route));
     routes.push(p.route);
   }
   fs.writeFileSync(path.join(out, 'v3.css'), cat(path.join(ROOT, 'v3/css')));
