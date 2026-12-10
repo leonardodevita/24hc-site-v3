@@ -26,3 +26,27 @@
 /* The hero grows by the breadcrumb row (Services Hub 400px in Figma) */
 .v3 .hub02-in { height: auto; min-height: 400px; }
 @media (max-width: 1023px) { .v3 .hub02-in { min-height: 0; } .np-crumb a, .np-crumb [aria-current] { padding: 12px 0; } }
+
+/* Insurer logo grids, soft hover site-wide (note "Insurer logo grid · soft hover"): the cell fades to Lavender and the logo scales 1.04.
+   No lift, shadow or border change. Cells are not links. Touch devices get no hover state. */
+.ins-arrow { display: inline-block; font-style: normal; transition: transform .2s ease-out; }
+.v3 :is(.s13-note, .hub06-note):is(:hover, :focus-visible) .ins-t { text-decoration: underline; text-underline-offset: 3px; }
+.v3 :is(.s13-note, .hub06-note):is(:hover, :focus-visible) .ins-arrow { transform: translateX(4px); }
+@media (hover: hover) {
+  .v3 .s13-logo, .v3 .hub06-logo { transition: background-color .15s ease-out; }
+  .v3 .s13-logo img, .v3 .hub06-logo span, .v3 .svc12-logos li { transition: transform .15s ease-out; }
+  .v3 .s13-logo:hover, .v3 .hub06-logo:hover { background-color: #f3f3fa; transition-duration: .2s; }
+  .v3 .s13-logo:hover img, .v3 .hub06-logo:hover span, .v3 .svc12-logos li:hover { transform: scale(1.04); transition-duration: .2s; }
+}
+@media (prefers-reduced-motion: reduce) { .v3 .s13-logo:hover img, .v3 .hub06-logo:hover span, .v3 .svc12-logos li:hover { transform: none; } .ins-arrow { transition: none; } }
+
+/* Photo decor circles (note "Photo decor circles"): the orange dot and the indigo ring next to shaped photos drift slowly, never in sync.
+   Transform only; paused while the section is off screen (class set by d10.js); off under reduced motion. */
+.deco-dot, .deco-ring { position: absolute; border-radius: 50%; pointer-events: none; will-change: transform; animation-play-state: paused; }
+.deco-dot { background: var(--accent); animation: deco-dot 7s ease-in-out infinite alternate; }
+.deco-ring { border: 2px solid var(--primary); animation: deco-ring 9s ease-in-out -3s infinite alternate; }
+.is-inview > .deco-dot, .is-inview > .deco-ring, .is-inview .deco-dot, .is-inview .deco-ring { animation-play-state: running; }
+@keyframes deco-dot { from { transform: translate(0, 0); } to { transform: translate(4px, -6px); } }
+@keyframes deco-ring { from { transform: translate(0, 0) rotate(0); } to { transform: translate(-6px, 8px) rotate(4deg); } }
+@media (prefers-reduced-motion: reduce) { .deco-dot, .deco-ring { animation: none; } }
+.v3 :is(.s13-note, .hub06-note) .ins-arrow { margin-left: -8px; }
