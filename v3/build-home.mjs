@@ -39,9 +39,9 @@ function stubLinks(html) {
 // and the current section on the top bar (any /services/* page marks Services, and so on). Styles in v3/css/zzzz-nav-states.css.
 const SECTION = [
   [/^\/services(\/|$)/, '/services'],
-  [/^\/(service-areas|locations)(\/|$)/, '/service-areas'],
+  [/^\/(service-areas|locations|alhambra)(\/|$)/, '/service-areas'],
   [/^\/(resources|blog|faq|long-term-care-insurance|testimonials)(\/|$)/, '/resources'],
-  [/^\/(careers|caregiver-application)(\/|$)/, '/careers'],
+  [/^\/(careers|caregiver-application)(\/|$)|\/jobs$/, '/careers'],
 ];
 function markNav(header, route) {
   const sect = (SECTION.find(([re]) => re.test(route)) || [])[1];

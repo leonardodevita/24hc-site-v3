@@ -1,0 +1,93 @@
+/* Careers · Los Angeles Jobs (1099:2911). Hero, requirements and notice reuse the Careers sections (car03, car07, car12). */
+/* 03 · Hero: longer copy, shaped photo */
+.job03 .car03-h1 { width: 585px; }
+.job03-sub { display: flex; flex-direction: column; gap: 32px; width: 640px; font: 400 20px/32px var(--sans); color: var(--body); }
+.job03 .car03-plate { left: 24px; top: 24px; border-radius: 28px 88px 28px 88px; }
+.job03 .car03-photo { border-radius: 28px 88px 28px 88px; }
+.job03 .car03-photo img { object-position: 50% 20%; }
+.v3 .job-eyebrow--dk { color: #fff; }
+
+/* 05 · Benefits (dark bento) */
+.job05 { background: #26285e; overflow: hidden; }
+.job05-in { position: relative; display: flex; flex-direction: column; gap: 48px; padding: 80px; }
+.job05-glow { position: absolute; left: 1040px; top: 262px; width: 560px; height: 420px; border-radius: 50%; background: rgba(255, 233, 204, .55); filter: blur(100px); pointer-events: none; }
+.job05-head { position: relative; display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; }
+.job05-head-tx { width: 600px; display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+.v3 .job05-h2 { font-size: 40px; line-height: 48px; letter-spacing: -.4px; color: #fff; }
+.job05-row { position: relative; display: flex; align-items: stretch; gap: 24px; }
+.job05-photo { position: relative; flex: none; width: 400px; min-height: 812px; overflow: hidden; border-radius: 88px 28px 88px 28px; }
+.job05-photo img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 40% 20%; }
+.job05-grid { flex: 1 1 0; min-width: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin: 0; padding: 0; list-style: none; }
+.job05-card { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; padding: 32px; border-radius: 28px; background: #fff; box-shadow: var(--e100); }
+.job05-card--peach { background: var(--accent-soft); }
+.job05-card--lav { background: var(--primary-soft); }
+.job05-ico { flex: none; display: flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 12px; background: var(--accent-soft); }
+.job05-card--peach .job05-ico, .job05-card--lav .job05-ico { background: #fff; }
+.job05-card--soft .job05-ico { background: var(--primary-soft); }
+.job05-t { font: 700 22px/30px var(--sans); color: var(--navy); }
+.job05-d { font: 400 16px/24px var(--sans); color: var(--body); }
+
+/* 06 · The role: arch photo with backing shape, dot and ring */
+.job-arch { position: relative; flex: none; width: 528px; height: 648px; }
+.job-arch-back { position: absolute; left: 0; top: 28px; width: 500px; height: 620px; border-radius: 96px 96px 28px 28px; background: var(--accent-soft); }
+.job-arch-photo { position: absolute; left: 28px; top: 0; width: 500px; height: 620px; overflow: hidden; border-radius: 96px 96px 28px 28px; box-shadow: 0 20px 44px rgba(27, 29, 69, .16); }
+.job-arch-photo img, .job-leaf-photo img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; }
+.job-arch-dot { left: 470px; top: 60px; width: 56px; height: 56px; }
+.job-arch-ring { left: -36px; top: 470px; width: 120px; height: 120px; border-width: 3px; }
+.job06 .car06-tx p { width: auto !important; }
+
+/* 07 · Requirements (dark) */
+.v3 .job07 { background: #26285e; }
+.v3 .job07 .why00-h2 { color: #fff; }
+
+/* 11 · Apply (CTA): leaf photo */
+.job11 { position: relative; background: var(--page); overflow: hidden; }
+.job11-in { position: relative; display: flex; align-items: center; gap: 80px; padding: 80px; }
+.job11-glow { position: absolute; border-radius: 50%; filter: blur(100px); opacity: .5; pointer-events: none; }
+.job11-glow--accent { left: -260px; top: 446px; width: 520px; height: 520px; background: rgba(255, 150, 7, .08); }
+.job11-glow--indigo { left: 900px; top: -380px; width: 760px; height: 760px; background: rgba(74, 77, 171, .36); }
+.job11-copy { position: relative; flex: none; width: 560px; display: flex; flex-direction: column; align-items: flex-start; gap: 20px; }
+.v3 .job11-h2 { width: 465px; }
+.job11-p { display: flex; flex-direction: column; gap: 32px; font: 400 20px/32px var(--sans); color: var(--body); }
+.job-leaf { position: relative; flex: none; width: 548px; height: 508px; }
+.job-leaf-back { position: absolute; left: 28px; top: 0; width: 520px; height: 480px; border-radius: 88px 28px 88px 28px; background: #c9c9e5; }
+.job-leaf-photo { position: absolute; left: 0; top: 28px; width: 520px; height: 480px; overflow: hidden; border-radius: 88px 28px 88px 28px; box-shadow: 0 20px 44px rgba(27, 29, 69, .16); }
+.job-leaf-dot { left: 40px; top: 36px; width: 44px; height: 44px; }
+.car12-tx a { text-decoration: underline; text-underline-offset: 2px; }
+
+@media (max-width: 1023px) {
+  .job03 .car03-h1, .job03-sub { width: auto; }
+  .job03-sub { max-width: 640px; gap: 20px; }
+  .job05-in { gap: 40px; padding: 64px var(--pad); }
+  .job05-head { flex-direction: column; align-items: flex-start; }
+  .job05-head-tx { width: auto; }
+  .job05-row { flex-direction: column; }
+  .job05-photo { width: 100%; min-height: 0; height: 360px; border-radius: 56px 24px 56px 24px; }
+  .job-arch { align-self: center; }
+  .job11-in { flex-direction: column; align-items: stretch; gap: 48px; padding: 64px var(--pad); }
+  .job11-copy, .v3 .job11-h2 { width: auto; }
+  .job-leaf { align-self: center; }
+  .car12-card, .car12-tx p { width: auto; }
+}
+@media (max-width: 767px) {
+  .job03-sub { font-size: 18px; line-height: 28px; }
+  .job05-in { gap: 32px; padding: 48px var(--pad); }
+  .v3 .job05-h2 { font-size: 30px; line-height: 38px; letter-spacing: -.3px; }
+  .job05-head .btn { width: 100%; }
+  .job05-grid { grid-template-columns: 1fr; gap: 16px; }
+  .job05-card { padding: 24px; border-radius: 24px; }
+  .job05-photo { height: 280px; }
+  .job-arch, .job-leaf { width: 100%; max-width: 420px; height: auto; }
+  .job-arch { aspect-ratio: 528 / 648; }
+  .job-leaf { aspect-ratio: 548 / 508; }
+  .job-arch-back { left: 0; top: 4.3%; width: 94.7%; height: 95.7%; border-radius: 64px 64px 24px 24px; }
+  .job-arch-photo { left: 5.3%; top: 0; width: 94.7%; height: 95.7%; border-radius: 64px 64px 24px 24px; }
+  .job-arch-dot { left: auto; right: -4px; top: 8%; width: 40px; height: 40px; }
+  .job-arch-ring { left: -12px; top: auto; bottom: 6%; width: 72px; height: 72px; }
+  .job-leaf-back { left: 5.1%; top: 0; width: 94.9%; height: 94.5%; border-radius: 56px 24px 56px 24px; }
+  .job-leaf-photo { left: 0; top: 5.5%; width: 94.9%; height: 94.5%; border-radius: 56px 24px 56px 24px; }
+  .job-leaf-dot { left: 6%; top: 6%; width: 36px; height: 36px; }
+  .job11-in { gap: 32px; padding: 48px var(--pad); }
+  .job11-p { gap: 20px; font-size: 18px; line-height: 28px; }
+  .job11-copy .btn { width: 100%; }
+}
