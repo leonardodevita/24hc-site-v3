@@ -2,13 +2,11 @@
    Hover and current never share a background. Orange is only used for icons, bars and underlines, never for text. */
 .s02-ic { flex: none; width: 18px; height: 18px; background: var(--primary); -webkit-mask: var(--i) center / contain no-repeat; mask: var(--i) center / contain no-repeat; transition: background-color .15s ease-out; }
 
-/* Top bar */
-.v3 .s02-item { position: relative; transition: background-color .15s ease-out, color .15s ease-out; }
-.v3 .s02-item:hover, .v3 .s02-item:focus-visible { background: var(--accent-soft); color: var(--primary); }
-.v3 .s02-item[aria-current], .v3 .s02-item.is-section { color: var(--primary); }
-.v3 .s02-item[aria-current]::after, .v3 .s02-item.is-section::after { content: ''; position: absolute; left: 0; right: 0; bottom: -2px; height: 2px; border-radius: 1px; background: var(--accent); }
-/* Open (its panel is showing) looks exactly like hover: one hover colour on the whole bar, with or without a panel. The chevron flips. */
-.v3 .s02-item[aria-expanded="true"] { background: var(--accent-soft); color: var(--primary); }
+/* Top bar: hover, open and current page are the same state, the label in brand orange. No pill, no underline. */
+.v3 .s02-item { position: relative; transition: color .15s ease-out; }
+.v3 .s02-item:hover, .v3 .s02-item:focus-visible, .v3 .s02-item[aria-expanded="true"], .v3 .s02-item[aria-current], .v3 .s02-item.is-section { background: none; color: var(--accent); }
+.v3 .s02-chev img { transition: filter .15s ease-out; }
+.v3 .s02-item:is(:hover, :focus-visible, [aria-expanded="true"], [aria-current], .is-section) .s02-chev img { filter: brightness(0) saturate(100%) invert(62%) sepia(93%) saturate(1500%) hue-rotate(360deg) brightness(102%) contrast(104%); }
 
 /* Links inside the panels */
 .v3 .s02-svc, .v3 .s02-link { transition: background-color .15s ease-out, color .15s ease-out, box-shadow .15s ease-out; }
@@ -30,7 +28,8 @@
 
 /* Touch: no hover state. Drawer: open accordion header in indigo. */
 @media (hover: none) {
-  .v3 .s02-item:hover { background: none; color: var(--navy); }
+  .v3 .s02-item:hover:not([aria-expanded="true"], [aria-current], .is-section) { color: var(--navy); }
+  .v3 .s02-item:hover:not([aria-expanded="true"], [aria-current], .is-section) .s02-chev img { filter: none; }
   .v3 :is(.s02-svc, .s02-link):hover:not([aria-current]) { background: none; color: var(--navy); }
   .v3 .s02-link:hover:not([aria-current]) .s02-ic { background: var(--primary); }
   .v3 .s02-svc:hover .s02-tile { border-color: #ede7de; box-shadow: none; }
