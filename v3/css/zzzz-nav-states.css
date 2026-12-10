@@ -40,3 +40,8 @@
   .v3 :is(.s02-svc, .s02-link)[aria-current] { padding-left: 12px; }
 }
 @media (prefers-reduced-motion: reduce) { .v3 .s02-item, .v3 .s02-svc, .v3 .s02-link, .s02-ic { transition: none; } }
+
+/* Phone in the bar: icon-only round button at every width (the number is in its label and tooltip). Frees room for the "Reviews" item. */
+.v3 .s02-tel { flex: none; width: 48px; height: 48px; justify-content: center; border-radius: 50%; background: var(--primary-soft); transition: background-color .15s ease-out; }
+.v3 .s02-tel:hover, .v3 .s02-tel:focus-visible { background: var(--accent-soft); }
+.v3 .s02-tel:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
