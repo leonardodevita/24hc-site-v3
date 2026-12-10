@@ -50,11 +50,11 @@ const foot = (hint, label = 'Continue', attr = 'data-care-next') => `<div class=
     </div>`;
 const err = (id, t) => `<p class="care-err" id="${id}" data-msg="${esc(t)}" hidden></p>`;
 const key = k => `<kbd class="care-key" aria-hidden="true">${k}</kbd>`;
-const tile = (name, o, i, wide) => `<label class="care-tile${wide ? ' care-tile--wide' : ''}" data-key="${'abcdef'[i]}">
+const tile = (name, o, i, wide) => `<label class="care-tile${wide ? ' care-tile--wide' : ''}" data-key="${'abcdefgh'[i]}">
             <input class="sr" type="radio" name="${name}" value="${esc(o[0])}">
             <span class="care-tile-ico">${img(o[1], 28)}</span>
             <span class="care-tile-t">${esc(o[0])}</span>
-            ${key('ABCDEF'[i])}<span class="care-tile-ck">${img('care-check.svg', 16.8)}</span>
+            ${key('ABCDEFGH'[i])}<span class="care-tile-ck">${img('care-check.svg', 16.8)}</span>
           </label>`;
 const chip = (type, name, t, icon) => `<label class="care-chip"><input class="sr" type="${type}" name="${name}" value="${esc(t)}">${icon ? img(icon, 20) : ''}<span>${esc(t)}</span><i class="care-chip-ck">${img('care-check-sm.svg', 10.8)}</i></label>`;
 const input = (id, label, attrs, error) => `<div class="care-field">
@@ -267,8 +267,9 @@ const steps = [
     <div class="care-foot care-foot--empty"></div>`),
 ];
 
-const body = `<section class="care" id="care-request" data-node-id="967:5593">
-<div class="care-card" data-care>
+// The flow shell (photo side panel, top bar with progress, the steps). Also used by the Caregiver Application (v3/pages/apply).
+export const shell = (VISUALS, steps, o) => `<section class="care" id="${o.id}" data-node-id="${o.node}">
+<div class="care-card" data-care${o.attr ? ' ' + o.attr : ''}>
   <aside class="care-visual">
     <div class="care-photos" aria-hidden="true">
       ${VISUALS.map(photo).join('\n      ')}
@@ -284,7 +285,7 @@ const body = `<section class="care" id="care-request" data-node-id="967:5593">
     <i class="care-glow" aria-hidden="true"></i>
     <header class="care-head">
       <div class="care-top">
-        <p class="care-stepno" data-care-stepno aria-live="polite"><b>Care Request Form</b><span aria-hidden="true">·</span><span>About 60 seconds</span></p>
+        <p class="care-stepno" data-care-stepno aria-live="polite">${o.stepno}</p>
         <p class="care-help">${img('care-ico-phone.svg', 16)}<span>Questions?</span><a href="${TEL}">${PHONE}</a></p>
       </div>
       <div class="care-prog" role="progressbar" aria-label="Form progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i data-care-bar></i></div>
@@ -296,6 +297,8 @@ const body = `<section class="care" id="care-request" data-node-id="967:5593">
   </div>
 </div>
 </section>`;
+export const kit = { esc, img, head, badge, primary, hintEnter, foot, err, key, tile, chip, input, step, ratings, kicker, TEL, PHONE, LIVE };
+const body = shell(VISUALS, steps, { id: 'care-request', node: '967:5593', stepno: '<b>Care Request Form</b><span aria-hidden="true">·</span><span>About 60 seconds</span>' });
 
 export default {
   route: '/care-request',

@@ -1,4 +1,5 @@
-/* Care Request multistep flow (/care-request). One step visible at a time. Nothing is sent: the last step shows the confirmation. */
+/* Multistep flows: Care Request (/care-request) and, with data-care-app on the card, the Caregiver Application (/caregiver-application).
+   One step visible at a time. Nothing is sent: the last step shows the confirmation. */
 (function () {
   var card = document.querySelector('[data-care]');
   if (!card) return;
@@ -6,12 +7,15 @@
   var $$ = function (s, r) { return Array.prototype.slice.call((r || card).querySelectorAll(s)); };
   var form = $('[data-care-form]'), steps = $$('.care-step'), head = $('.care-head'), bar = $('[data-care-bar]'), prog = $('.care-prog');
   var stepno = $('[data-care-stepno]'), alertBox = $('[data-care-alert]'), photos = $$('.care-photo'), ctxs = $$('.care-ctx');
-  var LAST = steps.length - 1, QUESTIONS = LAST - 1, i = 0, timer = 0, pointer = false;
+  var LAST = steps.length - 1, QUESTIONS = LAST - 1, i = 0, timer = 0, pointer = false, app = card.hasAttribute('data-care-app');
   var RULES = {
     zip: function (v) { return /^\d{5}$/.test(v.trim()); },
     name: function (v) { return v.trim().length >= 2 && /[A-Za-zÀ-ɏ]/.test(v); },
     phone: function (v) { return digits(v).length === 10; },
-    email: function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()); }
+    email: function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()); },
+    years: function (v) { return /^\d{1,2}$/.test(v.trim()); },
+    text: function (v) { return v.trim().length >= 2; },
+    pick: function (v) { return v !== ''; }
   };
   function digits(v) { var d = v.replace(/\D/g, ''); return d.length === 11 && d[0] === '1' ? d.slice(1) : d; }
   function val(name) { var el = form.querySelector('[name="' + name + '"]:checked'); return el ? el.value : ''; }
@@ -29,11 +33,12 @@
     stepno.innerHTML = '<b></b><span aria-hidden="true">·</span><span></span>';
     stepno.firstChild.textContent = label.length > 1 ? label[0] : 'Step ' + i + ' of ' + QUESTIONS;
     stepno.lastChild.textContent = label[label.length - 1];
+    stepno.children[1].hidden = stepno.lastChild.hidden = !stepno.lastChild.textContent;
     alertBox.textContent = '';
-    if (i === LAST - 1) summary();
+    if (i === LAST - 1) (app ? appSummary : summary)();
     if (i === LAST && window.self !== window.top) parent.postMessage({ care: 'done' }, location.origin);
     window.scrollTo(0, 0);
-    var target = (i === 6 || i === 8 ? $('.care-input', s) : i === 7 ? $('.care-textarea', s) : null) || $('.care-h', s);
+    var target = (app ? $('[data-autofocus]', s) : i === 6 || i === 8 ? $('.care-input', s) : i === 7 ? $('.care-textarea', s) : null) || $('.care-h', s);
     target.focus({ preventScroll: true });
   }
 
@@ -61,13 +66,29 @@
     var data = { who: [who, age].filter(Boolean).join(', '), needs: n ? n + (n === 1 ? ' need' : ' needs') : '', start: val('start'), zip: RULES.zip(zip) ? zip : '' };
     Object.keys(data).forEach(function (k) { var el = $('[data-sum="' + k + '"]'); el.hidden = !data[k]; el.lastElementChild.textContent = data[k]; });
   }
+  function appSummary() {
+    var n = $$('[name="conditions"]:checked', form).length, shifts = $$('[name="shift"]:checked', form).map(function (el) { return el.value; }).join(' & ');
+    var city = form.elements.city.value.trim(), st = form.elements.state.value;
+    var data = { position: val('position'), conditions: n ? n + (n === 1 ? ' condition' : ' conditions') : '', shift: shifts, place: [city, st].filter(Boolean).join(', ') };
+    Object.keys(data).forEach(function (k) { var el = $('[data-sum="' + k + '"]'); el.hidden = !data[k]; el.lastElementChild.textContent = data[k]; });
+  }
+  /* Resume upload (application): shows the chosen file, refuses files over 2MB. Nothing is uploaded in the prototype. */
+  function fileNote(input) {
+    var f = input.files && input.files[0], box = input.closest('.care-drop'), msg = $('[data-care-file]', box), errp = document.getElementById(input.getAttribute('aria-describedby'));
+    var big = !!f && f.size > 2 * 1024 * 1024;
+    if (big) input.value = '';
+    setErr(errp, big);
+    box.classList.toggle('is-set', !!f && !big);
+    msg.textContent = f && !big ? f.name : 'Select File to Upload';
+  }
   function count() {
-    var n = $$('[name="needs"]:checked', form).length;
+    var n = $$('[name="' + (app ? 'conditions' : 'needs') + '"]:checked', form).length;
     $('[data-care-count] span').textContent = n + ' selected';
   }
   /* Availability note: shown for Southern California ZIP codes (900xx to 935xx). The city name needs a real lookup; only Pasadena (911xx) is named. */
   function zipNote() {
     var v = form.elements.zip.value.trim(), note = $('[data-care-zipnote]'), p3 = +v.slice(0, 3), ok = RULES.zip(v) && p3 >= 900 && p3 <= 935;
+    if (!note) return;
     if (ok) $('[data-care-zipcity]').textContent = p3 === 911 ? 'Pasadena, CA' : v;
     note.hidden = !ok;
   }
@@ -85,13 +106,15 @@
   form.addEventListener('change', function (e) {
     var t = e.target, set = t.closest('[data-req], [data-req-any]');
     if (set && set.querySelector('input:checked')) setErr(document.getElementById(set.getAttribute('aria-describedby')), false);
-    if (t.name === 'needs') count();
+    if (t.name === 'needs' || t.name === 'conditions') count();
+    if (t.type === 'file') fileNote(t);
     /* single select steps advance on their own after a pointer or shortcut choice (arrow keys only move the selection) */
     if (t.type === 'radio' && pointer && t.closest('.care-step--auto')) { var at = i; clearTimeout(timer); timer = setTimeout(function () { if (i === at) next(); }, 350); }
   });
   form.addEventListener('input', function (e) {
     var t = e.target;
     if (t.name === 'zip') { t.value = t.value.replace(/\D/g, '').slice(0, 5); zipNote(); }
+    if (t.name === 'years') t.value = t.value.replace(/\D/g, '').slice(0, 2);
     if (t.name === 'phone') {
       var d = digits(t.value).slice(0, 10);
       t.value = d.length > 6 ? '(' + d.slice(0, 3) + ') ' + d.slice(3, 6) + '-' + d.slice(6) : d.length > 3 ? '(' + d.slice(0, 3) + ') ' + d.slice(3) : d;
