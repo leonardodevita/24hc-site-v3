@@ -97,3 +97,18 @@ label.care-legend { float: none; display: block; margin-bottom: 0; }
 
 /* Home Final CTA on screens wider than 1440: the photo stays full bleed, the call block and the card keep the width of the menu bar (1280px, centred) */
 @media (min-width: 1024px) { .s18-one { padding-inline: max(0px, calc((100% - 1440px) / 2)); } }
+/* The call block is centred vertically on the form card (both centred in the section) */
+@media (min-width: 1024px) { .s18-call { justify-content: center; padding-top: 48px; padding-bottom: 48px; } }
+/* Centred copy would sit on the client's face with the old crop: the photo is re-framed so she sits between the call block and the card,
+   the call block is kept narrow, and a left scrim keeps the white copy readable. */
+@media (min-width: 1024px) {
+  .s18-one .s18-bg img { left: -14%; top: -8%; width: 116%; height: 116%; }
+  .s18-one .s18-bg i { background: linear-gradient(90deg, rgba(27, 29, 69, .82) 0%, rgba(27, 29, 69, .55) 28%, rgba(27, 29, 69, 0) 52%), linear-gradient(180deg, rgba(27, 29, 69, 0) 55%, rgba(27, 29, 69, .6) 100%); }
+  .s18-call .s18-text { max-width: 340px !important; }
+  .s18-call .s18-assure { flex-direction: column; gap: 6px; }
+}
+/* Wider than 1440: the photo keeps its 1440 size and position relative to the content (so the client stays between the call block and the card)
+   and fades into navy at both sides instead of scaling up with the screen. */
+@media (min-width: 1441px) {
+  .s18-one .s18-bg img { left: calc(50% - 922px); top: -64px; width: 1670px; height: 928px; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 14%, #000 86%, transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 14%, #000 86%, transparent 100%); }
+}
