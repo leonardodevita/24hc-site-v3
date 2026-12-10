@@ -5,7 +5,7 @@
   const triggers = [...header.querySelectorAll('[data-mega]')];
   const burger = header.querySelector('.s02-burger');
   const fine = matchMedia('(hover: hover) and (pointer: fine)');
-  let active = null, timer;
+  let active = null, timer, quiet = false;
   const open = t => {
     clearTimeout(timer);
     if (active === t) return;
@@ -26,12 +26,12 @@
     burger.setAttribute('aria-expanded', 'false'); burger.setAttribute('aria-label', 'Open menu');
     panel.classList.remove('is-open'); scrim.classList.remove('is-open');
     timer = setTimeout(() => { if (!active) panel.hidden = true; }, 200);
-    if (focusBack) t.focus();
+    if (focusBack) { quiet = true; t.focus(); quiet = false; } // the focus that Esc gives back must not reopen the panel
   };
   const later = () => { clearTimeout(timer); timer = setTimeout(() => close(), 160); };
   triggers.forEach(t => {
     t.addEventListener('pointerenter', () => fine.matches && open(t));
-    t.addEventListener('focus', () => open(t));
+    t.addEventListener('focus', () => !quiet && open(t));
     t.addEventListener('click', e => {
       // With a mouse the panel is already open on hover, so a click on an item that has its own page goes there
       if (fine.matches && !t.getAttribute('href').includes('#')) return;

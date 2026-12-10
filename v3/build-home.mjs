@@ -40,7 +40,7 @@ function stubLinks(html) {
 const SECTION = [
   [/^\/services(\/|$)/, '/services'],
   [/^\/(service-areas|locations|alhambra)(\/|$)/, '/service-areas'],
-  [/^\/(resources|blog|faq|long-term-care-insurance|testimonials)(\/|$)/, '/resources'],
+  [/^\/(resources|blog|faq|long-term-care-insurance)(\/|$)/, '/resources'],
   [/^\/(careers|caregiver-application)(\/|$)|\/jobs$/, '/careers'],
 ];
 function markNav(header, route) {

@@ -89,3 +89,35 @@ The service template frame is the layout for all 6 service pages; each page take
 - Not pixel-compared against Figma: the new pages were checked by eye at 1440 and 390, not with `v3/compare.mjs`.
 - Second pass 2026-12-09: Why Us mini form now has its four steps and confirmation (`v3/js/why-mini-form.js`, prototype only, nothing is sent), "Our mission" is a dark break, Care Request last button reads "Continue". Side by side against Figma done by eye for Home, Why Us and Resources; the differences left are the code-side redesigns already in the repo (Why Us mission bubbles, bento "Apart", licence certificate).
 - Photo bands: `.np-photo` is a full-width image section with no copy, one per long page, to break up content. Partial pages use an `NNz-photo.html` file; composed pages call `photo()` from `v3/lib/compose.mjs`; the service template has it after "signs". Not in Figma yet.
+
+## Update 2026-12-10 (Figma sync, branch `figma-sync-2026-12-10`)
+Everything changed in Figma on 12/10 is in the build. Handoff notes read from the frame `952:3794` and applied as written, except where noted below.
+
+New routes (same URLs as the Figma sitemap):
+| Route | Figma | Files |
+|---|---|---|
+| `/los-angeles/jobs` | `1099:2911` Jobs page template | `v3/pages/jobs-la/page.mjs`, `v3/css/zzzz-jobs.css` |
+| `/caregiver-application` | `1100:2970` multistep, 7 steps | `v3/pages/apply/page.mjs` on the Care Request shell (`shell` and `kit` exported by `v3/pages/care/page.mjs`), logic in `v3/js/care-form.js` (`data-care-app`) |
+| `/alhambra` | `1129:3735` City page template | `v3/pages/alhambra/page.mjs`, composed from the Pasadena partials |
+| `/testimonials` | `1136:3730` | `v3/pages/testimonials/page.mjs`, `v3/css/zzzz-tst.css`, filter and "Read more" in `v3/js/d10.js` |
+None of the four is in the menu. Alhambra is linked from the Pasadena directory, the application from the Jobs page. Jobs and Testimonials have no inbound link yet (menu placement to confirm).
+
+Site-wide:
+- **"Who needs care?" card** (`966:5693`, `1122:3388`): one component, `v3/lib/who.mjs` + `v3/js/who.js` + `v3/css/zzzz-who.css`. In partials it is the tag `<who-card></who-card>`, replaced at build time. It is the service hero card (with photo) and the right card of every Final CTA (Home, Hub, 6 services, Why Us, Location, City, Blog, Article, Resources, FAQs, LTC, Service Areas, About, Our Caregivers, Testimonials). Tap a tile: selected for 250ms, then the Care Request dialog opens on Step 2 of 8 with the answer as a chip; cards share the answer and keep it for the session; closing the dialog keeps the answers and the step. Without JS the tiles are links to `/care-request?who=<key>`. `dataLayer` gets `step_complete` (step 1, `source` = page slug, plus `:final-cta`).
+  Removed: the service "Request a call back" form (`svc-form.js`), the Why Us 4-step mini form (`why-mini-form.js`), the Location name/phone/ZIP form. Resources keeps its two-card block from `v3/pages/_parts/two-paths.html`.
+- **Care Request dialog**: 1152x720 on desktop, overlay `#14153A` at 60%, fade + 12px rise 250ms, full screen under 1024px, page behind is `inert`.
+- **Home Final CTA** (`945:4533`): one full-width photo with the Figma crop, call block bottom left, card right. Under 1024px the photo sits on top and the call block goes BELOW it on navy (the note says over the photo; over it, the copy covered the client's face at tablet and mobile widths).
+- **Navigation states** (`v3/css/zzzz-nav-states.css`): hover peach, open indigo, current page and current section with orange underline; panel links hover soft peach, current lavender with orange bar. `aria-current` and `.is-section` are set at build time (`markNav` in `v3/build-home.mjs`). Link icons are CSS masks (`.s02-ic`) so they can take the orange. The service-row arrow stays hidden (removed earlier at Leo's request), although the Figma hover state draws it.
+- **Breadcrumbs** on every page; shared `.np-crumb` for the dark heroes (Services Hub, Resources, FAQs, LTC, Service Areas).
+- **Maps level with their lists** (Home, Hub, Service Areas, Resources, About): the row stretches and the map artboard is scaled to the card height with `zoom: tan(atan2(100cqh, 848px))` (container query units). The legend scales with the artwork instead of staying at 20px.
+- **Insurer grids**: soft hover on Home, Hub, LTC and the service pages. **Decor circles**: `.deco-dot` / `.deco-ring` drift, running only while their `[data-deco]` parent is on screen.
+- **Location template**: section 14 is now the A to Z cities directory (`14-cities.html`), 15b "Join Our Team" (`14z-join.html`), Final CTA with the uniform card. "Our Pasadena Positions" is a stub (`data-tbd`): only the Los Angeles jobs page exists.
+- Fixed on the way: Esc on the mega menu closed and reopened it (focus returned to the trigger).
+
+Not done, on purpose:
+- Careers keeps "Start Application" scrolling to its own form (`#apply`); only the Jobs page links to `/caregiver-application`.
+- Service Areas Hub cards do not show the "Cities served: [short list]" placeholder line of the frame.
+- Home Service Areas keeps its white cards on navy; the Figma frame uses the translucent cards of the Hub.
+- Placeholder copy in `[brackets]` is as in Figma. City page copy is inherited from Pasadena with the name swapped (check "Kaiser Permanente Alhambra"). Testimonials photos and the video card are placeholders.
+
+Checks run on this branch: 24 routes at 320, 390, 768, 1024, 1440 and 1920 with no horizontal scroll, no broken image and no JS error; no broken internal link or asset; interaction tests for the card + dialog, the application flow (1440, 820, 390), testimonials filter and expand, directory and nav states. Compared by eye against the Figma frames at 1440; not run through `v3/compare.mjs`.
