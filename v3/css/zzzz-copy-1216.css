@@ -29,13 +29,20 @@
 .s15-a p + p, .s15-a p + ul, .s15-a ul + p, .svc13-a p + p, .svc13-a p + ul, .svc13-a ul + p, .car10-a p + p, .car10-a p + ul { margin-top: 10px; }
 .s15-a ul, .svc13-a ul, .car10-a ul { padding-left: 20px; list-style: disc; }
 .s15-a a, .svc13-a a, .car10-a a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
-/* About mega menu: four cards with a one-line description fill the panel next to the feature card (no empty area) */
+/* About mega menu: one image tile per page (photo on top, title and one line below), filling the panel next to the feature card */
 @media (min-width: 1024px) {
-  .s02-about { flex: 1 1 auto; grid-auto-rows: 1fr; gap: 12px; align-content: stretch; }
+  .s02-about { flex: 1 1 auto; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; align-content: stretch; }
   .s02-about > li { display: flex; }
-  .s02-about .s02-acard { flex: 1; display: flex; align-items: flex-start; gap: 14px; height: auto; padding: 18px 20px; border: 1px solid #ede7de; border-radius: 16px; white-space: normal; }
-  .s02-about .s02-acard .s02-ic { flex: none; margin-top: 2px; }
-  .s02-acard-tx { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
-  .s02-acard-t { font: 600 17px/24px var(--sans); }
-  .s02-acard-d { font: 400 14px/21px var(--sans); color: #4a4c68; }
+  .s02-acard { flex: 1; display: flex; flex-direction: column; overflow: hidden; border: 1px solid #ede7de; border-radius: 16px; background: #fff; color: #1b1d45; transition: border-color .2s ease-out, box-shadow .2s ease-out, transform .2s ease-out; }
+  .s02-acard-ph { display: block; flex: 1 1 auto; min-height: 132px; overflow: hidden; }
+  .s02-acard-ph img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .25s ease-out; }
+  .s02-acard-tx { display: flex; flex-direction: column; gap: 2px; padding: 14px 16px 16px; }
+  .s02-acard-t { font: 600 16px/24px var(--sans); transition: color .2s ease-out; }
+  .s02-acard-d { font: 400 13px/19px var(--sans); color: #4a4c68; }
+  .s02-acard:hover, .s02-acard:focus-visible { border-color: var(--accent); box-shadow: 0 10px 24px rgba(27, 29, 69, .1); transform: translateY(-2px); }
+  .s02-acard:hover .s02-acard-t, .s02-acard:focus-visible .s02-acard-t { color: #e07f00; }
+  .s02-acard:hover .s02-acard-ph img { transform: scale(1.04); }
 }
+@media (prefers-reduced-motion: reduce) { .s02-acard, .s02-acard-ph img { transition: none; } .s02-acard:hover { transform: none; } }
+/* Services mega menu: each description stays on one line on desktop */
+@media (min-width: 1024px) { .v3 .s02-svc-copy, .v3 .s02-svc-d { white-space: nowrap; } .v3 .s02-svc-copy { min-width: 0; } }

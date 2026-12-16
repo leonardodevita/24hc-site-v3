@@ -408,13 +408,13 @@ export default function renderService(d) {
       <p class="svc16-lead">You don’t have to do this alone. Our Care Team is a phone call or a click away.</p>
     </header>
     <div class="svc16-paths">
-      <div class="svc16-path svc16-path--call" data-node-id="966:6355">
-        <div class="svc16-bg" aria-hidden="true"><img src="/v3/18-path-call.webp" alt="" loading="lazy"></div>
-        <span class="svc16-ico" aria-hidden="true"><img src="/v3/svc-cta-phone.svg" alt="" width="28" height="28"></span>
-        <h3 class="svc16-title serif">Call Our Office</h3>
-        <p class="svc16-text">Talk to our Care Manager, Monday through Friday, 9am to 5pm.</p>
-        <a class="svc16-phone serif" href="${TEL}">${PHONE}</a>
-        ${btnPrimary('Call Now', TEL)}
+      <div class="svc16-path svc16-path--call d16-call" data-node-id="966:6355">
+        <img class="d16-call-photo" src="/v3/d16-care-manager.webp" alt="A Care Manager on the phone at his desk" width="588" height="308" loading="lazy" decoding="async">
+        <div class="d16-call-body">
+          <h3 class="svc16-title serif">Call Our Office</h3>
+          <p class="svc16-text">Talk to our Care Manager, Monday through Friday, 9am to 5pm.</p>
+          <div class="d16-call-row"><a class="svc16-phone serif" href="${TEL}">${PHONE}</a>${btnPrimary('Call Now', TEL)}</div>
+        </div>
       </div>
       ${whoCard()}
     </div>

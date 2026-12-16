@@ -150,4 +150,14 @@ Checks run on this branch: 24 routes at 320, 390, 768, 1024, 1440 and 1920 with 
 - Service Areas: cards carry address and communities served; the map keeps its size and is sticky on desktop.
 - Pasadena: the six sections of the Figma frame that the location doc does not have are back in the page (credibility, Why, steps, spotlight, office, blog), in the Figma order. Stats + video band is dark again.
 - Still placeholder because the docs have no copy: caregiver spotlight (name, year, specialty, language), fifth team member in the Home caption, Alhambra intro, two lines of the Testimonials page.
-- Layout of LTC, About Us and Our Caregivers still follows the Dec 9 build, not the Figma redesigns of Dec 16.
+- (Superseded: the Dec 16 redesigns are implemented, see the next note.)
+
+## Update 2026-12-16 (late) · Figma redesigns of Dec 16 implemented
+
+- New: `v3/lib/d16.mjs` (section builders) and `v3/css/zzzz-d16.css`. Icons `assets/v3/bi-*.svg` are the brand icon set exported from Figma (962:3767); photos `assets/v3/d16-*.webp` are exported from the frames (Magnific placeholders, 1x to 1.5x).
+- Long-Term Care Insurance (1015:2977): hero with photo and chips, ADL panel, four-step timeline with the paperwork card, detail photo behind the insurers card. The photo band between sections is gone, as in Figma.
+- About Us (1016:2708): Our story with the title above the video, dark stats bar, values list with brand icons, team with one card per member, three credential cards. Team bios are placeholders in Figma and are left out here.
+- Our Caregivers (1017:2829): Reliable 2x2 grid with photo, Training with the stats panel and topic cards.
+- Call card with the Care Manager photo on every Final CTA except Home (class `d16-call`): hub/11, service template, Why Us, blog, article, Pasadena, Alhambra.
+- Pasadena (965:4149): Why section is four cards with brand icons; Local Resources uses photo cards.
+- Nav: About opens four image tiles; Services descriptions stay on one line on desktop.
