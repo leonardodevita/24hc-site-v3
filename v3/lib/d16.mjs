@@ -75,7 +75,7 @@ export const team = o => `<section class="d16-team dk" id="team"><div class="fra
 // 08 · Licensed and accredited (1016:2964): split header, three credential cards.
 export const licensed = o => `<section class="d16-lic" id="licensed"><div class="frame d16-lic-in">
   <header class="d16-lic-head"><div>${eyebrow(o.eyebrow)}<h2 class="serif np-h2">${esc(o.h2)}</h2></div><div class="d16-lic-side"><p class="np-lead">${esc(o.lead)}</p>${btn('Request Care')}</div></header>
-  <ul class="d16-lic-grid">${o.cards.map(([k, over, t, badge, cap], i) => `<li class="d16-cred${i ? '' : ' d16-cred--main'}">${tile(k, 'd16-tile--white d16-tile--lg', 34)}<p class="d16-over">${esc(over)}</p><h3 class="serif">${esc(t)}</h3><p class="d16-cred-badge">${esc(badge)}</p><p class="d16-cred-cap">${esc(cap)}</p></li>`).join('')}</ul>
+  <ul class="d16-lic-grid">${o.cards.map(([k, over, t, badge, cap], i) => `<li class="d16-cred">${tile(k, 'd16-tile--white d16-tile--lg', 34)}<p class="d16-over">${esc(over)}</p><h3 class="serif">${esc(t)}</h3><p class="d16-cred-badge">${esc(badge)}</p><p class="d16-cred-cap">${esc(cap)}</p></li>`).join('')}</ul>
 </div></section>`;
 
 // ---------- Our Caregivers ----------

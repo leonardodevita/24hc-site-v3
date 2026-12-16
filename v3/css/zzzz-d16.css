@@ -157,11 +157,17 @@
 .d16-cred .d16-over { color: #4a4c68; font-weight: 600; }
 .d16-cred-badge { margin-top: 6px; padding: 12px 22px; border-radius: 999px; background: #e7e7f3; font: 700 16px/22px var(--sans); color: #26285e; }
 .d16-cred-cap { margin-top: 8px; font: 400 14px/22px var(--sans); color: #4a4c68; }
-.d16-cred--main { background: var(--primary); border-color: var(--primary); }
-.v3 .d16-cred--main h3, .d16-cred--main .d16-over { color: #fff; }
-.d16-cred--main .d16-cred-badge { background: #fff; }
-.d16-cred--main .d16-cred-cap { color: rgba(255, 255, 255, .82); }
-.d16-cred--main .d16-tile { border: 0; }
+/* All three cards are white at rest; a card turns indigo while it is hovered (Leo, 2026-12-16). */
+.d16-cred { transition: background-color .2s ease-out, border-color .2s ease-out, box-shadow .2s ease-out, transform .2s ease-out; }
+.d16-cred h3, .d16-cred .d16-over, .d16-cred-cap, .d16-cred-badge { transition: color .2s ease-out, background-color .2s ease-out; }
+@media (hover: hover) {
+  .d16-cred:hover { background: var(--primary); border-color: var(--primary); box-shadow: 0 16px 32px rgba(27, 29, 69, .18); transform: translateY(-2px); }
+  .v3 .d16-cred:hover h3, .d16-cred:hover .d16-over { color: #fff; }
+  .d16-cred:hover .d16-cred-badge { background: #fff; }
+  .d16-cred:hover .d16-cred-cap { color: rgba(255, 255, 255, .82); }
+  .d16-cred:hover .d16-tile { border-color: #fff; }
+}
+@media (prefers-reduced-motion: reduce) { .d16-cred, .d16-cred * { transition: none; } .d16-cred:hover { transform: none; } }
 
 /* ---------- Our Caregivers · reliable ---------- */
 .d16-rel { background: var(--cream); overflow: clip; }
