@@ -3,6 +3,9 @@
 // their Figma frames are built from the same sections as Home, Hub, Why Us and Careers.
 import fs from 'node:fs';
 import { parse } from 'node-html-parser';
+import { REVIEWS } from './reviews.mjs';
+import { FAQS } from './faqs.mjs';
+export { REVIEWS };
 
 export const esc = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const read = f => fs.readFileSync(new URL('../pages/' + f, import.meta.url), 'utf8');
@@ -83,7 +86,7 @@ export const faq = o => sec('hub/08-faq.html', $ => {
   const k = 'npf' + (++faqN);
   $.id(o.id || 'faq').text('.hub08-eyebrow', o.eyebrow || 'Frequently asked questions').text('.hub08-left h2', o.h2);
   if (o.sub) $.text('.hub08-sub', o.sub); else if (o.sub === false) $.remove('.hub08-sub');
-  if (o.help === false) $.remove('.hub08-help');
+  if (o.help === false) $.remove('.hub08-help'); else if (typeof o.help === 'string') $.text('.hub08-help-p', o.help);
   $.count('.hub08-item', o.qs.length);
   const acc = $.one('.hub08-acc'); acc.removeAttribute('data-s15-accordion'); acc.setAttribute('data-np-acc', '');
   $.all('.hub08-item').forEach((it, i) => {
@@ -92,22 +95,29 @@ export const faq = o => sec('hub/08-faq.html', $ => {
     b.setAttribute('id', `${k}-q${i}`); b.setAttribute('aria-controls', `${k}-a${i}`); b.setAttribute('aria-expanded', String(open));
     p.setAttribute('id', `${k}-a${i}`); p.setAttribute('aria-labelledby', `${k}-q${i}`);
     it.querySelector('.hub08-qt').set_content(esc(o.qs[i][0]));
-    it.querySelector('.hub08-a').set_content(`<p>${esc(o.qs[i][1] || '[Placeholder] Answer pending from the 24HC FAQ List (core) document.')}</p>`);
+    const a = o.qs[i][1]; it.querySelector('.hub08-a').set_content(a && a.startsWith('<') ? a : `<p>${esc(a || '[Placeholder] Answer pending from the 24HC FAQ List (core) document.')}</p>`);
   });
   if (o.dark) $.cls('dk');
   if (o.cls) $.cls(o.cls);
 });
-export const faqRefs = nums => nums.map(n => [`FAQ ${n} · [Question from the 24HC FAQ List]`]);
+// Questions and answers by number, from the 24HC FAQ List (core) doc.
+export const faqRefs = nums => nums.map(n => FAQS[n] || [`FAQ ${n} · [Question from the 24HC FAQ List]`]);
 
-export const testimonials = o => sec('hub/07-testimonials.html', $ => { $.text('.hub07-eyebrow', o.eyebrow || 'Client testimonials').text('.hub07-head h2', o.h2); if (o.sub) $.text('.hub07-sub', o.sub); });
+export const testimonials = o => sec('hub/07-testimonials.html', $ => { $.text('.hub07-eyebrow', o.eyebrow || 'Client testimonials').text('.hub07-head h2', o.h2); if (o.sub) $.text('.hub07-sub', o.sub);
+  if (o.items) $.all('.hub07-card').forEach((c, i) => { const t = o.items[i]; if (!t) return; c.querySelector('blockquote').set_content(esc(t.text)); c.querySelector('.hub07-avatar').set_content(esc(t.name[0])); c.querySelector('.hub07-name').set_content(`<b>${esc(t.name)}</b><span>${esc(t.from)}</span>`); });
+  if (o.href) $.hrefs('.hub07-foot .btn', o.href);
+});
 
-export const finalCta = (o = {}) => sec('hub/11-final-cta.html', $ => { $.cls('np-wide'); if (o.h2) $.text('.hub11-head h2', o.h2); if (o.sub) $.text('.hub11-sub', o.sub); });
+export const finalCta = (o = {}) => sec('hub/11-final-cta.html', $ => { $.cls('np-wide'); if (o.h2) $.text('.hub11-head h2', o.h2); if (o.sub) $.text('.hub11-sub', o.sub); if (o.title) $.text('.hub11-title', o.title);
+  // The copy doc says "a service agreement" on the newer pages and "the service agreement" on Home, Services and the service pages.
+  if (o.agreement) { const n = $.one('.hub11-note'); n.set_content(n.innerHTML.replace('sign the service agreement', `sign ${o.agreement} service agreement`)); } });
 
 // Service areas: list of the 16 areas + California map (dark).
 export const areas = o => sec('hub/10-areas.html', $ => {
   $.text('.hub10-eyebrow', o.eyebrow).text('.hub10-head h2', o.h2).text('.hub10-sub', o.sub);
   if (o.count) $.text('.hub10-count', o.count);
-  if (o.view) $.all('.hub10-area').forEach(a => { const city = a.querySelector('.hub10-city').text.trim(); a.querySelector('.hub10-view').set_content(esc(o.view(city))); });
+  if (o.view) $.all('.hub10-area').forEach(a => { const city = a.querySelector('.hub10-city').text.trim(); a.querySelector('.hub10-view').set_content(esc(o.view(city))); if (o.meta) a.querySelector('.hub10-city').insertAdjacentHTML('afterend', o.meta(city)); });
+  if (o.note) $.after('.hub10-offices', `<p class="np-areas-note">${o.note}</p>`);
   if (o.first) { const li = $.one('.hub10-offices li'); li.insertAdjacentHTML('beforebegin', li.toString()); const a = $.one('.hub10-area'); a.setAttribute('href', o.first.href); a.setAttribute('target', '_blank'); a.setAttribute('rel', 'noopener'); a.querySelector('.hub10-city').set_content(esc(o.first.t)); a.querySelector('.hub10-view').set_content(esc(o.first.d)); const second = $.one('.hub10-area', 1); second.setAttribute('class', second.getAttribute('class').replace(/\s*hub10-area--on/, '')); }
   if (o.noButton) $.remove('.frame > .btn, .hub10-in > .btn'); else $.hrefs('.btn--inverse', '/service-areas');
   if (o.light) $.cls('np-areas-lt');

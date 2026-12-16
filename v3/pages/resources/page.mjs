@@ -2,8 +2,8 @@ import { sec, darkHero, faq, faqRefs, finalCta, areas, cards, card, head, ico, b
 const ext = u => 'https://' + u;
 export default {
   route: '/resources',
-  title: 'Senior Care Resources for California Families | 24 Hour Caregivers',
-  desc: 'Free programs, helplines and guides for families caring for an aging loved one at home.',
+  title: 'Senior Care Resources for Families | 24 Hour Caregivers',
+  desc: 'Free programs, helplines, and guides for California families caring for an aging loved one at home, from home care basics to local support services.',
   body: () => [
     darkHero({ crumbs: [['Home', '/'], ['Resources']], eyebrow: 'Resources for families', h1: 'Senior Care Resources for California Families', sub: 'Free programs, helplines and guides for families caring for an aging loved one at home. The state of California or national nonprofits run most of these services.', btn: 'Request Care', micro: 'Free consultation. No obligation.' }),
     // 03 · Statewide support: two cards + featured hotline
@@ -14,18 +14,18 @@ export default {
     ].map(card).join('')}</ul>
 <div class="np-feature"><h3 class="serif">California Aging &amp; Adult Information Line</h3><p>Connects you to your local Area Agency on Aging for meals, transportation, respite care and family caregiver support.</p>${btnPhone('(800) 510-2020', 'tel:+18005102020')}${link('aging.ca.gov', ext('aging.ca.gov'))}</div></div></div></section>`,
     // 04 · Local help: map + directory by service area
-    areas({ id: 'local-help', eyebrow: 'Local help', h2: 'Aging Services by Service Area', sub: 'Each county has its own Area Agency on Aging. Find the agency that serves your loved one’s home.', count: 'Area Agencies on Aging by Service Area', noButton: true,
-      view: city => city === 'Los Angeles' ? 'Los Angeles Department of Aging · aging.lacity.org →' : '[Area Agency on Aging] →',
-      first: { t: 'Eldercare Locator', d: 'Free national directory · (800) 677-1116 · eldercare.acl.gov →', href: ext('eldercare.acl.gov') } }),
+    areas({ id: 'local-help', eyebrow: 'Local help', h2: 'Eldercare Services by Service Area', sub: 'Each county has its own resources for aging populations. Select the service area near you to view our list of resources in your area.', count: 'Resources by Service Area', noButton: true,
+      view: () => 'Explore this area →',
+      first: { t: 'Eldercare Locator', d: 'A free national directory of local services for older adults and their families. (800) 677-1116 · eldercare.acl.gov →', href: ext('eldercare.acl.gov') } }),
     // 05 · Paying for care: image + list
     photo('hero-laugh.webp', 'A client and her Caregiver laughing together on the sofa', '50% 30%'),
     sec('careers/06-role.html', $ => {
-      $.id('paying').text('.why00-eyebrow', 'Paying for care').text('h2', 'Medicare, Insurance and Other Benefits')
-        .text('.why00-lead', 'Medicare may cover part-time home health care, when ordered by a doctor. It does not pay for nonmedical home care. Long-term care insurance and veterans benefits may help cover nonmedical home care. 24 Hour Caregivers works with most long-term care insurance providers. Call us to find out if you’re eligible for home care benefits with your policy.')
+      $.id('paying').text('.why00-eyebrow', 'Paying for care').text('h2', 'Financial Resources for Home Care')
+        .text('.why00-lead', 'Long-term care insurance may help cover nonmedical home care. 24 Hour Caregivers works with most long-term care insurance providers. Call us to find out if you’re eligible for home care benefits with your policy.').after('.why00-lead', '<p class="why00-lead np-lead2">Medicare may cover part-time home health care, when ordered by a doctor. It does not pay for nonmedical home care.</p>')
         .count('.car06-list > li', 3);
       const rows = [['Medicare', 'Check what Medicare covers at home, and get help with billing questions.', '<a class="np-link" href="tel:+18006334227">1-800-MEDICARE (1-800-633-4227)</a> · ' + link('medicare.gov', ext('medicare.gov'))],
         ['Social Security Administration', 'Apply for retirement, disability and Supplemental Security Income benefits.', link('ssa.gov', ext('ssa.gov'))],
-        ['U.S. Department of Veterans Affairs', 'Veterans and surviving spouses may qualify for benefits that help pay for care at home.', link('va.gov', ext('va.gov'))]];
+        ['U.S. Department of Veterans Affairs', 'Veterans and surviving spouses may qualify for benefits that help pay for care at home.', link('va.gov/pension/aid-attendance-housebound', ext('www.va.gov/pension/aid-attendance-housebound'))]];
       $.all('.car06-list > li').forEach((li, i) => { li.querySelector('h3').set_content(esc(rows[i][0])); li.querySelector('p').set_content(esc(rows[i][1]) + `<span class="np-rowlinks">${rows[i][2]}</span>`); });
       $.after('.car06-list', `<div class="np-after">${btn('Explore Long-Term Care Insurance', '/long-term-care-insurance')}</div>`).cls('np-role');
     }),
@@ -43,11 +43,10 @@ export default {
     sec('hub/08-faq.html', $ => {
       $.id('rights').cls('np-static').text('.hub08-eyebrow', 'Rights and safety').text('.hub08-left h2', 'Checking a Caregiver and Reporting Concerns')
         .text('.hub08-sub', 'California licenses home care organizations and keeps a public registry of background-checked Home Care Aides. Every 24 Hour Caregivers Caregiver is background-checked and listed on California’s Home Care Aide Registry.')
-        .text('.hub08-help-h', 'Home Care Services Bureau').text('.hub08-help-p', 'Licenses home care organizations in California and takes complaints.').text('.hub08-help .btn', '(877) 424-5778').hrefs('.hub08-help .btn', 'tel:+18774245778').count('.hub08-item', 3);
+        .text('.hub08-help-h', 'Home Care Services Bureau').text('.hub08-help-p', 'Licenses home care organizations in California and takes complaints.').text('.hub08-help .btn', '(877) 424-5778').hrefs('.hub08-help .btn', 'tel:+18774245778').count('.hub08-item', 1);
       $.one('.hub08-acc').removeAttribute('data-s15-accordion');
-      const rows = [['California Home Care Aide Registry', 'Search by name and ID number to confirm that a Home Care Aide is registered with the state.', link('ccld.dss.ca.gov/hcsregistry', ext('www.ccld.dss.ca.gov/hcsregistry'))],
-        ['Health Care Rights', '[Verify: 1 sentence describing healthcarerights.org, or remove this card.]', link('healthcarerights.org', ext('healthcarerights.org'))],
-        ['[Adult Protective Services · Service Area]', 'Placeholder: county Adult Protective Services hotline for each Service Area.', '']];
+      const rows = [['California Home Care Aide Registry', 'Search by name and ID number to confirm that a Home Care Aide is registered with the state.', link('ccld.dss.ca.gov/hcsregistry', ext('www.ccld.dss.ca.gov/hcsregistry'))]
+        ];
       $.all('.hub08-item').forEach((it, i) => { it.setAttribute('class', it.getAttribute('class').replace(/\s*is-open/, '') + ' is-open'); it.querySelector('.hub08-q').set_content(`<span class="hub08-qt">${esc(rows[i][0])}</span>`); const p = it.querySelector('.hub08-panel'); p.removeAttribute('id'); p.removeAttribute('aria-labelledby'); it.querySelector('.hub08-a').set_content(`<p>${esc(rows[i][1])}</p>${rows[i][2] ? `<p>${rows[i][2]}</p>` : ''}`); });
     }),
     // 08 · Blog (dark)
@@ -58,6 +57,6 @@ export default {
       $.all('.hub09-card').forEach((c, i) => { c.querySelector('.hub09-card-tag').set_content(esc(a[i][0])); c.querySelector('h3').set_content(esc(a[i][1])); c.querySelector('.hub09-card-text').set_content(esc(a[i][2])); c.querySelector('time').set_content(a[i][3]); });
     }),
     faq({ h2: 'Common Questions From Families', qs: faqRefs(['5.5', '6.3']) }),
-    finalCta({ h2: 'Still Have Questions? Our Care Team Can Help.', sub: 'Our experienced Care Team will help you sort through your options and plan the next step.' }),
+    finalCta({ agreement: 'a', h2: 'Still Have Questions? Our Care Team Can Help.', sub: 'Our experienced Care Team will help you sort through your options and plan the next step.' }),
   ].join('\n'),
 };

@@ -135,6 +135,19 @@ Checks run on this branch: 24 routes at 320, 390, 768, 1024, 1440 and 1920 with 
 
 - Source: Google Doc "FINAL_24HC Location Pages", Pasadena tab (her email "Content update", Dec 14). `v3/pages/pasadena/page.mjs` now has a `body` that composes the partials in the doc's order with the doc's copy; the partial files are unchanged because `/alhambra` composes from them.
 - Order: hero, Home Care for Older Adults (17.4% stat), stats + video, services (6, doc order), Local Resources (new partial `08z-local-resources.html`, CSS `zzzz-loc-res.css`), reviews (3 real ones), FAQs (9 with answers), Become an In-Home Caregiver (Apply Now -> /caregiver-application), satellite cities (12), final CTA.
-- Left out because the doc does not have them: credibility bar, Why families choose us, steps, caregiver spotlight, office, blog.
+- (Superseded the same day: those six sections are back, see the copy sync note below.)
 - Deviations: stats + video band is light on this page (two dark sections in a row otherwise); the three benefit cards stay next to "Become an In-Home Caregiver" though the doc has no copy for them; only Alhambra has its own page, the other 11 satellite links are stubs.
 - Not in Figma: the Local Resources section and the new order.
+
+## Update 2026-12-16 · Copy sync with the copy doc of 12/14 (McKenzie's "small copy changes")
+
+- `reference/core-website-copy.md` is now the 12/14/2026 export of the Google Doc. The FAQ answers come from "24HC FAQ List (core)" (update 12/03/2026).
+- New data modules, generated from the docs: `v3/lib/reviews.mjs` (testimonials per page), `v3/lib/faqs.mjs` (questions and answers by number), `v3/lib/areas.mjs` (Service Area addresses and communities).
+- Testimonials: every page now shows the three reviews the doc lists for it (Home, Services, the six service pages, Why Us, LTC, About, Our Caregivers, Service Areas).
+- FAQs: Home, Services, the six service pages, Careers and the new pages use the numbered sets of the doc with real answers. The FAQ page has all sections.
+- LTC, About Us, Our Caregivers, Service Areas and Resources: placeholder copy replaced with the doc copy (titles, meta, body, lists). Resources drops the two cards the doc no longer has (healthcarerights.org, Adult Protective Services).
+- Microcopy: "a service agreement" on LTC, About, Our Caregivers, Service Areas and Resources; "the service agreement" on Home, Services and the service pages (as the doc has it). `finalCta({ agreement: 'a' })`.
+- Service Areas: cards carry address and communities served; the map keeps its size and is sticky on desktop.
+- Pasadena: the six sections of the Figma frame that the location doc does not have are back in the page (credibility, Why, steps, spotlight, office, blog), in the Figma order. Stats + video band is dark again.
+- Still placeholder because the docs have no copy: caregiver spotlight (name, year, specialty, language), fifth team member in the Home caption, Alhambra intro, two lines of the Testimonials page.
+- Layout of LTC, About Us and Our Caregivers still follows the Dec 9 build, not the Figma redesigns of Dec 16.

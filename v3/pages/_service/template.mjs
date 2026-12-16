@@ -4,6 +4,17 @@
 // Optional "w" values in the data are the text box widths of the Figma frame (they fix the line breaks of that page).
 
 import { whoCard } from '../../lib/who.mjs';
+import { REVIEWS } from '../../lib/reviews.mjs';
+import { FAQS } from '../../lib/faqs.mjs';
+// FAQ numbers per service page, from the copy doc ([FAQ Accordion] line of each page). Questions and answers: 24HC FAQ List (core).
+const FAQ_NUMS = {
+  '/services/24-hour-home-care': ['1.1', '1.2', '1.5', '2.5', '2.6', '2.7', '2.9', '3.4', '4.4', '5.2', '5.3', '7.3'],
+  '/services/home-care-and-companionship': ['1.1', '1.2', '2.1', '2.3', '2.9', '3.1', '3.2', '3.3', '3.5', '4.4', '5.3'],
+  '/services/dementia-and-alzheimers-care': ['1.1', '1.2', '2.6', '2.9', '4.4', '4.6', '5.3', '7.1', '7.2', '7.3'],
+  '/services/post-hospital-care': ['1.1', '1.2', '2.2', '2.9', '2.12', '3.2', '3.3', '3.5', '4.4', '5.3', '7.4', '7.5'],
+  '/services/respite-care': ['1.1', '1.2', '2.7', '2.8', '2.9', '2.10', '4.4', '5.3', '7.6', '7.7', '7.8'],
+  '/services/hospice-care': ['1.1', '1.2', '2.7', '2.9', '4.4', '5.3', '5.7', '7.9', '7.10'],
+};
 
 const esc = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const w = n => (n ? ` style="width:${n}px"` : '');
@@ -290,15 +301,15 @@ export default function renderService(d) {
     </header>
     <div class="svc11-wall">
       <div class="svc11-col">
-        ${quote(TESTIMONIALS[0])}
+        ${quote({ ...(REVIEWS[d.route] || TESTIMONIALS)[0], w: 320 })}
         ${photo('12-photo-together.webp', 'A Caregiver and a client sitting together by the pool, arms around each other')}
       </div>
       <div class="svc11-col svc11-col--low">
         ${photo('12-photo-companionship.webp', 'A Caregiver folding laundry in a client’s living room')}
-        ${quote(TESTIMONIALS[1])}
+        ${quote({ ...(REVIEWS[d.route] || TESTIMONIALS)[1], w: 310 })}
       </div>
       <div class="svc11-col">
-        ${quote(TESTIMONIALS[2])}
+        ${quote({ ...(REVIEWS[d.route] || TESTIMONIALS)[2], w: 276 })}
         ${photo('12-photo-reading.webp', 'A Caregiver reading the mail aloud on a patio')}
       </div>
     </div>
@@ -340,9 +351,9 @@ export default function renderService(d) {
       </div>
     </div>
     <div class="svc13-acc" data-s15-accordion>
-      ${faq.questions.map((q, i) => `<div class="svc13-item s15-item${i ? '' : ' is-open'}">
+      ${(FAQ_NUMS[d.route] ? FAQ_NUMS[d.route].map(n => FAQS[n]) : faq.questions.map(q => [q, ''])).map(([q, ans], i) => `<div class="svc13-item s15-item${i ? '' : ' is-open'}">
         <h3 class="svc13-q"><button class="svc13-btn s15-btn" type="button" id="svc-q${i + 1}" aria-expanded="${i ? 'false' : 'true'}" aria-controls="svc-a${i + 1}"><span class="svc13-qt">${esc(q)}</span><span class="svc13-toggle" aria-hidden="true"><img class="svc13-plus" src="/v3/svc-faq-plus.svg" alt="" width="16" height="16"><img class="svc13-minus" src="/v3/svc-faq-minus.svg" alt="" width="16" height="16"></span></button></h3>
-        <div class="svc13-panel" id="svc-a${i + 1}" role="region" aria-labelledby="svc-q${i + 1}"><div class="svc13-panel-in"><div class="svc13-a"><!-- CONTENT GAP: the copy document has no answers yet; this is the placeholder text of the Figma frame --><p data-pending>[Placeholder] Answer pending from the core FAQ set.</p></div></div></div>
+        <div class="svc13-panel" id="svc-a${i + 1}" role="region" aria-labelledby="svc-q${i + 1}"><div class="svc13-panel-in"><div class="svc13-a">${ans || '<p data-pending>[Placeholder] Answer pending from the core FAQ set.</p>'}</div></div></div>
       </div>`).join('\n      ')}
     </div>
   </div>

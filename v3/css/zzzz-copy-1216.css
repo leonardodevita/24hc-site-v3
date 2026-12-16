@@ -1,0 +1,31 @@
+/* Copy sync with the copy doc of 2026-12-14: small additions for the new body copy */
+.np-body2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 48px; margin-top: 40px; padding-top: 32px; border-top: 1px solid rgba(255, 255, 255, .16); }
+.np-body2 p { font: 400 17px/28px var(--sans); color: rgba(255, 255, 255, .82); }
+.np-body1 { margin: 20px 0 28px; font: 400 16px/26px var(--sans); color: #4a4c68; max-width: 520px; }
+.hub06-fine a { color: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.np-area-addr, .np-area-served { display: block; width: 100%; font: 400 14px/21px var(--sans); opacity: .82; }
+.np-area-addr { margin-top: 4px; }
+.np-area-served { margin-bottom: 6px; }
+.np-areas-note { max-width: 576px; margin-top: 4px; font: 600 12px/20px var(--sans); letter-spacing: .08em; text-transform: uppercase; color: #6b6d86; }
+.np-areas-note a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.np-lead2 { margin-top: 14px; }
+.np-story .s14-sub + .s14-sub { margin-top: 14px; }
+.np-band-tx .why00-eyebrow { margin-bottom: 8px; color: #fff; }
+.np-band-tx .why00-eyebrow span { color: #fff; }
+@media (max-width: 800px) { .np-band-tx .why00-eyebrow { justify-content: center; } }
+@media (max-width: 800px) { .np-body2 { grid-template-columns: 1fr; margin-top: 28px; padding-top: 24px; } }
+/* Service Areas hub: the cards now carry address and communities, so the list is far taller than the map.
+   The map keeps its own size and stays in view while the list scrolls (no stretched artwork, no dead space). */
+@media (min-width: 1024px) {
+  .v3.pg-service-areas .hub10-loc { align-items: flex-start; }
+  .v3.pg-service-areas .hub10-map { height: 848px; container-type: normal; position: sticky; top: 112px; }
+  .v3.pg-service-areas .hub10-map-in { zoom: 1; left: 50%; margin-left: -292px; }
+}
+/* FAQ answers from the 24HC FAQ List can hold several paragraphs, notes in italics and short lists */
+.hub08-a p + p, .hub08-a p + ul, .hub08-a ul + p { margin-top: 10px; }
+.hub08-a ul { padding-left: 20px; list-style: disc; }
+.hub08-a li + li { margin-top: 4px; }
+.hub08-a a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.s15-a p + p, .s15-a p + ul, .s15-a ul + p, .svc13-a p + p, .svc13-a p + ul, .svc13-a ul + p, .car10-a p + p, .car10-a p + ul { margin-top: 10px; }
+.s15-a ul, .svc13-a ul, .car10-a ul { padding-left: 20px; list-style: disc; }
+.s15-a a, .svc13-a a, .car10-a a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }

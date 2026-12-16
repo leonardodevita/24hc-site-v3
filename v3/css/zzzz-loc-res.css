@@ -17,7 +17,3 @@
 .loc09r-d a { color: var(--primary); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 1023px) { .loc09r-frame { padding: 64px 24px; gap: 32px; } .loc09r-head { flex-direction: column; align-items: flex-start; gap: 20px; } .loc09r-intro { width: auto; } .loc09r-side { align-items: stretch; } .loc09r-grid { grid-template-columns: 1fr; gap: 16px; } .v3 .loc09r-h2 { font-size: 32px; line-height: 40px; } .loc09r-sub { font-size: 18px; line-height: 28px; } }
 @media (max-width: 767px) { .loc09r-head, .loc09r-eyebrow { align-items: center; text-align: center; } .loc09r-intro { align-items: center; } .loc09r-sub { text-align: center; } .loc09r-card { padding: 20px; gap: 16px; } .loc09r-t { font-size: 19px; line-height: 26px; } }
-/* Pasadena (new template): the stats + video band is light so it does not run into the dark services section */
-.pg-pasadena .loc05 { background: #f3f3fa; }
-.pg-pasadena .loc05 .loc05-glow { display: none; }
-.pg-pasadena .loc05 .loc05-stat { border: 1px solid #e7e7f3; }

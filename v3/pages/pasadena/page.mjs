@@ -41,6 +41,8 @@ export default {
       $.texts('.loc02-fact-k', ['Service area address', 'Care Team hours', 'Care availability', 'HCO license']);
       $.texts('.loc02-fact-v', [null, 'Monday through Friday', '24/7']).texts('.loc02-fact-s', [null, '9am to 5pm', 'Including nights, weekends, and holidays']);
     }),
+    // Sections kept from the Figma frame (965:4149). They are not in the location copy doc; pending a decision.
+    sec('pasadena/03-credibility.html'),
     sec('pasadena/04-aging.html', $ => {
       $.text('.loc04-stat-n', '17.4%').text('.loc04-stat-l', 'of Pasadena residents are 65 or older').text('.loc04-stat-s', 'Source: U.S. Census Bureau QuickFacts, 2025 estimates');
       $.text('.loc04-h2', 'Home Care for Older Adults in Pasadena');
@@ -52,6 +54,7 @@ export default {
     sec('pasadena/05-video.html', $ => {
       $.texts('.loc05-n', ['19+', '5,000+', '4.9']).texts('.loc05-t', ['Years', 'Families', 'Star rating']).texts('.loc05-s', ['Family-owned since 2008', 'Served in California', 'On Google and Yelp']);
     }),
+    sec('pasadena/06-why.html'),
     sec('pasadena/07-services.html', $ => {
       $.text('.loc07-sub', 'Our Care Manager can help you choose the right care for your family.');
       $.text('.loc07-actions .btn--primary span', 'Request Care').text('.loc07-actions .btn--inverse span', 'Explore Services');
@@ -63,14 +66,18 @@ export default {
       });
     }),
     sec('pasadena/08z-local-resources.html'),
+    sec('pasadena/08-steps.html'),
+    sec('pasadena/09-spotlight.html'),
     sec('pasadena/10-reviews.html', $ => {
       REVIEWS.forEach(([q, n], i) => { $.text('.loc10-q', q, i).text('.loc10-name b', n, i).text('.loc10-avatar', n[0], i); });
       $.hrefs('.loc10-foot .btn', '/testimonials');
     }),
+    sec('pasadena/11-office.html'),
     sec('pasadena/12-faq.html', $ => {
       $.text('.loc12-h2', 'Pasadena Home Care FAQs').count('.loc12-item', FAQS.length);
       FAQS.forEach(([q, a], i) => { $.text('.loc12-qt', q, i).text('.loc12-a p', a, i); });
     }),
+    sec('pasadena/13-blog.html'),
     sec('pasadena/14z-join.html', $ => {
       $.text('.loc15b-h2', 'Become an In-Home Caregiver in Pasadena');
       $.text('.loc15b-p', 'Are you an experienced caregiver near Pasadena? Apply online, and our hiring team will email you when a position opens near your home.');
