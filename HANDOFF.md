@@ -130,3 +130,11 @@ Checks run on this branch: 24 routes at 320, 390, 768, 1024, 1440 and 1920 with 
 - Drawer: the Company group is now About with the same four links; Meet Your Caregiver left the drawer list (the feature card still links to it).
 - `SECTION` in `v3/build-home.mjs`: About covers /about-us, /why-us, /our-caregivers, /testimonials; Careers, the application and jobs pages now light up Resources.
 - Not done in the prototype yet: the Figma redesigns of Dec 16 (Long-Term Care Insurance, call card with photo, About Us sections, Our Caregivers sections).
+
+## Update 2026-12-16 · Pasadena location template per McKenzie's doc
+
+- Source: Google Doc "FINAL_24HC Location Pages", Pasadena tab (her email "Content update", Dec 14). `v3/pages/pasadena/page.mjs` now has a `body` that composes the partials in the doc's order with the doc's copy; the partial files are unchanged because `/alhambra` composes from them.
+- Order: hero, Home Care for Older Adults (17.4% stat), stats + video, services (6, doc order), Local Resources (new partial `08z-local-resources.html`, CSS `zzzz-loc-res.css`), reviews (3 real ones), FAQs (9 with answers), Become an In-Home Caregiver (Apply Now -> /caregiver-application), satellite cities (12), final CTA.
+- Left out because the doc does not have them: credibility bar, Why families choose us, steps, caregiver spotlight, office, blog.
+- Deviations: stats + video band is light on this page (two dark sections in a row otherwise); the three benefit cards stay next to "Become an In-Home Caregiver" though the doc has no copy for them; only Alhambra has its own page, the other 11 satellite links are stubs.
+- Not in Figma: the Local Resources section and the new order.

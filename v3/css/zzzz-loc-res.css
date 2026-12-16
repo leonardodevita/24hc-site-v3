@@ -1,0 +1,23 @@
+/* Location · Local resources (copy doc "FINAL_24HC Location Pages", Pasadena). Not in Figma yet. */
+.loc09r { background: #f3f3fa; }
+.loc09r-frame { display: flex; flex-direction: column; gap: 48px; padding: 80px; }
+.loc09r-head { display: flex; align-items: flex-end; gap: 80px; }
+.loc09r-intro { flex: none; width: 520px; display: flex; flex-direction: column; gap: 16px; }
+.loc09r-eyebrow { display: flex; align-items: center; gap: 10px; font: 700 13px/16px var(--sans); letter-spacing: 1.04px; text-transform: uppercase; color: var(--primary); }
+.loc09r-eyebrow i { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+.v3 .loc09r-h2 { font-size: 40px; line-height: 48px; letter-spacing: -.4px; color: #1b1d45; text-wrap: balance; }
+.loc09r-side { flex: 1 1 0; display: flex; flex-direction: column; align-items: flex-start; gap: 24px; }
+.loc09r-sub { font: 400 20px/32px var(--sans); color: #4a4c68; }
+.loc09r-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.loc09r-card { display: flex; align-items: flex-start; gap: 20px; padding: 28px; border-radius: 16px; background: #fff; border: 1px solid #e7e7f3; transition: transform .2s ease-out, box-shadow .2s ease-out; }
+.loc09r-card:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(27, 29, 69, .08); }
+.loc09r-n { flex: none; width: 56px; height: 56px; display: grid; place-items: center; border-radius: 14px; background: #ffe9cc; font-size: 22px; line-height: 1; color: var(--primary); }
+.loc09r-t { font: 700 22px/30px var(--sans); color: #1b1d45; }
+.loc09r-d { margin-top: 6px; font: 400 16px/24px var(--sans); color: #4a4c68; }
+.loc09r-d a { color: var(--primary); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 1023px) { .loc09r-frame { padding: 64px 24px; gap: 32px; } .loc09r-head { flex-direction: column; align-items: flex-start; gap: 20px; } .loc09r-intro { width: auto; } .loc09r-side { align-items: stretch; } .loc09r-grid { grid-template-columns: 1fr; gap: 16px; } .v3 .loc09r-h2 { font-size: 32px; line-height: 40px; } .loc09r-sub { font-size: 18px; line-height: 28px; } }
+@media (max-width: 767px) { .loc09r-head, .loc09r-eyebrow { align-items: center; text-align: center; } .loc09r-intro { align-items: center; } .loc09r-sub { text-align: center; } .loc09r-card { padding: 20px; gap: 16px; } .loc09r-t { font-size: 19px; line-height: 26px; } }
+/* Pasadena (new template): the stats + video band is light so it does not run into the dark services section */
+.pg-pasadena .loc05 { background: #f3f3fa; }
+.pg-pasadena .loc05 .loc05-glow { display: none; }
+.pg-pasadena .loc05 .loc05-stat { border: 1px solid #e7e7f3; }
