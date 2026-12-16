@@ -121,3 +121,12 @@ Not done, on purpose:
 - Placeholder copy in `[brackets]` is as in Figma. City page copy is inherited from Pasadena with the name swapped (check "Kaiser Permanente Alhambra"). Testimonials photos and the video card are placeholders.
 
 Checks run on this branch: 24 routes at 320, 390, 768, 1024, 1440 and 1920 with no horizontal scroll, no broken image and no JS error; no broken internal link or asset; interaction tests for the card + dialog, the application flow (1440, 820, 390), testimonials filter and expand, directory and nav states. Compared by eye against the Figma frames at 1440; not run through `v3/compare.mjs`.
+
+## Update 2026-12-16 · Nav per Globals (copy doc)
+
+- Top bar is now: Services, About, Service Areas, Resources, phone (icon only, Leo's call), Request Care. Why Choose Us, Our Caregivers, Reviews and Careers are no longer top items.
+- New About view (`data-mega="about"`, `.s02-view[data-view="about"]`, `.s02-about`): Why Choose Us, Testimonials, Our Caregivers, About Us. "Reviews" is labelled "Testimonials" again, as in the doc.
+- Resources (desktop view and drawer): Senior Care Resources, Blog & Guides, Home Care FAQs, Long-term Care Insurance, Careers.
+- Drawer: the Company group is now About with the same four links; Meet Your Caregiver left the drawer list (the feature card still links to it).
+- `SECTION` in `v3/build-home.mjs`: About covers /about-us, /why-us, /our-caregivers, /testimonials; Careers, the application and jobs pages now light up Resources.
+- Not done in the prototype yet: the Figma redesigns of Dec 16 (Long-Term Care Insurance, call card with photo, About Us sections, Our Caregivers sections).

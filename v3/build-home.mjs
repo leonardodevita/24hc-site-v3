@@ -40,8 +40,8 @@ function stubLinks(html) {
 const SECTION = [
   [/^\/services(\/|$)/, '/services'],
   [/^\/(service-areas|locations|alhambra)(\/|$)/, '/service-areas'],
-  [/^\/(resources|blog|faq|long-term-care-insurance)(\/|$)/, '/resources'],
-  [/^\/(careers|caregiver-application)(\/|$)|\/jobs$/, '/careers'],
+  [/^\/(resources|blog|faq|long-term-care-insurance|careers|caregiver-application)(\/|$)|\/jobs$/, '/resources'],
+  [/^\/(about-us|why-us|our-caregivers|testimonials)(\/|$)/, '/about-us'],
 ];
 function markNav(header, route) {
   const sect = (SECTION.find(([re]) => re.test(route)) || [])[1];
