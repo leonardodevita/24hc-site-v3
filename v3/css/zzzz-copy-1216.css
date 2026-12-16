@@ -29,3 +29,13 @@
 .s15-a p + p, .s15-a p + ul, .s15-a ul + p, .svc13-a p + p, .svc13-a p + ul, .svc13-a ul + p, .car10-a p + p, .car10-a p + ul { margin-top: 10px; }
 .s15-a ul, .svc13-a ul, .car10-a ul { padding-left: 20px; list-style: disc; }
 .s15-a a, .svc13-a a, .car10-a a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+/* About mega menu: four cards with a one-line description fill the panel next to the feature card (no empty area) */
+@media (min-width: 1024px) {
+  .s02-about { flex: 1 1 auto; grid-auto-rows: 1fr; gap: 12px; align-content: stretch; }
+  .s02-about > li { display: flex; }
+  .s02-about .s02-acard { flex: 1; display: flex; align-items: flex-start; gap: 14px; height: auto; padding: 18px 20px; border: 1px solid #ede7de; border-radius: 16px; white-space: normal; }
+  .s02-about .s02-acard .s02-ic { flex: none; margin-top: 2px; }
+  .s02-acard-tx { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+  .s02-acard-t { font: 600 17px/24px var(--sans); }
+  .s02-acard-d { font: 400 14px/21px var(--sans); color: #4a4c68; }
+}
