@@ -113,4 +113,4 @@
 .v3 .s07-badge, .v3 .s11-label, .v3 .why08-label { text-transform: uppercase; letter-spacing: .06em; }
 .v3 .vet.dk { background: #1b1d45; }
 .v3 .vet .vet-h2 b { font-weight: inherit; white-space: nowrap; }
-@media (min-width: 1024px) { .v3 .s17-sub { width: 640px; max-width: none; text-wrap: balance; } .v3 .s15-sub { width: 400px; max-width: 100%; } }
+@media (min-width: 1024px) { .v3 .s17 .s17-lead { width: 480px; max-width: none; text-wrap: balance; } .v3 .s15-sub { width: 400px; max-width: 100%; } }
