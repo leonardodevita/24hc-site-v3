@@ -1,4 +1,4 @@
-// Request Care and the caregiver application open in a large dialog over the current page (/care-request and /caregiver-application still work on their own).
+// Request Care and the caregiver application open in a large dialog over the current page (a direct visit to /care-request or /caregiver-application lands on Home or Careers with the dialog open).
 (() => {
   const root = document.documentElement;
   const TITLES = { '/care-request': 'Request Care', '/caregiver-application': 'Employment Application' };
@@ -80,6 +80,11 @@
   });
   // a click on one of these links that came in before this script had loaded (held by the inline script in the page head)
   if (window.__careEarly) { const a = window.__careEarly; window.__careEarly = null; open(a.getAttribute('href'), a); }
+  const asked = new URLSearchParams(location.search), form = { care: '/care-request', application: '/caregiver-application' }[asked.get('form')];
+  if (form) {
+    asked.delete('form'); const q = asked.toString() ? '?' + asked : '';
+    history.replaceState(null, '', location.pathname + location.hash); open(form + q);
+  }
   addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
   addEventListener('message', e => { if (e.origin !== location.origin) return; if (e.data === 'care-close') close(); else if (e.data && e.data.care === 'done') Object.values(forms).forEach(f => { if (f.frame.contentWindow === e.source) f.done = true; }); });
 })();

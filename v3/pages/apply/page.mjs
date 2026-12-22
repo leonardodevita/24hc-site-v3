@@ -177,7 +177,7 @@ const steps = [
       <div class="care-consent">
         <input class="sr" type="checkbox" id="care-sms" name="sms">
         <label class="care-cb" for="care-sms"><i>${img('care-cb-check.svg', 16)}</i><span class="sr">I consent to receive text messages from 24 Hour Caregivers.</span></label>
-        <p>By checking this box, I consent to receive text messages related to Appointment reminders, Follow-up messages, and Updates from 24 Hour Caregivers. You can reply “STOP” at any time to opt-out. Message and data rates may apply. Message frequency may vary. Text HELP to (818) 826-2448 for assistance. For more information, please refer to our <a href="${LIVE}/privacy-policy" target="_blank" rel="noopener">Privacy Policy</a>, and <a href="${LIVE}/sms-terms" target="_blank" rel="noopener">SMS Terms and Conditions</a></p>
+        <p>By checking this box, I consent to receive text messages related to Appointment reminders, Follow-up messages, and Updates from 24 Hour Caregivers. You can reply “STOP” at any time to opt-out. Message and data rates may apply. Message frequency may vary. Text HELP to (818) 826-2448 for assistance. For more information, please refer to our <a href="${LIVE}/privacy-policy" target="_blank" rel="noopener">Privacy Policy</a>, and <a href="${LIVE}/terms-of-use" target="_blank" rel="noopener">SMS Terms and Conditions</a></p>
       </div>
     </div>
     ${foot(`<p class="care-hint">Private &amp; secure${img('care-hint-lock.svg', 16)}</p>`, 'Submit Application', 'data-care-next data-care-submit')}`),

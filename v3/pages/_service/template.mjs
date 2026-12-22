@@ -139,7 +139,7 @@ export default function renderService(d) {
       <div class="svc05-cta">
         <h3 class="svc05-cta-h">Not sure what you need?</h3>
         <p class="svc05-cta-p"${w(about.cta.w)}>${esc(about.cta.text)}</p>
-        ${btnPrimary('Request a Call Back', '#hero')}
+        ${btnPrimary('Request a Call Back', '/care-request')}
       </div>
     </div>
   </div>
@@ -315,7 +315,7 @@ export default function renderService(d) {
     </div>
     <div class="svc11-foot">
       ${ratings('svc11-ratings')}
-      ${btnSecondary('Read More Reviews', '/why-us')}
+      ${btnSecondary('Read More Reviews', '/testimonials')}
     </div>
   </div>
 </section>

@@ -244,7 +244,7 @@ const steps = [
       <div class="care-consent">
         <input class="sr" type="checkbox" id="care-sms" name="sms">
         <label class="care-cb" for="care-sms"><i>${img('care-cb-check.svg', 16)}</i><span class="sr">Text me appointment reminders, follow-ups and updates.</span></label>
-        <p>Text me appointment reminders, follow-ups and updates. Reply STOP to opt out, HELP for help. Msg &amp; data rates may apply. <a href="${LIVE}/privacy-policy" target="_blank" rel="noopener">Privacy Policy</a> · <a href="${LIVE}/sms-terms" target="_blank" rel="noopener">SMS Terms</a></p>
+        <p>Text me appointment reminders, follow-ups and updates. Reply STOP to opt out, HELP for help. Msg &amp; data rates may apply. <a href="${LIVE}/privacy-policy" target="_blank" rel="noopener">Privacy Policy</a> · <a href="${LIVE}/terms-of-use" target="_blank" rel="noopener">SMS Terms</a></p>
       </div>
     </div>
     ${foot(`<p class="care-hint">Private &amp; secure${img('care-hint-lock.svg', 16)}</p>`, 'Continue', 'data-care-next data-care-submit')}`),

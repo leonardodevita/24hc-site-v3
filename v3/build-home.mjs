@@ -10,6 +10,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { whoCard } from './lib/who.mjs';
 import { inTextLinks, schema } from './lib/seo.mjs';
+import { liveLinks } from './lib/live.mjs';
 
 const ROOT = new URL('..', import.meta.url).pathname;
 const R = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
@@ -59,6 +60,11 @@ function markNav(header, route) {
   });
 }
 
+// The two forms only live in the popup: a direct visit opens the site page they belong to with the popup on top
+// (?full=1 still shows the bare form, for the screenshot tools).
+const toPopup = (page, form) => `if(self===top&&!/[?&]full=1/.test(location.search))location.replace('${page}?form=${form}'+location.search.replace('?','&'));`;
+const FORM_ONLY = { '/care-request': toPopup('/', 'care'), '/caregiver-application': toPopup('/careers', 'application') };
+
 export async function buildSite(out = path.join(ROOT, 'dist')) {
   fs.mkdirSync(path.join(out, 'v3'), { recursive: true });
   const header = R('v3/shared/01-utility.html') + '\n' + R('v3/shared/02-nav.html'), footer = R('v3/shared/19-footer.html');
@@ -74,7 +80,7 @@ export async function buildSite(out = path.join(ROOT, 'dist')) {
 <meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#26285e">
 <link rel="icon" type="image/png" sizes="48x48" href="/v3/favicon-48.png"><link rel="icon" type="image/png" sizes="512x512" href="/v3/favicon-512.png"><link rel="apple-touch-icon" href="/v3/apple-touch-icon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Fraunces:opsz,wght,SOFT,WONK@9..144,600,0,1&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/v3.css"><script>document.documentElement.classList.add('js');(function(){var d=document.documentElement;function z(){var w=window.innerWidth,k=w>=1024&&w<1440?w/1440:1;d.style.zoom=k===1?'':k;d.style.setProperty('--z',k)}z();addEventListener('resize',z)})();document.addEventListener('click',function(e){var a=!window.careModal&&!e.button&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey&&e.target.closest&&e.target.closest('a[href^="/care-request"],a[href^="/caregiver-application"]');if(a&&!/pg-(care|apply)( |$)/.test(document.body.className)){e.preventDefault();window.__careEarly=a}},true)</script></head>
+<link rel="stylesheet" href="/v3.css"><script>${FORM_ONLY[p.route] || ''}document.documentElement.classList.add('js');(function(){var d=document.documentElement;function z(){var w=window.innerWidth,k=w>=1024&&w<1440?w/1440:1;d.style.zoom=k===1?'':k;d.style.setProperty('--z',k)}z();addEventListener('resize',z)})();document.addEventListener('click',function(e){var a=!window.careModal&&!e.button&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey&&e.target.closest&&e.target.closest('a[href^="/care-request"],a[href^="/caregiver-application"]');if(a&&!/pg-(care|apply)( |$)/.test(document.body.className)){e.preventDefault();window.__careEarly=a}},true)</script></head>
 <body class="v3 pg-${key}${p.bodyClass ? ' ' + p.bodyClass : ''}"${p.lead ? ` data-lead="${p.lead}"` : ''}>
 <a class="np-skip" href="#main">Skip to main content</a>
 ${p.header === false ? '' : header}
@@ -86,7 +92,7 @@ ${p.footer === false ? '' : footer}
     const file = p.route === '/404' ? '404.html' : path.join(p.route, 'index.html');
     fs.mkdirSync(path.dirname(path.join(out, file)), { recursive: true });
     // <who-card></who-card> in a partial is the shared "Who needs care?" card (v3/lib/who.mjs)
-    const done = markNav(stubLinks(plainEyebrows(inTextLinks(html, p.route)).replace(/<who-card><\/who-card>/g, () => whoCard())), p.route);
+    const done = markNav(liveLinks(stubLinks(plainEyebrows(inTextLinks(html, p.route)).replace(/<who-card><\/who-card>/g, () => whoCard()))), p.route);
     fs.writeFileSync(path.join(out, file), done.replace('</head>', () => schema(done, p) + '</head>'));
     routes.push(p.route);
   }

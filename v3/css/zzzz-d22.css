@@ -128,3 +128,9 @@
 /* overflow: hidden would make these sections the scroll box and stop the sticky column */
 .v3 .s15, .v3 .car10 { overflow: clip; }
 .v3 .hub10-in { gap: 40px; }
+
+/* Forms at tablet width: the photo band is taller so nobody's head is cut off */
+@media (min-width: 560px) and (max-width: 1023px) {
+  .v3 .care-card { --care-band: 190px; }
+  .v3 :is(.care-photo-cover, .care-photo-crop) { object-position: 50% 24%; }
+}

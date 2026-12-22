@@ -10,7 +10,7 @@ export default {
     `<section class="np-sec" id="statewide"><div class="frame np-in">${head({ center: true, eyebrow: 'Statewide support', h2: 'California Programs for Older Adults and Family Caregivers', lead: 'California funds local programs for older adults, adults with disabilities, and the family members who care for them. One phone call connects you to the services in your county.' })}
 <div class="np-frow"><ul class="np-grid np-grid--2">${[
       { i: 'hand', t: 'California Caregiver Resource Centers', d: 'Eleven nonprofit centers offer family caregivers counseling, training, respite and help with care planning.', link: ['aging.ca.gov/Caregiver_Resources', ext('aging.ca.gov/Caregiver_Resources')] },
-      { i: 'shield', t: 'HICAP (Health Insurance Counseling and Advocacy Program)', d: 'Free, unbiased counseling on Medicare and long-term care insurance.', phone: ['(800) 434-0222', 'tel:+18004340222'], link: ['aging.ca.gov/hicap', ext('aging.ca.gov/hicap')] },
+      { i: 'shield', t: 'HICAP (Health Insurance Counseling and Advocacy Program)', d: 'Free, unbiased counseling on Medicare and long-term care insurance.', phone: ['(800) 434-0222', 'tel:+18004340222'], link: ['aging.ca.gov/hicap', ext('aging.ca.gov/Programs_and_Services/Medicare_Counseling/')] },
     ].map(card).join('')}</ul>
 <div class="np-feature"><h3 class="serif">California Aging &amp; Adult Information Line</h3><p>Connects you to your local Area Agency on Aging for meals, transportation, respite care and family caregiver support.</p>${btnPhone('(800) 510-2020', 'tel:+18005102020')}${link('aging.ca.gov', ext('aging.ca.gov'))}</div></div></div></section>`,
     // 04 · Local help: map + directory by service area
