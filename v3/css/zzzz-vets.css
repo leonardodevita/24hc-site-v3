@@ -34,6 +34,25 @@
 .vt1-bar ul { display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; align-items: center; height: 72px; padding: 0 80px; }
 .vt1-bar li { font: 600 17px/24px var(--sans); color: #fff; }
 
+/* The hero fills the screen: header (130px) + photo + trust strip = 100vh. --z undoes the desktop scaling. */
+.vt1-bar { background: #ffe9cc; }
+.vt1-bar li { display: flex; align-items: center; gap: 14px; color: #1b1d45; }
+.vt1-bar li i { flex: none; display: flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 14px; background: #fff; }
+@media (min-width: 1024px) {
+  .v3 section.vt1 { --bar: 96px; display: flex; flex-direction: column; min-height: calc(100vh / var(--z) - 130px); }
+  .vt1-bg { height: calc(100% - var(--bar)); }
+  .vt1::before { inset: 0 0 var(--bar); }
+  .vt1-in { flex: 1 0 auto; display: flex; align-items: center; }
+  .vt1-bar { flex: none; height: var(--bar); } .vt1-bar ul { height: calc(var(--bar) - 12px); }
+}
+/* laptops: same content, tighter, so the strip stays on the first screen */
+@media (min-width: 1024px) and (max-height: 899px) {
+  .v3 section.vt1 { --bar: 76px; }
+  .vt1-in { padding-top: 20px; padding-bottom: 24px; } .vt1-copy { gap: 13px; } .vt1-copy .np-crumb { margin-bottom: 4px; }
+  .v3 .vt1-h1 { font-size: 46px; line-height: 51px; } .vt1-lead { font-size: 18px; line-height: 26px; } .vt1-p { font-size: 16px; line-height: 24px; } .vt1 .vt-cta { margin-top: 4px; }
+  .vt1-bar li i { width: 46px; height: 46px; border-radius: 12px; }
+}
+
 /* 2 · Commitment */
 .vt2 { background: var(--cream); }
 .vt2-in { display: grid; grid-template-columns: 456px 1fr; gap: 80px; align-items: stretch; padding: 88px 80px; }
@@ -206,7 +225,7 @@
   .v3 .vt-h2 { font-size: 28px; line-height: 36px; } .vt-lead { font-size: 18px; line-height: 28px; }
   .vt1-bg { height: 280px; } .vt1::before { height: 281px; }
   .v3 .vt1-h1 { font-size: 34px; line-height: 42px; } .vt1-lead { font-size: 18px; line-height: 28px; }
-  .vt-cta { align-self: stretch; flex-direction: column; } .vt1-bar li { font-size: 15px; line-height: 21px; }
+  .vt-cta { align-self: stretch; flex-direction: column; } .vt1-bar li { font-size: 15px; line-height: 21px; gap: 10px; } .vt1-bar li i { width: 44px; height: 44px; border-radius: 12px; } .vt1-bar li img { width: 28px; height: 28px; }
   .vt2-in, .vt3-in, .vt4-in, .vt5-in, .vt6-in, .vt7-in, .vt8-in, .vt9-in, .vt10-in { padding: 48px var(--pad); }
   .vt2-media { height: 400px; } .vt2-body, .vt5-end, .vt6-docs, .vt6-rep, .vt-ticks, .vt8-std ul { grid-template-columns: minmax(0, 1fr); gap: 16px; }
   .vt-ticks { gap: 10px; } .v3 .vt2-close { font-size: 22px; line-height: 31px; }

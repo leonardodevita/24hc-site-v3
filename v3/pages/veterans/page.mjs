@@ -26,7 +26,7 @@ const hero = `<section class="vt1 dk" id="hero">
       <p class="vt1-fine">An independent program offered by 24 Hour Caregivers. Not affiliated with or funded by the U.S. Department of Veterans Affairs.</p>
     </div>
   </div>
-  <div class="vt1-bar">${ribbon}<ul class="frame">${['Family-Owned Since 2008', 'Licensed, Bonded & Insured', '100% W-2 Caregivers', 'Personalized Caregiver Matching'].map(li).join('')}</ul></div>
+  <div class="vt1-bar">${ribbon}<ul class="frame">${[['hospice', 'Family-Owned Since 2008'], ['license', 'Licensed, Bonded & Insured'], ['employee-badge', '100% W-2 Caregivers'], ['matching', 'Personalized Caregiver Matching']].map(([k, t]) => `<li><i aria-hidden="true"><img src="/v3/bi-${k}.svg" alt="" width="32" height="32"></i><span>${esc(t)}</span></li>`).join('')}</ul></div>
 </section>`;
 
 // 2 · Commitment: set like a letter, portrait with the ribbon on its edge
