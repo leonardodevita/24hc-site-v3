@@ -36,3 +36,9 @@
 .v3 .vt12 { background: #f3f3fa; }
 .v3 .faq-in, .v3 .faq-in.np-link { font-size: inherit; line-height: inherit; }
 @media (min-width: 1024px) { .v3 .loc05--strip .loc05-h2, .v3 .loc05--strip .loc05-caption { width: 460px; } }
+/* Multistep forms: the title takes focus on each step for screen readers, without a visible box; tiles of a row share one height */
+.v3 .care-h:focus, .v3 .care-h:focus-visible { outline: none; }
+@media (min-width: 1024px) { .v3 .care-tiles:not(.care-tiles--row, .care-tiles--2) { display: grid; grid-template-columns: repeat(3, 200px); } }
+.v3 .care-tiles { align-items: stretch; grid-auto-rows: 1fr; }
+/* eight positions: two rows of four, so the step fits the popup without scaling down */
+@media (min-width: 1024px) { .v3.pg-apply .care-tiles:not(.care-tiles--row, .care-tiles--2) { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; } .v3.pg-apply .care-tiles:not(.care-tiles--row) .care-tile { width: auto; padding: 20px 18px; } }
