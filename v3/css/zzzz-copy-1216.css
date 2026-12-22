@@ -49,3 +49,9 @@
 @media (min-width: 1024px) { .v3 .s02-svc-copy, .v3 .s02-svc-d { white-space: nowrap; } .v3 .s02-svc-copy { min-width: 0; } }
 /* FAQ sections: the subtitle uses the full left column so it always sets in two lines (Leo, 2026-12-22) */
 .v3 .hub08-sub { width: auto; max-width: 400px; text-wrap: balance; }
+/* FAQ page: care request CTA after each category (FAQ list implementation note, 12/17) */
+.np-faqcta { display: flex; justify-content: flex-end; padding: 0 80px; margin-top: -40px; padding-bottom: 64px; }
+.hub08-a table { width: 100%; margin: 10px 0; border-collapse: collapse; }
+.hub08-a td { padding: 6px 12px 6px 0; border-bottom: 1px solid #ede7de; }
+@media (max-width: 1279px) { .np-faqcta { padding-left: var(--pad); padding-right: var(--pad); } }
+@media (max-width: 767px) { .np-faqcta { justify-content: center; margin-top: -24px; padding-bottom: 48px; } }
