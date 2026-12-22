@@ -55,3 +55,11 @@
 .hub08-a td { padding: 6px 12px 6px 0; border-bottom: 1px solid #ede7de; }
 @media (max-width: 1279px) { .np-faqcta { padding-left: var(--pad); padding-right: var(--pad); } }
 @media (max-width: 767px) { .np-faqcta { justify-content: center; margin-top: -24px; padding-bottom: 48px; } }
+/* Careers · Jobs by service area: light variant of the areas link grid (it sits between two dark sections) */
+.v3 .svc15.car09z { background: #f3f3fa; }
+.v3 .car09z .svc15-eb { color: var(--primary); }
+.v3 .car09z .svc15-h2 { color: var(--navy); }
+.car09z .svc15-sub { color: #4a4c68; }
+.car09z .svc15-links a { border-color: #dcdcec; background: #fff; color: var(--navy); }
+.car09z .svc15-links a:hover { background: #fff; border-color: var(--accent); color: #e07f00; }
+.car09z .svc15-links img { filter: brightness(0) saturate(100%) invert(14%) sepia(30%) saturate(2500%) hue-rotate(215deg); }
