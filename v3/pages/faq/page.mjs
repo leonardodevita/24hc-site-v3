@@ -1,10 +1,12 @@
+import { parse } from 'node-html-parser';
 import { darkHero, faq, finalCta, btn, esc } from '../../lib/compose.mjs';
 import { FAQS } from '../../lib/faqs-1217.mjs';
 // Categories and ranges from the copy doc (12/17/2026): FAQ 1.1 to 1.9, 2.1 to 2.14, 3.1 to 3.7, 4.1 to 4.8, 5.1 to 5.12, 6.1 to 6.5, 7.1 to 7.10.
 const cats = [['Starting Care', '1', 9], ['Services & Scheduling', '2', 14], ['Daily Care & Safety', '3', 7], ['Caregivers', '4', 8], ['Cost & Payment', '5', 12], ['Licensing & Locations', '6', 5], ['Service-Specific Questions', '7', 10]];
 const qs = c => Array.from({ length: c[2] }, (_, k) => { const f = FAQS[`${c[1]}.${k + 1}`]; if (!f) throw new Error(`faq page: FAQ ${c[1]}.${k + 1} is not in the FAQ list`); return f; });
 // Implementation note of the FAQ list: a care request CTA after each major section.
-const withCta = html => html.replace(/<\/section>\s*$/, `<div class="frame np-faqcta">${btn('Request Care')}</div></section>`);
+// Request Care button inside the accordion card, bottom right (Figma "CTA row · Request Care")
+const withCta = html => { const root = parse(html); root.querySelector('.hub08-acc').insertAdjacentHTML('beforeend', `<div class="np-faqcta">${btn('Request Care')}</div>`); return root.toString(); };
 const slug = t => t.toLowerCase().replace(/&/g, 'and').replace(/[^a-z]+/g, '-');
 export default {
   route: '/faq',
