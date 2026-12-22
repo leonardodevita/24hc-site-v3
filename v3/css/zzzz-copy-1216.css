@@ -14,7 +14,8 @@
 .np-band-tx .why00-eyebrow span { color: #fff; }
 @media (max-width: 800px) { .np-band-tx .why00-eyebrow { justify-content: center; } }
 @media (max-width: 800px) { .np-body2 { grid-template-columns: 1fr; margin-top: 28px; padding-top: 24px; } }
-/* Service Areas hub (Figma 1015:3559, 2026-12-22): city picker + selected area card, beside a map of the same height. */
+/* City picker + selected area card beside a map of the same height, on every page with the map (Figma 1015:3559, 2026-12-22).
+   List and map together stay under 660px, so they fit in one screen below the navigation. */
 .sa-pick { display: none; }
 .sa-pin { cursor: pointer; transform-origin: 50% 100%; transition: transform .2s ease-out; }
 .sa-pin--s { transform: scale(.52); }
@@ -23,37 +24,50 @@
 @media (min-width: 1024px) { .v3.pg-service-areas .s06-desc { width: auto; max-width: none; } }
 .sa-all { display: flex; justify-content: center; width: 100%; }
 @media (min-width: 1024px) {
-  .v3.pg-service-areas .hub10-loc { flex-direction: row; align-items: stretch; gap: 32px; }
-  .v3.pg-service-areas .hub10-list { flex: 1 1 0; min-width: 0; align-self: auto; }
-  .v3.pg-service-areas .hub10-sub { width: auto; max-width: none; }
-  .sa-pick { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; width: 100%; }
-  .v3 .sa-btn { display: flex; align-items: center; justify-content: space-between; min-height: 48px; padding: 0 18px; border: 1px solid #ede7de; border-radius: 12px; background: #fff; font: 600 17px/24px var(--sans); color: #1b1d45; text-align: left; cursor: pointer; transition: background-color .2s ease-out, border-color .2s ease-out; }
+  .v3 .hub10 .hub10-loc { flex-direction: row; align-items: stretch; gap: 32px; }
+  .v3 .hub10 .hub10-list { flex: 1 1 0; min-width: 0; align-self: auto; }
+  .v3 .hub10 .hub10-sub { width: auto; max-width: 760px; text-wrap: balance; }
+  .sa-pick { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 8px; width: 100%; }
+  .v3 .sa-btn { display: flex; align-items: center; justify-content: space-between; min-height: 42px; padding: 0 18px; border: 1px solid #ede7de; border-radius: 12px; background: #fff; font: 600 16px/22px var(--sans); color: #1b1d45; text-align: left; cursor: pointer; transition: background-color .2s ease-out, border-color .2s ease-out; }
   .v3 .sa-btn:hover { border-color: #35377b; background: #f3f3fa; }
   .v3 .sa-btn:focus-visible { outline: 3px solid #35377b; outline-offset: 2px; }
   .v3 .sa-btn[aria-pressed="true"] { border-color: #ff9607; background: #ffe9cc; }
   .v3 .sa-btn[aria-pressed="true"]::after { content: ""; flex: none; width: 10px; height: 10px; border-radius: 50%; background: #ff9607; }
   /* every card shares one grid cell, so the height is that of the tallest and the map never jumps */
-  .v3.pg-service-areas .hub10-offices { flex: 1 1 auto; display: grid; grid-template-columns: minmax(0, 1fr); width: 100%; gap: 0; align-items: stretch; align-content: stretch; }
-  .v3.pg-service-areas .sa-item { grid-area: 1 / 1; width: auto; visibility: hidden; }
-  .v3.pg-service-areas .sa-item.is-active { visibility: visible; }
-  .v3.pg-service-areas .sa-item .hub10-area, .v3.pg-service-areas .sa-item .hub10-area:hover { justify-content: center; width: auto; height: 100%; padding: 24px 28px; gap: 8px; border: 0; border-radius: 16px; background: #35377b; color: #fff; box-shadow: none; }
-  .v3 .sa-item .hub10-city { font-size: 26px; line-height: 34px; }
-  .v3 .sa-item :is(.np-area-addr, .np-area-served) { margin: 0; font-size: 16px; line-height: 24px; opacity: .9; }
-  .v3.pg-service-areas .sa-item .hub10-view { margin-top: 6px; font-weight: 600; font-size: 16px; line-height: 24px; color: #ffd29a; }
-  .v3.pg-service-areas .np-areas-note { max-width: none; }
-  .v3.pg-service-areas .hub10-map { flex: 1 1 0; width: auto; height: auto; min-height: 640px; container-type: size; }
-  .v3.pg-service-areas .hub10-map-in { zoom: 1; left: 50%; top: 50%; margin: -469px 0 0 -292px; }
-  .v3.pg-service-areas .hub10-legend { left: calc(292px - 50cqw + 20px); top: calc(469px + 50cqh - 54px); }
+  .v3 .hub10 .hub10-offices { flex: 1 1 auto; display: grid; grid-template-columns: minmax(0, 1fr); width: 100%; gap: 0; align-items: stretch; align-content: stretch; }
+  .v3 .hub10 .sa-item { grid-area: 1 / 1; width: auto; visibility: hidden; }
+  .v3 .hub10 .sa-item.is-active { visibility: visible; }
+  .v3 .hub10 .sa-item .hub10-area, .v3 .hub10 .sa-item .hub10-area:hover { justify-content: center; width: auto; height: 100%; padding: 16px 24px; gap: 4px; border: 0; border-radius: 16px; background: #35377b; color: #fff; box-shadow: none; }
+  .v3 .sa-item .hub10-city { font-size: 24px; line-height: 30px; }
+  .v3 .sa-item :is(.np-area-addr, .np-area-served) { margin: 0; font-size: 15px; line-height: 22px; opacity: .9; }
+  .v3 .hub10 .sa-item .hub10-view { margin-top: 4px; font-weight: 600; font-size: 16px; line-height: 24px; color: #ffd29a; }
+  .v3 .hub10 .np-areas-note { max-width: none; }
+  .v3 .hub10 .hub10-map { flex: 1 1 0; width: auto; height: auto; min-height: 560px; container-type: size; }
+  .v3 .hub10 .hub10-map-in { zoom: 1; left: 50%; top: 50%; margin: -469px 0 0 -292px; }
+  .v3 .hub10 .hub10-legend { left: calc(292px - 50cqw + 20px); top: calc(469px + 50cqh - 54px); }
 }
+/* on the dark sections */
+@media (min-width: 1024px) {
+  .v3 .hub10:not(.np-areas-lt) .sa-btn { border-color: rgba(255, 255, 255, .2); background: rgba(255, 255, 255, .08); color: #fff; }
+  .v3 .hub10:not(.np-areas-lt) .sa-btn:hover { border-color: rgba(255, 255, 255, .45); background: rgba(255, 255, 255, .16); }
+  .v3 .hub10:not(.np-areas-lt) .sa-btn:focus-visible { outline-color: #fff; }
+  .v3 .hub10:not(.np-areas-lt) .sa-btn[aria-pressed="true"] { border-color: #ff9607; background: #ffe9cc; color: #1b1d45; }
+  .v3 .hub10:not(.np-areas-lt) .sa-item .hub10-area, .v3 .hub10:not(.np-areas-lt) .sa-item .hub10-area:hover { background: #fff; color: #1b1d45; }
+  .v3 .hub10:not(.np-areas-lt) .sa-item .hub10-view { color: #35377b; opacity: 1; }
+}
+.sa-first { position: relative; display: flex; align-items: baseline; gap: 8px 20px; width: 100%; padding: 16px 24px; border: 1px solid rgba(255, 255, 255, .24); border-radius: 14px; font: 400 16px/24px var(--sans); color: rgba(255, 255, 255, .88); transition: background-color .2s ease-out; }
+.sa-first:hover { background: rgba(255, 255, 255, .1); }
+.sa-first .serif { flex: none; font-size: 21px; line-height: 28px; color: #fff; }
+@media (max-width: 767px) { .sa-first { flex-direction: column; } }
 /* phones and tablets: one row of cards that scrolls sideways, the next card peeks in; the map follows */
 @media (max-width: 1023px) {
-  .v3.pg-service-areas .hub10-list { min-width: 0; width: 100%; }
-  .v3.pg-service-areas .hub10-offices { display: flex; flex-wrap: nowrap; align-items: stretch; gap: 12px; width: calc(100% + 2 * var(--pad)); margin: 0 calc(-1 * var(--pad)); padding: 4px var(--pad) 16px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding: 0 var(--pad); scrollbar-width: none; }
-  .v3.pg-service-areas .hub10-offices::-webkit-scrollbar { display: none; }
-  .v3.pg-service-areas .sa-item { flex: none; width: min(78vw, 320px); scroll-snap-align: start; }
-  .v3.pg-service-areas .sa-item .hub10-area { width: 100%; height: 100%; padding: 20px; gap: 8px; }
-  .v3.pg-service-areas .sa-item .hub10-city { font-size: 22px; line-height: 30px; }
-  .v3.pg-service-areas .sa-item .hub10-view { margin-top: auto; font-weight: 600; }
+  .v3 .hub10 .hub10-list { min-width: 0; width: 100%; }
+  .v3 .hub10 .hub10-offices { display: flex; flex-wrap: nowrap; align-items: stretch; gap: 12px; width: calc(100% + 2 * var(--pad)); margin: 0 calc(-1 * var(--pad)); padding: 4px var(--pad) 16px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding: 0 var(--pad); scrollbar-width: none; }
+  .v3 .hub10 .hub10-offices::-webkit-scrollbar { display: none; }
+  .v3 .hub10 .sa-item { flex: none; width: min(78vw, 320px); scroll-snap-align: start; }
+  .v3 .hub10 .sa-item .hub10-area { width: 100%; height: 100%; padding: 20px; gap: 8px; }
+  .v3 .hub10 .sa-item .hub10-city { font-size: 22px; line-height: 30px; }
+  .v3 .hub10 .sa-item .hub10-view { margin-top: auto; font-weight: 600; }
 }
 @media (prefers-reduced-motion: reduce) { .sa-pin, .v3 .sa-btn { transition: none; } }
 /* FAQ answers from the 24HC FAQ List can hold several paragraphs, notes in italics and short lists */

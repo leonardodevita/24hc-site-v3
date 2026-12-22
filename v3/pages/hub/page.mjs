@@ -1,4 +1,4 @@
-import { sec, faq } from '../../lib/compose.mjs';
+import { sec, faq, areas } from '../../lib/compose.mjs';
 import { FAQS } from '../../lib/faqs-1217.mjs';
 
 // FAQ set of the copy doc (12/17/2026). The FAQ is light here because the dark Veterans banner comes right before it.
@@ -14,7 +14,7 @@ export default {
     sec('home/12z-veterans.html'),
     faq({ h2: 'In-Home Care FAQ', sub: 'Answers to common questions about services, scheduling, and caregivers.', help: 'Call to speak with our Care Manager, Monday through Friday, 9am to 5pm.', qs: FAQ.map(n => FAQS[n]) }),
     sec('hub/09-blog.html'),
-    sec('hub/10-areas.html'),
+    areas(),
     sec('hub/11-final-cta.html'),
   ].join('\n'),
 };

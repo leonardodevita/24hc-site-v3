@@ -8,6 +8,7 @@ import { FAQS } from './faqs.mjs';
 export { REVIEWS };
 
 export const esc = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+import { AREAS } from './areas.mjs';
 const read = f => fs.readFileSync(new URL('../pages/' + f, import.meta.url), 'utf8');
 export const TEL = 'tel:+18666817778';
 const ARROW = '<i class="chip"><span class="ico"><img class="d" src="/v3/btn-arrow-up-right.svg" alt="" width="18" height="18"><img class="h" src="/v3/btn-arrow-right-a.svg" alt="" width="18" height="18"></span></i>';
@@ -113,16 +114,36 @@ export const finalCta = (o = {}) => sec('hub/11-final-cta.html', $ => { $.cls('n
   if (o.agreement) { const n = $.one('.hub11-note'); n.set_content(n.innerHTML.replace('sign the service agreement', `sign ${o.agreement} service agreement`)); } });
 
 // Service areas: list of the 16 areas + California map (dark).
-export const areas = o => sec('hub/10-areas.html', $ => {
-  $.text('.hub10-eyebrow', o.eyebrow).text('.hub10-head h2', o.h2).text('.hub10-sub', o.sub);
+// City picker, the same on every map of the site (Service Areas, Home, Services, About, Resources). Desktop: a two-column list of the 16 areas with the card of the selected one below it,
+// beside a map of the same height with one pin per area. Below 1024px all the cards stay visible and the picker is hidden.
+// Pin positions are the tip minus 14/36px on the 584x848 artboard. The last four are placed from their coordinates.
+const PINS = { 'Thousand Oaks': [289, 592], 'Los Angeles': [319, 600], 'Pasadena': [335, 588], 'San Diego': [383.5, 674.3], 'Palm Desert': [423.5, 614.2], 'Orange County': [344, 616], 'Sherman Oaks': [305, 585], 'Santa Clarita Valley': [307, 567], 'Redondo Beach': [313, 618], 'Fresno': [239.9, 424.6], 'Santa Rosa': [92.6, 313], 'Bakersfield': [280.5, 511.8], 'Beverly Hills': [304, 603], 'San Bernardino': [373.2, 591.3], 'Antelope Valley': [327, 554], 'Long Beach': [328, 618] };
+// Greater Los Angeles: small pins, nudged up to 11px on the artboard so that every one can be seen and clicked.
+const NEAR = new Set(['Thousand Oaks', 'Los Angeles', 'Pasadena', 'Orange County', 'Sherman Oaks', 'Santa Clarita Valley', 'Redondo Beach', 'Beverly Hills', 'Long Beach', 'Antelope Valley']);
+const picker = html => {
+  const r = parse(html), slug = c => 'area-' + c.toLowerCase().replace(/\s+/g, '-');
+  const cards = r.querySelectorAll('.hub10-area'), cities = cards.map(a => a.querySelector('.hub10-city').text.trim());
+  cities.forEach((c, i) => { if (!PINS[c]) throw new Error('areas: no pin for ' + c); const li = cards[i].parentNode; li.setAttribute('id', slug(c)); li.setAttribute('class', i ? 'sa-item' : 'sa-item is-active'); });
+  r.querySelector('.hub10-offices').insertAdjacentHTML('beforebegin', `<div class="sa-pick" role="group" aria-label="Select a service area">${cities.map((c, i) => `<button class="sa-btn" type="button" aria-pressed="${i === 0}" aria-controls="${slug(c)}">${esc(c)}</button>`).join('')}</div>`);
+  const old = r.querySelectorAll('.hub10-pin');
+  old[0].insertAdjacentHTML('beforebegin', cities.map((c, i) => `<img class="hub10-pin sa-pin${NEAR.has(c) ? ' sa-pin--s' : ''}${i ? '' : ' is-active'}" src="/v3/hub-pin${i ? '' : '-la'}.svg" alt="" title="${esc(c)}" width="28" height="36" style="left:${PINS[c][0]}px;top:${PINS[c][1]}px">`).join(''));
+  old.forEach(p => p.remove());
+  r.querySelectorAll('.hub10-label').filter(l => /Greater Los Angeles/.test(l.text)).forEach(l => l.remove());
+  return r.toString();
+};
+
+const served = city => AREAS[city] ? `<span class="np-area-served">Communities served: ${esc(AREAS[city].served)}</span>` : '';
+export const areas = (o = {}) => picker(sec('hub/10-areas.html', $ => {
+  if (o.eyebrow) $.text('.hub10-eyebrow', o.eyebrow); if (o.h2) $.text('.hub10-head h2', o.h2); if (o.sub) $.text('.hub10-sub', o.sub);
   if (o.count) $.text('.hub10-count', o.count);
-  if (o.view) $.all('.hub10-area').forEach(a => { const city = a.querySelector('.hub10-city').text.trim(); a.querySelector('.hub10-view').set_content(esc(o.view(city))); if (o.meta) a.querySelector('.hub10-city').insertAdjacentHTML('afterend', o.meta(city)); });
+  $.all('.hub10-area').forEach(a => { const c = a.querySelector('.hub10-city'), city = c.text.trim(); if (o.view) a.querySelector('.hub10-view').set_content(esc(o.view(city))); c.insertAdjacentHTML('afterend', (o.meta || served)(city)); });
   if (o.note) $.after('.hub10-offices', `<p class="np-areas-note">${o.note}</p>`);
-  if (o.first) { const li = $.one('.hub10-offices li'); li.insertAdjacentHTML('beforebegin', li.toString()); const a = $.one('.hub10-area'); a.setAttribute('href', o.first.href); a.setAttribute('target', '_blank'); a.setAttribute('rel', 'noopener'); a.querySelector('.hub10-city').set_content(esc(o.first.t)); a.querySelector('.hub10-view').set_content(esc(o.first.d)); const second = $.one('.hub10-area', 1); second.setAttribute('class', second.getAttribute('class').replace(/\s*hub10-area--on/, '')); }
+  // a link that is not a service area (Resources: the national Eldercare Locator) sits under the picker
+  if (o.first) $.after('.hub10-loc', `<a class="sa-first" href="${o.first.href}" target="_blank" rel="noopener"><span class="serif">${esc(o.first.t)}</span><span>${esc(o.first.d)}</span></a>`);
   if (o.noButton) $.remove('.frame > .btn, .hub10-in > .btn'); else $.hrefs('.btn--inverse', '/service-areas');
   if (o.light) $.cls('np-areas-lt');
   if (o.id) $.id(o.id);
-});
+}));
 
 // Generic header + card grid used where Figma uses the icon-card grid.
 const ICON = { home: 'car-06-home.svg', users: 'why-05-users.svg', shield: 'car-05-shield.svg', book: 'why-05-book.svg', calendar: 'car-05-calendar.svg', dollar: 'car-05-dollar.svg', hand: 'car-06-hand.svg', heart: 'car-06-heart.svg', eye: 'car-06-eye.svg', car: 'car-06-car.svg', award: 'why-09-award.svg', phone: '08-icon-phone.svg', help: 'hub-icon-help.svg', clock: 'hub-icon-clock.svg' };

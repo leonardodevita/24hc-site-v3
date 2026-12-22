@@ -2,7 +2,7 @@
    row that scrolls sideways; the card in view turns its pin orange, and tapping a pin brings its card into view. */
 (function () {
   var all = function (s) { return [].slice.call(document.querySelectorAll(s)); };
-  var btns = all('.sa-btn'), items = all('.sa-item'), pins = all('.sa-pin'), row = document.querySelector('.pg-service-areas .hub10-offices');
+  var btns = all('.sa-btn'), items = all('.sa-item'), pins = all('.sa-pin'), row = document.querySelector('.hub10 .hub10-offices');
   if (!row || !btns.length || btns.length !== items.length || btns.length !== pins.length) return;
   var narrow = matchMedia('(max-width: 1023px)'), calm = matchMedia('(prefers-reduced-motion: reduce)'), now = 0, held = false, timer;
   function show(i) {

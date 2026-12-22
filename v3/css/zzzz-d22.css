@@ -119,10 +119,12 @@
 @media (min-width: 1024px) {
   .v3.pg-hub .hub02-sub { width: 760px; text-wrap: balance; }
   .v3.pg-hub .hub04-lede { width: 640px; }
-  .v3:not(.pg-service-areas) .hub10 .hub10-sub { width: 540px; text-wrap: balance; }
 }
 @media (min-width: 1024px) { .v3 .hub04-sub { width: 200px !important; text-wrap: balance; } }
 /* ---------- FAQ sections, site-wide: the title and "Still have questions?" column stays in view while the questions scroll (desktop) ---------- */
 @media (min-width: 1024px) and (min-height: 700px) {
   .v3 :is(.hub08-left, .svc13-left, .loc12-left, .car10-left, .s15-intro) { position: sticky; top: 118px; align-self: flex-start; }
 }
+/* overflow: hidden would make these sections the scroll box and stop the sticky column */
+.v3 .s15, .v3 .car10 { overflow: clip; }
+.v3 .hub10-in { gap: 40px; }
