@@ -57,7 +57,7 @@ export default {
       $.all('.car06-list > li').forEach((li, i) => { li.querySelector('img').setAttribute('src', '/v3/' + icons[i]); li.querySelector('h3').set_content(esc(DUTIES[i][0])); const p = li.querySelector('p'); p.removeAttribute('style'); p.set_content(esc(DUTIES[i][1])); });
     }),
     // 07 · Requirements (dark)
-    sec('careers/07-requirements.html', $ => {
+    sec('_legacy/car07-requirements.html', $ => {
       $.cls('dk job07').text('.car07-h2', 'Our Requirements').remove('.car07-lead').hrefs('.btn--primary', APPLY).count('.car07-list > li', REQUIREMENTS.length);
       $.all('.car07-list > li').forEach((li, i) => { const ck = li.querySelector('.car07-ck').toString(); li.set_content(ck + esc(REQUIREMENTS[i])); });
     }),

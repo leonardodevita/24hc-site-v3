@@ -10,7 +10,7 @@ export default {
       meta: city => AREAS[city] ? `<span class="np-area-addr">${esc(AREAS[city].addr)}</span><span class="np-area-served">Communities served: ${esc(AREAS[city].served)}</span>` : '',
       note: `Service Area addresses do not accept walk-in visits. Call <a href="${TEL}">(866) 681-7778</a> to speak with our Care Team.` }),
     photo('12-photo-together.webp', 'A Caregiver and a client sitting together by the pool of a California home', '50% 55%'),
-    sec('careers/07-requirements.html', $ => {
+    sec('_legacy/car07-requirements.html', $ => {
       $.id('local-care').cls('np-alt').text('.why00-eyebrow', 'Local care').text('.car07-copy h2', 'Caring for California Communities Since 2008').text('.why00-lead', 'Join the thousands of other families who have trusted 24 Hour Caregivers with their loved one’s home care needs.').text('.car07-copy .btn', 'Request Care').hrefs('.car07-copy .btn', '/care-request')
         .text('.car07-card h3', 'Don’t see your city?').remove('.car07-list').append('.car07-card', `<p class="np-cardp">Our Caregivers may still be able to serve your area. Call our Care Team to check availability.</p>${btnPhone()}`);
     }),
