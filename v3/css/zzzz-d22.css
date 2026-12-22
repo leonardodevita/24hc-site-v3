@@ -87,3 +87,30 @@
   .cm .cm-frame { border-radius: 24px; }
   .cm .cm-x { right: -8px; top: -20px; width: 44px; height: 44px; }
 }
+/* ---------- Veterans Program banner (1300:4467) ---------- */
+.v3 .vet { position: relative; background: #1b1d45; overflow: hidden; }
+.vet::before { content: ""; position: absolute; z-index: 2; left: 0; right: 0; top: 0; height: 12px; background: linear-gradient(#ff9607 0 4px, #fffcf8 4px 8px, #4a4dab 8px); }
+.vet-photo { position: absolute; right: 0; top: 0; width: 59.73%; height: 100%; object-fit: cover; object-position: 60% 40%; -webkit-mask-image: linear-gradient(90deg, transparent, rgba(0, 0, 0, .25) 14%, #000 46%); mask-image: linear-gradient(90deg, transparent, rgba(0, 0, 0, .25) 14%, #000 46%); }
+.vet-in { position: relative; display: flex; align-items: center; min-height: 500px; padding: 64px 80px 52px; }
+.vet-copy { width: 560px; display: flex; flex-direction: column; align-items: flex-start; gap: 20px; }
+.vet-stars { display: flex; gap: 10px; }
+.vet-stars i { width: 18px; height: 18px; background: #fffcf8; clip-path: polygon(50% 0, 62% 36%, 100% 36%, 69% 58%, 81% 95%, 50% 72%, 19% 95%, 31% 58%, 0 36%, 38% 36%); }
+.vet-stars i:nth-child(2) { background: #ff9607; }
+.v3 .vet .vet-eb { font: 700 13px/16px var(--sans); letter-spacing: 1.04px; color: #ffe9cc; }
+.v3 .vet .vet-h2 { font-size: 44px; line-height: 52px; letter-spacing: -.44px; color: #fff; max-width: 440px; }
+.v3 .vet .vet-h2 span { color: #ff9607; }
+.v3 .vet .vet-p { font: 400 18px/28px var(--sans); color: rgba(255, 255, 255, .86); }
+@media (max-width: 1023px) {
+  .vet-photo { position: relative; display: block; width: 100%; height: 340px; object-position: 60% 30%; -webkit-mask-image: linear-gradient(#000 70%, transparent); mask-image: linear-gradient(#000 70%, transparent); }
+  .vet-in { min-height: 0; padding: 12px var(--pad) 56px; }
+  .vet-copy { width: 100%; max-width: 640px; }
+}
+@media (max-width: 767px) {
+  .vet-photo { height: 260px; }
+  .v3 .vet .vet-h2 { font-size: 32px; line-height: 40px; }
+}
+/* small labels in capitals (Globals notes, 12/17) */
+.v3 .s07-badge, .v3 .s11-label, .v3 .why08-label { text-transform: uppercase; letter-spacing: .06em; }
+.v3 .vet.dk { background: #1b1d45; }
+.v3 .vet .vet-h2 b { font-weight: inherit; white-space: nowrap; }
+@media (min-width: 1024px) { .v3 .s17-sub { width: 640px; max-width: none; text-wrap: balance; } .v3 .s15-sub { width: 400px; max-width: 100%; } }
