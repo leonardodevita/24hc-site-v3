@@ -1,0 +1,7 @@
+/* Eyebrows, site-wide (Globals notes, 2026-12-22): only the text in capitals. No dot, dash or pill.
+   The marker images are dropped by plainEyebrows() in build-home.mjs; this resets what the section styles draw around the text. */
+.v3 [class*="eyebrow"]:is(p, span, div), .v3 .svc00-eb, .v3 .loc02-pill, .v3 :is(.s08-pill, .s09-pill, .s10-pill, .d16-pill) {
+  gap: 0; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none;
+  font: 700 13px/16px var(--sans); letter-spacing: 1.04px; text-transform: uppercase;
+}
+.v3 [class*="eyebrow"]::before, .v3 [class*="eyebrow"]::after, .v3 .svc00-eb::before, .v3 .svc00-eb::after { content: none; }

@@ -35,6 +35,12 @@ function stubLinks(html) {
     .replace(/action="\/newsletter" method="post"/g, 'action="#" data-tbd');
 }
 
+// Eyebrows are plain capitals: no dot, dash or pill (Globals notes, applied site-wide 2026-12-22; styles in zzzz-eyebrow.css).
+// The partials still carry the old marker image or dot: drop it from the markup.
+function plainEyebrows(html) {
+  return html.replace(/(<(p|span|div)\b[^>]*class="[^"]*(?:eyebrow|svc00-eb|loc02-pill|s08-pill|s09-pill|s10-pill|d16-pill)[^"]*"[^>]*>)([\s\S]*?)(<\/\2>)/g, (all, open, tag, inner, close) => open + inner.replace(/^\s*(?:<img\b[^>]*>|<i\b[^>]*><\/i>|<span\b[^>]*aria-hidden="true"[^>]*><\/span>)\s*/, '') + close);
+}
+
 // Navigation: mark the current page (aria-current="page") on the top bar and inside the mega menu panels,
 // and the current section on the top bar (any /services/* page marks Services, and so on). Styles in v3/css/zzzz-nav-states.css.
 const SECTION = [
@@ -79,7 +85,7 @@ ${p.footer === false ? '' : footer}
     const file = p.route === '/404' ? '404.html' : path.join(p.route, 'index.html');
     fs.mkdirSync(path.dirname(path.join(out, file)), { recursive: true });
     // <who-card></who-card> in a partial is the shared "Who needs care?" card (v3/lib/who.mjs)
-    fs.writeFileSync(path.join(out, file), markNav(stubLinks(html.replace(/<who-card><\/who-card>/g, () => whoCard())), p.route));
+    fs.writeFileSync(path.join(out, file), markNav(stubLinks(plainEyebrows(html).replace(/<who-card><\/who-card>/g, () => whoCard())), p.route));
     routes.push(p.route);
   }
   fs.writeFileSync(path.join(out, 'v3.css'), cat(path.join(ROOT, 'v3/css')));
