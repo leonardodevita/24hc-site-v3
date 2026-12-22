@@ -31,7 +31,7 @@
   .v3 .sa-btn[aria-pressed="true"] { border-color: #ff9607; background: #ffe9cc; }
   .v3 .sa-btn[aria-pressed="true"]::after { content: ""; flex: none; width: 10px; height: 10px; border-radius: 50%; background: #ff9607; }
   /* every card shares one grid cell, so the height is that of the tallest and the map never jumps */
-  .v3.pg-service-areas .hub10-offices { flex: 1 1 auto; display: grid; grid-template-columns: minmax(0, 1fr); width: 100%; gap: 0; }
+  .v3.pg-service-areas .hub10-offices { flex: 1 1 auto; display: grid; grid-template-columns: minmax(0, 1fr); width: 100%; gap: 0; align-items: stretch; align-content: stretch; }
   .v3.pg-service-areas .sa-item { grid-area: 1 / 1; width: auto; visibility: hidden; }
   .v3.pg-service-areas .sa-item.is-active { visibility: visible; }
   .v3.pg-service-areas .sa-item .hub10-area, .v3.pg-service-areas .sa-item .hub10-area:hover { justify-content: center; width: auto; height: 100%; padding: 24px 28px; gap: 8px; border: 0; border-radius: 16px; background: #35377b; color: #fff; box-shadow: none; }
