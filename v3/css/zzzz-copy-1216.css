@@ -47,3 +47,5 @@
 @media (prefers-reduced-motion: reduce) { .s02-acard, .s02-acard-ph img { transition: none; } .s02-acard:hover { transform: none; } }
 /* Services mega menu: each description stays on one line on desktop */
 @media (min-width: 1024px) { .v3 .s02-svc-copy, .v3 .s02-svc-d { white-space: nowrap; } .v3 .s02-svc-copy { min-width: 0; } }
+/* FAQ sections: the subtitle uses the full left column so it always sets in two lines (Leo, 2026-12-22) */
+.v3 .hub08-sub { width: auto; max-width: 400px; text-wrap: balance; }
