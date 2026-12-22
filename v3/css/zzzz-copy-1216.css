@@ -45,6 +45,16 @@
   .v3.pg-service-areas .hub10-map-in { zoom: 1; left: 50%; top: 50%; margin: -469px 0 0 -292px; }
   .v3.pg-service-areas .hub10-legend { left: calc(292px - 50cqw + 20px); top: calc(469px + 50cqh - 54px); }
 }
+/* phones and tablets: one row of cards that scrolls sideways, the next card peeks in; the map follows */
+@media (max-width: 1023px) {
+  .v3.pg-service-areas .hub10-list { min-width: 0; width: 100%; }
+  .v3.pg-service-areas .hub10-offices { display: flex; flex-wrap: nowrap; align-items: stretch; gap: 12px; width: calc(100% + 2 * var(--pad)); margin: 0 calc(-1 * var(--pad)); padding: 4px var(--pad) 16px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding: 0 var(--pad); scrollbar-width: none; }
+  .v3.pg-service-areas .hub10-offices::-webkit-scrollbar { display: none; }
+  .v3.pg-service-areas .sa-item { flex: none; width: min(78vw, 320px); scroll-snap-align: start; }
+  .v3.pg-service-areas .sa-item .hub10-area { width: 100%; height: 100%; padding: 20px; gap: 8px; }
+  .v3.pg-service-areas .sa-item .hub10-city { font-size: 22px; line-height: 30px; }
+  .v3.pg-service-areas .sa-item .hub10-view { margin-top: auto; font-weight: 600; }
+}
 @media (prefers-reduced-motion: reduce) { .sa-pin, .v3 .sa-btn { transition: none; } }
 /* FAQ answers from the 24HC FAQ List can hold several paragraphs, notes in italics and short lists */
 .hub08-a p + p, .hub08-a p + ul, .hub08-a ul + p { margin-top: 10px; }

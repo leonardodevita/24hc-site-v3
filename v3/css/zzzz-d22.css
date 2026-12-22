@@ -81,3 +81,9 @@
 .car11-prog i.is-on { background: var(--accent); }
 @media (max-width: 1023px) { .car11-photo { flex: none; height: 300px; } }
 @media (max-width: 767px) { .car11-photo { height: 220px; } }
+/* ---------- Care Request popup on phones and tablets: a floating dialog, with the page visible behind it ---------- */
+@media (max-width: 1023px) {
+  .cm .cm-box { width: min(100vw - 32px, 640px); height: min(100dvh - 72px, 860px); border-radius: 24px; }
+  .cm .cm-frame { border-radius: 24px; }
+  .cm .cm-x { right: -8px; top: -20px; width: 44px; height: 44px; }
+}

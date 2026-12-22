@@ -61,6 +61,8 @@
     if (u.origin !== location.origin || u.pathname.replace(/\/$/, '') !== '/care-request') return;
     e.preventDefault(); open(u.pathname + u.search + u.hash, a);
   });
+  // a Request Care click that came in before this script had loaded (held by the inline script in the page head)
+  if (window.__careEarly) { const a = window.__careEarly; window.__careEarly = null; open(a.getAttribute('href'), a); }
   addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
   addEventListener('message', e => { if (e.origin !== location.origin) return; if (e.data === 'care-close') close(); else if (e.data && e.data.care === 'done') done = true; });
 })();

@@ -67,7 +67,7 @@ export async function buildSite(out = path.join(ROOT, 'dist')) {
 <meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#26285e">
 <link rel="icon" type="image/png" sizes="48x48" href="/v3/favicon-48.png"><link rel="icon" type="image/png" sizes="512x512" href="/v3/favicon-512.png"><link rel="apple-touch-icon" href="/v3/apple-touch-icon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Fraunces:opsz,wght,SOFT,WONK@9..144,600,0,1&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/v3.css"><script>document.documentElement.classList.add('js');(function(){var d=document.documentElement;function z(){var w=window.innerWidth,k=w>=1024&&w<1440?w/1440:1;d.style.zoom=k===1?'':k;d.style.setProperty('--z',k)}z();addEventListener('resize',z)})()</script></head>
+<link rel="stylesheet" href="/v3.css"><script>document.documentElement.classList.add('js');(function(){var d=document.documentElement;function z(){var w=window.innerWidth,k=w>=1024&&w<1440?w/1440:1;d.style.zoom=k===1?'':k;d.style.setProperty('--z',k)}z();addEventListener('resize',z)})();document.addEventListener('click',function(e){var a=!window.careModal&&!e.button&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey&&e.target.closest&&e.target.closest('a[href^="/care-request"]');if(a&&!document.body.classList.contains('pg-care')){e.preventDefault();window.__careEarly=a}},true)</script></head>
 <body class="v3 pg-${key}${p.bodyClass ? ' ' + p.bodyClass : ''}">
 <a class="np-skip" href="#main">Skip to main content</a>
 ${p.header === false ? '' : header}
