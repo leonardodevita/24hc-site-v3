@@ -14,25 +14,36 @@
 .np-band-tx .why00-eyebrow span { color: #fff; }
 @media (max-width: 800px) { .np-band-tx .why00-eyebrow { justify-content: center; } }
 @media (max-width: 800px) { .np-body2 { grid-template-columns: 1fr; margin-top: 28px; padding-top: 24px; } }
-/* Service Areas hub (Figma 1015:3559, 2026-12-22): six cards beside a map of the same height, the other ten below in five columns. */
-@media (min-width: 1280px) {
-  .v3.pg-service-areas .hub10-loc { display: grid; grid-template-columns: repeat(20, minmax(0, 1fr)); gap: 16px; align-items: stretch; }
-  .v3.pg-service-areas .hub10-list, .v3.pg-service-areas .hub10-offices { display: contents; }
-  .v3.pg-service-areas .hub10-count { grid-column: 1 / -1; grid-row: 1; }
-  .v3.pg-service-areas .hub10-offices li { width: auto; grid-column: span 4; }
-  .v3.pg-service-areas .hub10-offices li:nth-child(-n+6) { grid-column: span 5; }
-  .v3.pg-service-areas .hub10-offices li:nth-child(1) { grid-area: 2 / 1 / auto / span 5; }
-  .v3.pg-service-areas .hub10-offices li:nth-child(2) { grid-area: 2 / 6 / auto / span 5; }
-  .v3.pg-service-areas .hub10-offices li:nth-child(3) { grid-area: 3 / 1 / auto / span 5; }
-  .v3.pg-service-areas .hub10-offices li:nth-child(4) { grid-area: 3 / 6 / auto / span 5; }
-  .v3.pg-service-areas .hub10-offices li:nth-child(5) { grid-area: 4 / 1 / auto / span 5; }
-  .v3.pg-service-areas .hub10-offices li:nth-child(6) { grid-area: 4 / 6 / auto / span 5; }
-  .v3.pg-service-areas .hub10-area { width: auto; height: 100%; }
-  .v3.pg-service-areas .hub10-map { grid-column: 11 / -1; grid-row: 2 / span 3; height: auto; min-height: 560px; container-type: size; }
+/* Service Areas hub (Figma 1015:3559, 2026-12-22): city picker + selected area card, beside a map of the same height. */
+.sa-pick { display: none; }
+.sa-pin { cursor: pointer; transform-origin: 50% 100%; transition: transform .2s ease-out; }
+.sa-pin.is-active { z-index: 2; transform: scale(1.2); }
+@media (min-width: 1024px) { .v3.pg-service-areas .s06-desc { width: auto; max-width: none; } }
+.sa-all { display: flex; justify-content: center; width: 100%; }
+@media (min-width: 1024px) {
+  .v3.pg-service-areas .hub10-loc { flex-direction: row; align-items: stretch; gap: 32px; }
+  .v3.pg-service-areas .hub10-list { flex: 1 1 0; min-width: 0; align-self: auto; }
+  .v3.pg-service-areas .hub10-sub { width: auto; max-width: none; }
+  .sa-pick { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; width: 100%; }
+  .v3 .sa-btn { display: flex; align-items: center; justify-content: space-between; min-height: 48px; padding: 0 18px; border: 1px solid #ede7de; border-radius: 12px; background: #fff; font: 600 17px/24px var(--sans); color: #1b1d45; text-align: left; cursor: pointer; transition: background-color .2s ease-out, border-color .2s ease-out; }
+  .v3 .sa-btn:hover { border-color: #35377b; background: #f3f3fa; }
+  .v3 .sa-btn:focus-visible { outline: 3px solid #35377b; outline-offset: 2px; }
+  .v3 .sa-btn[aria-pressed="true"] { border-color: #ff9607; background: #ffe9cc; }
+  .v3 .sa-btn[aria-pressed="true"]::after { content: ""; flex: none; width: 10px; height: 10px; border-radius: 50%; background: #ff9607; }
+  /* every card shares one grid cell, so the height is that of the tallest and the map never jumps */
+  .v3.pg-service-areas .hub10-offices { flex: 1 1 auto; display: grid; grid-template-columns: minmax(0, 1fr); width: 100%; gap: 0; }
+  .v3.pg-service-areas .sa-item { grid-area: 1 / 1; width: auto; visibility: hidden; }
+  .v3.pg-service-areas .sa-item.is-active { visibility: visible; }
+  .v3.pg-service-areas .sa-item .hub10-area, .v3.pg-service-areas .sa-item .hub10-area:hover { justify-content: center; width: auto; height: 100%; padding: 24px 28px; gap: 8px; border: 0; border-radius: 16px; background: #35377b; color: #fff; box-shadow: none; }
+  .v3 .sa-item .hub10-city { font-size: 26px; line-height: 34px; }
+  .v3 .sa-item :is(.np-area-addr, .np-area-served) { margin: 0; font-size: 16px; line-height: 24px; opacity: .9; }
+  .v3.pg-service-areas .sa-item .hub10-view { margin-top: 6px; font-weight: 600; font-size: 16px; line-height: 24px; color: #ffd29a; }
+  .v3.pg-service-areas .np-areas-note { max-width: none; }
+  .v3.pg-service-areas .hub10-map { flex: 1 1 0; width: auto; height: auto; min-height: 640px; container-type: size; }
   .v3.pg-service-areas .hub10-map-in { zoom: 1; left: 50%; top: 50%; margin: -469px 0 0 -292px; }
   .v3.pg-service-areas .hub10-legend { left: calc(292px - 50cqw + 20px); top: calc(469px + 50cqh - 54px); }
-  .v3.pg-service-areas .np-areas-note { grid-column: 1 / -1; max-width: none; }
 }
+@media (prefers-reduced-motion: reduce) { .sa-pin, .v3 .sa-btn { transition: none; } }
 /* FAQ answers from the 24HC FAQ List can hold several paragraphs, notes in italics and short lists */
 .hub08-a p + p, .hub08-a p + ul, .hub08-a ul + p { margin-top: 10px; }
 .hub08-a ul { padding-left: 20px; list-style: disc; }
