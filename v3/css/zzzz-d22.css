@@ -114,3 +114,11 @@
 .v3 .vet.dk { background: #1b1d45; }
 .v3 .vet .vet-h2 b { font-weight: inherit; white-space: nowrap; }
 @media (min-width: 1024px) { .v3 .s17 .s17-lead { width: 480px; max-width: none; text-wrap: balance; } .v3 .s15-sub { width: 400px; max-width: 100%; } }
+/* ---------- Services Hub: FAQ and guides are both light after the Veterans banner, so the guides sit on the sand tone; subtitles without loose words ---------- */
+.v3.pg-hub .hub09 { background: #f3ece1; }
+@media (min-width: 1024px) {
+  .v3.pg-hub .hub02-sub { width: 760px; text-wrap: balance; }
+  .v3.pg-hub .hub04-lede { width: 640px; }
+  .v3:not(.pg-service-areas) .hub10 .hub10-sub { width: 540px; text-wrap: balance; }
+}
+@media (min-width: 1024px) { .v3 .hub04-sub { width: 200px !important; text-wrap: balance; } }
