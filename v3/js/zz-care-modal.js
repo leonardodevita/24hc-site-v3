@@ -38,8 +38,11 @@
   const open = (src, opener) => {
     if (!dlg) build();
     last = opener || document.activeElement;
-    const who = new URL(src, location.href).searchParams.get('who');
+    // pages with their own lead source (body data-lead, e.g. the Veterans page) pass it to the form
+    const u = new URL(src, location.href), lead = document.body.dataset.lead || '', who = u.searchParams.get('who');
+    if (lead) { u.searchParams.set('lead', lead); src = u.pathname + u.search + u.hash; }
     if (loaded && !done && frame.contentWindow) {
+      frame.contentWindow.postMessage({ care: 'set-lead', lead }, location.origin);
       if (who) frame.contentWindow.postMessage({ care: 'set-who', who }, location.origin);
       dlg.classList.add('is-ready');
     } else { loaded = done = false; dlg.classList.remove('is-ready'); frame.src = src; }

@@ -2,25 +2,25 @@
 // Layout: v3/pages/_service/template.mjs. Photos and tile icons are reused from assets/v3 (there is no Figma frame for this page).
 export default {
   route: '/services/post-hospital-care',
-  title: 'Post-Hospital Care at Home in California | 24 Hour Caregivers',
-  desc: 'Nonmedical recovery support for seniors and adults coming home from the hospital.',
+  title: 'Post-Hospital Care at Home | 24 Hour Caregivers',
+  desc: 'Nonmedical help at home after a hospital stay, surgery, or fall: mobility support, personal care, meals, and rides to follow-up visits. Free consultation.',
   crumb: 'Post-Hospital Care',
   hero: {
     h1: 'Post-Hospital Care at Home in California',
     sub: 'Nonmedical recovery support for seniors and adults coming home from the hospital.',
-    body: 'The first weeks home after a hospital stay are often the hardest part of recovery. A Caregiver can help your loved one move around safely, keep up with meals and hygiene, and get to their follow-up appointments. For an upcoming discharge, same-day or next-day Caregiver placement may be available.',
+    body: 'The first weeks home after a hospital stay are often the hardest part of recovery. A caregiver can help your loved one move around safely, keep up with meals and hygiene, and get to their follow-up appointments. For an upcoming discharge, same-day or next-day caregiver placement may be available.',
     form: {
       photo: '16-article-copd.webp',
       alt: 'A Caregiver helping a client recover at home',
       head: 'Planning for a Hospital Discharge?',
-      sub: 'Tell us about your loved one’s discharge date and care needs. Our Care Team will call you within 24 hours. If your loved one is coming home today or tomorrow, call (866) 681-7778.',
-      subHtml: 'Tell us about your loved one’s discharge date and care needs. Our Care Team will call you within 24 hours. If your loved one is coming home today or tomorrow, call <a href="tel:+18666817778">(866) 681-7778</a>.'
+      sub: 'Tell us about your loved one’s discharge date and care needs. Our care team will call you within 24 hours. If your loved one is coming home today or tomorrow, call (866) 681-7778.',
+      subHtml: 'Tell us about your loved one’s discharge date and care needs. Our care team will call you within 24 hours. If your loved one is coming home today or tomorrow, call <a href="tel:+18666817778">(866) 681-7778</a>.'
     }
   },
   about: {
     eyebrow: 'About post-hospital care',
     h2: 'In-Home Care After a Hospital Stay',
-    sub: 'After a hospital stay, surgery, or a fall, everyday tasks can become an overwhelming challenge. Our Caregivers provide nonmedical, hands-on help so your loved one can recover in the comfort of home. Caregivers often assist with:',
+    sub: 'After a hospital stay, surgery, or a fall, everyday tasks can become an overwhelming challenge. Our caregivers provide nonmedical, hands-on help so your loved one can recover in the comfort of home. Caregivers often assist with:',
     big: {
       photo: 'hero-client.webp',
       title: 'Mobility & Fall Prevention',
@@ -71,7 +71,7 @@ export default {
         photo: '12-photo-reading.webp',
         alt: 'A Caregiver with a client at home',
         title: 'Part-Time or Full-Time Care',
-        lead: 'A Caregiver works set hours during the day.',
+        lead: 'A caregiver works set hours during the day.',
         best: 'Best when your loved one:',
         items: [
           'Can walk with a cane or walker, but not safely alone',
@@ -83,7 +83,7 @@ export default {
         photo: 'hero-embrace.webp',
         alt: 'A Caregiver with a client at home',
         title: '24-Hour or Live-In Care',
-        lead: 'A Caregiver is in the home day and night.',
+        lead: 'A caregiver is in the home day and night.',
         best: 'Best when your loved one:',
         items: [
           'Needs help getting to the bathroom at night',
@@ -100,11 +100,11 @@ export default {
   commit: {
     eyebrow: 'No commitment',
     h2: 'Home Care Built for Recovery',
-    body: 'There is no long-term contract. As your loved one regains strength, you can reduce hours, or end service with 24 hours’ notice when they no longer need their Caregiver.'
+    body: 'There is no long-term contract. As your loved one regains strength, you can reduce hours, or end service with 24 hours’ notice when they no longer need their caregiver.'
   },
   signs: {
     eyebrow: 'When to plan for post-hospital care',
-    h2: 'Signs Your Loved One May Need a Caregiver After the Hospital',
+    h2: 'Signs Your Loved One May Need a caregiver After the Hospital',
     sub: 'Hospital discharge plans usually cover medical care. Plan for help with daily life at home if your loved one:',
     items: [
       'Will use a walker, wheelchair, or cane for the first time',
@@ -134,24 +134,24 @@ export default {
       {
         title: 'Meet Your Caregiver',
         tag: 'Compatibility matching',
-        text: 'We match your loved one with a Caregiver experienced in mobility support and recovery. When time allows, you can request a meet-and-greet first. For urgent discharges, care can begin without one.'
+        text: 'We match your loved one with a caregiver experienced in mobility support and recovery. When time allows, you can request a meet-and-greet first. For urgent discharges, care can begin without one.'
       },
       {
         title: 'Begin Service',
         tag: 'Simple agreement',
-        text: 'You sign a basic service agreement, and your Caregiver starts on the arranged schedule. You will have their cell phone number to coordinate changes.'
+        text: 'You sign a basic service agreement, and your caregiver starts on the arranged schedule. You will have their cell phone number to coordinate changes.'
       },
       {
         title: 'Care on Your Terms',
         tag: 'No commitment',
-        text: 'There is no long-term contract. Reduce hours as recovery progresses, or stop care with 24 hours’ notice. This is a courtesy for your Caregiver’s schedule.'
+        text: 'There is no long-term contract. Reduce hours as recovery progresses, or stop care with 24 hours’ notice. This is a courtesy for your caregiver’s schedule.'
       }
     ]
   },
   match: {
-    eyebrow: 'Caregiver matching',
+    eyebrow: 'CAREGIVER MATCHING',
     h2: 'Nonmedical Caregivers Matched to Your Loved One',
-    sub: 'After a hospital stay, a Caregiver can help with transfers and mobility, and makes the transition home safer. With Caregiver Compatibility Matching, we look beyond location and availability to find the best fit for your loved one’s recovery.',
+    sub: 'After a hospital stay, a caregiver can help with transfers and mobility, and makes the transition home safer. With Caregiver Compatibility Matching, we look beyond location and availability to find the best fit for your loved one’s recovery.',
     tags: [
       'Post-hospital care',
       'Mobility assistance',
@@ -171,15 +171,15 @@ export default {
   faq: {
     eyebrow: 'Frequently asked questions',
     h2: 'Post-Hospital Care FAQ',
-    sub: 'Answers to common questions about recovery care, scheduling, and Caregivers.',
+    sub: 'Answers to common questions about recovery care, scheduling, and caregivers.',
     questions: [
-      'How quickly can a Caregiver start after a hospital discharge?',
-      'Do your Caregivers provide medical care?',
+      'How quickly can a caregiver start after a hospital discharge?',
+      'Do your caregivers provide medical care?',
       'How is home care different from home health care?',
       'How long will my loved one need care?',
-      'Can a Caregiver drive my loved one to follow-up appointments?',
+      'Can a caregiver drive my loved one to follow-up appointments?',
       'How much does post-hospital care cost?',
-      'Are your Caregivers employees or contractors?'
+      'Are your caregivers employees or contractors?'
     ]
   },
   blog: {

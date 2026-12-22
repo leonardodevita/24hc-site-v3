@@ -2,28 +2,28 @@
 // Layout: v3/pages/_service/template.mjs. Photos and tile icons are reused from assets/v3 (there is no Figma frame for this page).
 export default {
   route: '/services/respite-care',
-  title: 'In-Home Respite Care for Family Caregivers in California | 24 Hour Caregivers',
-  desc: 'Short-term and recurring relief, so you can rest while your loved one stays safe at home.',
+  title: 'In-Home Respite Care for Families | 24 Hour Caregivers',
+  desc: 'Short-term or recurring respite care in California, so family caregivers can rest, work, or travel while a trusted caregiver helps at home. Free consultation.',
   crumb: 'Respite Care',
   hero: {
     h1: 'In-Home Respite Care for Family Caregivers in California',
     sub: 'Short-term and recurring relief, so you can rest while your loved one stays safe at home.',
-    body: 'Caring for a loved one is important work—but it shouldn’t mean neglecting yourself. A respite Caregiver keeps up with their care while you rest, work, travel, or look after your own health. We’ll help you plan a schedule, then match you to the best Caregiver for your family’s needs.',
+    body: 'Caring for a loved one is important work—but it shouldn’t mean neglecting yourself. A respite caregiver keeps up with their care while you rest, work, travel, or look after your own health. We’ll help you plan a schedule, then match you to the best caregiver for your family’s needs.',
     form: {
       photo: '06-photo-respite.webp',
       alt: 'A Caregiver spending time with a client',
       head: 'Need a Break From Caregiving?',
-      sub: 'Tell us about your loved one’s condition and how we can help. Our Care Team will call you within 24 hours.'
+      sub: 'Tell us about your loved one’s condition and how we can help. Our care team will call you within 24 hours.'
     }
   },
   about: {
     eyebrow: 'About respite care',
     h2: 'Respite Care Services at Home',
-    sub: 'A respite Caregiver can keep up the routine you’ve built, so your loved one gets consistent care while you take time for yourself. Caregivers often assist with:',
+    sub: 'A respite caregiver can keep up the routine you’ve built, so your loved one gets consistent care while you take time for yourself. Caregivers often assist with:',
     big: {
       photo: 'hero-laugh.webp',
       title: 'Continuity of Care',
-      text: 'Your Caregiver follows your care plan, from morning medications to evening rituals.'
+      text: 'Your caregiver follows your care plan, from morning medications to evening rituals.'
     },
     tiles: [
       {
@@ -70,19 +70,19 @@ export default {
         photo: '12-photo-reading.webp',
         alt: 'A Caregiver with a client at home',
         title: 'Recurring Respite Care',
-        lead: 'A Caregiver covers the same days and hours each week.',
+        lead: 'A caregiver covers the same days and hours each week.',
         best: 'Best when you:',
         items: [
           'Care for your loved one at home most days',
           'Need regular time to work, rest, or run errands',
-          'Want a backup Caregiver who already knows the routine'
+          'Want a backup caregiver who already knows the routine'
         ]
       },
       {
         photo: '12-photo-together.webp',
         alt: 'A Caregiver with a client at home',
         title: 'Short-Term Respite Care',
-        lead: 'A Caregiver covers a set stretch of time, around the clock if needed.',
+        lead: 'A caregiver covers a set stretch of time, around the clock if needed.',
         best: 'Best when you:',
         items: [
           'Are planning a trip or a family event',
@@ -117,7 +117,7 @@ export default {
     eyebrow: 'Getting started',
     h2: 'How to Hire a Respite Caregiver',
     sub: 'Handing over care can be hard when you’re used to doing it all yourself. Our process is designed to make it simple.',
-    note: 'Care can often begin within 24–48 hours, depending on availability. If you are planning time away, reach out early so you can meet your Caregiver before you go.',
+    note: 'Care can often begin within 24–48 hours, depending on availability. If you are planning time away, reach out early so you can meet your caregiver before you go.',
     steps: [
       {
         title: 'Get in Touch',
@@ -132,24 +132,24 @@ export default {
       {
         title: 'Meet Your Caregiver',
         tag: 'Compatibility matching',
-        text: 'We match your loved one with a Caregiver who fits their needs and personality. Before your time away, you can request a meet-and-greet so your loved one feels comfortable.'
+        text: 'We match your loved one with a caregiver who fits their needs and personality. Before your time away, you can request a meet-and-greet so your loved one feels comfortable.'
       },
       {
         title: 'Begin Service',
         tag: 'Simple agreement',
-        text: 'You sign a basic service agreement, and your Caregiver starts on the arranged schedule. You will have their cell phone number, so you can check in whenever you like.'
+        text: 'You sign a basic service agreement, and your caregiver starts on the arranged schedule. You will have their cell phone number, so you can check in whenever you like.'
       },
       {
         title: 'Care on Your Terms',
         tag: 'No commitment',
-        text: 'There is no long-term contract. To change or stop care, give us 24 hours’ notice. This is a courtesy for your Caregiver’s schedule.'
+        text: 'There is no long-term contract. To change or stop care, give us 24 hours’ notice. This is a courtesy for your caregiver’s schedule.'
       }
     ]
   },
   match: {
-    eyebrow: 'Caregiver matching',
+    eyebrow: 'CAREGIVER MATCHING',
     h2: 'Respite Caregivers You Can Trust',
-    sub: 'Stepping back is easier when you trust the person stepping in. With Caregiver Compatibility Matching, we look beyond location and availability to find a Caregiver who can follow your routine and care for your loved one’s individual needs.',
+    sub: 'Stepping back is easier when you trust the person stepping in. With Caregiver Compatibility Matching, we look beyond location and availability to find a caregiver who can follow your routine and care for your loved one’s individual needs.',
     tags: [
       'Respite care',
       'Companionship',
@@ -169,14 +169,14 @@ export default {
   faq: {
     eyebrow: 'Frequently asked questions',
     h2: 'Respite Care FAQ',
-    sub: 'Answers to common questions about respite care, scheduling, and Caregivers.',
+    sub: 'Answers to common questions about respite care, scheduling, and caregivers.',
     questions: [
       'What is respite care?',
       'How long can respite care last?',
-      'Can we have the same Caregiver each time?',
+      'Can we have the same caregiver each time?',
       'How far in advance should I schedule respite care?',
       'How much does respite care cost?',
-      'Are your Caregivers employees or contractors?'
+      'Are your caregivers employees or contractors?'
     ]
   },
   blog: {
@@ -187,7 +187,7 @@ export default {
         img: '16-article-chf.webp',
         tag: 'Respite care',
         date: 'Nov 13, 2026',
-        title: '10 Signs of Caregiver Burnout and How to Find Balance',
+        title: '10 Signs of caregiver Burnout and How to Find Balance',
         excerpt: 'How to spot caregiver burnout, and ways to find balance before it builds.'
       },
       {

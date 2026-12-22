@@ -21,7 +21,7 @@ export const ltcHero = o => `<section class="d16-lhero" id="hero"><div class="fr
   </div>
   <div class="d16-lhero-media">
     <i class="d16-ring" aria-hidden="true"></i><i class="d16-dot" aria-hidden="true"></i>
-    <div class="d16-frame-photo">${pic('ltc-hero', 'A member of the Care Team reviewing a policy with a client at home', 440, 520)}</div>
+    <div class="d16-frame-photo">${pic('ltc-hero', 'A member of the care team reviewing a policy with a client at home', 440, 520)}</div>
     <p class="d16-chip d16-chip--a">${bi('coverage', 28)}<span>Benefits reviewed with you</span></p>
     <p class="d16-chip d16-chip--b">${bi('claims', 28)}<span>Paperwork prepared for your insurer</span></p>
   </div>
@@ -42,7 +42,7 @@ export const ltcHow = o => `<section class="d16-how" id="how-it-works"><div clas
 export const ltcHelp = o => `<section class="d16-help dk" id="how-we-help"><div class="frame d16-help-in">
   <div class="d16-help-top">
     <div class="d16-help-media">
-      <div class="d16-frame-photo d16-frame-photo--line">${pic('ltc-help', 'A Caregiver going over the weekly care schedule with a client at the kitchen table', 480, 600)}</div>
+      <div class="d16-frame-photo d16-frame-photo--line">${pic('ltc-help', 'A caregiver going over the weekly care schedule with a client at the kitchen table', 480, 600)}</div>
       <div class="d16-paper"><p class="d16-over">Prepared for your insurer</p><ul><li>Itemized invoices</li><li>Timesheets</li><li>Care notes</li></ul></div>
     </div>
     <div class="d16-help-copy">
@@ -59,7 +59,7 @@ export const statsBar = items => `<section class="d16-stats dk" id="numbers"><di
 
 // 06 · Our values (1016:2882): photo left, six values with brand icons right.
 export const values = o => `<section class="d16-values" id="values"><div class="frame d16-values-in">
-  <div class="d16-values-l">${eyebrow(o.eyebrow)}<h2 class="serif np-h2">${esc(o.h2)}</h2><div class="d16-frame-photo d16-frame-photo--peach">${pic('about-values', 'A Caregiver and a client looking through a photo album on the sofa', 464, 589)}</div></div>
+  <div class="d16-values-l">${eyebrow(o.eyebrow)}<h2 class="serif np-h2">${esc(o.h2)}</h2><div class="d16-frame-photo d16-frame-photo--peach">${pic('about-values', 'A caregiver and a client looking through a photo album on the sofa', 464, 589)}</div></div>
   <ul class="d16-values-list">${o.items.map(([k, t, d]) => `<li>${tile(k, 'd16-tile--white', 30)}<div><h3>${esc(t)}</h3><p>${esc(d)}</p></div></li>`).join('')}</ul>
 </div></section>`;
 

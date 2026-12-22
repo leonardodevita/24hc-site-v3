@@ -111,7 +111,7 @@ export const testimonials = o => sec('hub/07-testimonials.html', $ => { $.text('
 
 export const finalCta = (o = {}) => sec('hub/11-final-cta.html', $ => { $.cls('np-wide'); if (o.h2) $.text('.hub11-head h2', o.h2); if (o.sub) $.text('.hub11-sub', o.sub); if (o.title) $.text('.hub11-title', o.title);
   // The copy doc says "a service agreement" on the newer pages and "the service agreement" on Home, Services and the service pages.
-  if (o.agreement) { const n = $.one('.hub11-note'); n.set_content(n.innerHTML.replace('sign the service agreement', `sign ${o.agreement} service agreement`)); } });
+  if (o.agreement) { const n = $.one('.hub11-note'); n.set_content(n.innerHTML.replace('sign a service agreement', `sign ${o.agreement} service agreement`)); } });
 
 // Service areas: list of the 16 areas + California map (dark).
 // City picker, the same on every map of the site (Service Areas, Home, Services, About, Resources). Desktop: a two-column list of the 16 areas with the card of the selected one below it,
@@ -155,3 +155,6 @@ export const cards = o => `<section class="np-sec${o.dark ? ' dk' : ''}${o.alt ?
 
 // Full-width photo band: a visual pause between content sections (no copy on it).
 export const photo = (file, alt, pos = '50% 50%') => `<section class="np-photo"><img src="/v3/${file}" alt="${esc(alt)}" width="1600" height="900" loading="lazy" decoding="async" style="object-position:${pos}"></section>`;
+
+// Veterans Program banner (Home partial), shared by Home, Services and the location pages.
+export const vetBanner = body => sec('home/12z-veterans.html', $ => { if (body) $.text('.vet-p', body); $.cls('dk'); });

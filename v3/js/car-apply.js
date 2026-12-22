@@ -1,8 +1,8 @@
-/* Careers · application form (#apply). Validates step 1 in the browser and shows the confirmation. Nothing is sent. */
+/* Careers · application form (#apply). Step 1 of 8: the other seven are the Caregiver Application, which opens with these answers carried over (sessionStorage). Nothing is sent. */
 (function () {
   var card = document.querySelector('[data-car-apply]');
   if (!card) return;
-  var form = card.querySelector('[data-car-form]'), done = card.querySelector('[data-car-done]');
+  var form = card.querySelector('[data-car-form]');
   function digits(v) { var d = v.replace(/\D/g, ''); return d.length === 11 && d[0] === '1' ? d.slice(1) : d; }
   var RULES = {
     name: [function (v) { return v.trim().length >= 2 && /[A-Za-z\u00C0-\u024F]/.test(v); }, 'Enter your full name.'],
@@ -34,8 +34,9 @@
     e.preventDefault();
     var bad = fields.filter(function (el) { return !check(el); });
     if (bad.length) { bad[0].focus(); return; }
-    form.hidden = true;
-    done.hidden = false;
-    done.focus();
+    var data = {};
+    fields.forEach(function (el) { data[el.name] = el.value.trim(); });
+    try { sessionStorage.setItem('car-apply', JSON.stringify(data)); } catch (err) { /* private mode: the application opens without the answers */ }
+    location.href = '/caregiver-application?from=careers';
   });
 })();

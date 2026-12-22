@@ -9,6 +9,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { whoCard } from './lib/who.mjs';
+import { inTextLinks, schema } from './lib/seo.mjs';
 
 const ROOT = new URL('..', import.meta.url).pathname;
 const R = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
@@ -44,10 +45,10 @@ function plainEyebrows(html) {
 // Navigation: mark the current page (aria-current="page") on the top bar and inside the mega menu panels,
 // and the current section on the top bar (any /services/* page marks Services, and so on). Styles in v3/css/zzzz-nav-states.css.
 const SECTION = [
-  [/^\/services(\/|$)/, '/services'],
+  [/^\/(services|veterans-home-care-program)(\/|$)/, '/services'],
   [/^\/(service-areas|locations|alhambra)(\/|$)/, '/service-areas'],
   [/^\/(resources|blog|faq|long-term-care-insurance|careers|caregiver-application)(\/|$)|\/jobs$/, '/resources'],
-  [/^\/(about-us|why-us|our-caregivers|testimonials)(\/|$)/, '/about-us'],
+  [/^\/(about-us|why-us|our-caregivers|testimonials|contact-us)(\/|$)/, '/about-us'],
 ];
 function markNav(header, route) {
   const sect = (SECTION.find(([re]) => re.test(route)) || [])[1];
@@ -74,7 +75,7 @@ export async function buildSite(out = path.join(ROOT, 'dist')) {
 <link rel="icon" type="image/png" sizes="48x48" href="/v3/favicon-48.png"><link rel="icon" type="image/png" sizes="512x512" href="/v3/favicon-512.png"><link rel="apple-touch-icon" href="/v3/apple-touch-icon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Fraunces:opsz,wght,SOFT,WONK@9..144,600,0,1&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/v3.css"><script>document.documentElement.classList.add('js');(function(){var d=document.documentElement;function z(){var w=window.innerWidth,k=w>=1024&&w<1440?w/1440:1;d.style.zoom=k===1?'':k;d.style.setProperty('--z',k)}z();addEventListener('resize',z)})();document.addEventListener('click',function(e){var a=!window.careModal&&!e.button&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey&&e.target.closest&&e.target.closest('a[href^="/care-request"]');if(a&&!document.body.classList.contains('pg-care')){e.preventDefault();window.__careEarly=a}},true)</script></head>
-<body class="v3 pg-${key}${p.bodyClass ? ' ' + p.bodyClass : ''}">
+<body class="v3 pg-${key}${p.bodyClass ? ' ' + p.bodyClass : ''}"${p.lead ? ` data-lead="${p.lead}"` : ''}>
 <a class="np-skip" href="#main">Skip to main content</a>
 ${p.header === false ? '' : header}
 <main id="main" tabindex="-1">
@@ -85,7 +86,8 @@ ${p.footer === false ? '' : footer}
     const file = p.route === '/404' ? '404.html' : path.join(p.route, 'index.html');
     fs.mkdirSync(path.dirname(path.join(out, file)), { recursive: true });
     // <who-card></who-card> in a partial is the shared "Who needs care?" card (v3/lib/who.mjs)
-    fs.writeFileSync(path.join(out, file), markNav(stubLinks(plainEyebrows(html).replace(/<who-card><\/who-card>/g, () => whoCard())), p.route));
+    const done = markNav(stubLinks(plainEyebrows(inTextLinks(html, p.route)).replace(/<who-card><\/who-card>/g, () => whoCard())), p.route);
+    fs.writeFileSync(path.join(out, file), done.replace('</head>', () => schema(done, p) + '</head>'));
     routes.push(p.route);
   }
   fs.writeFileSync(path.join(out, 'v3.css'), cat(path.join(ROOT, 'v3/css')));

@@ -16,15 +16,15 @@ const ratings = `<div class="care-rate" role="img" aria-label="Rated 4.9 out of 
 const kicker = (icon, t) => `<p class="care-kicker"><i>${img(`care-k-${icon}.svg`, 18)}</i>${esc(t)}</p>`;
 const VISUALS = [
   { node: '967:5655', photo: 'care-photo-00.webp', crop: [286.81, 124.29], ctx: `${ratings}<p class="care-ctx-l">Serving California families since 2008.</p>` },
-  { node: '967:5769', photo: 'care-photo-01.webp', crop: [224.94, 47.5], ctx: `${kicker('heart', 'Family-owned & operated')}<p class="care-ctx-t" style="width:399px">We care for your family the way we care for our own. That’s been our promise since 2008.</p>` },
-  { node: '967:5816', photo: 'care-photo-02.webp', crop: [266.5, 74.79], ctx: `${kicker('sparkles', 'Why we ask')}<p class="care-ctx-t">We match caregivers on 10+ compatibility factors, from personality and language to gender preference.</p>` },
-  { node: '967:5870', photo: 'care-photo-03.webp', ctx: `${kicker('stethoscope', 'Skilled caregivers')}<p class="care-ctx-t">Many of our caregivers have CNA, HHA, hospice or clinical backgrounds, so we can match specific needs.</p>` },
-  { node: '967:5952', photo: 'care-photo-04.jpg', ctx: `${kicker('zap', 'Fast response')}<p class="care-ctx-t">A Care Coordinator reaches out within 24 hours, or the same day for urgent situations.</p>` },
-  { node: '967:6001', photo: 'care-photo-05.webp', ctx: `${kicker('shield', 'Long-term care insurance')}<p class="care-ctx-t">Have a policy? We help with qualifying, claims handling and direct billing, so you get the most out of it.</p>` },
-  { node: '967:6051', photo: 'care-photo-06.png', crop: [117.45, 0.06], map: true, ctx: `${kicker('map-pin', 'Serving Southern California')}<p class="care-ctx-t">Los Angeles, Orange County, San Diego and the surrounding communities.</p>` },
-  { node: '967:6095', photo: 'care-photo-07.webp', ctx: `${kicker('users', 'The right fit, guaranteed')}<p class="care-ctx-t" style="width:370px">Not happy with your caregiver? We’ll match you with someone new, quickly.</p>` },
-  { node: '967:6144', photo: 'care-photo-08.webp', ctx: `${ratings}<blockquote class="care-ctx-q">“Marlene became an integral part of our family. She gave my wife and me real peace of mind.”</blockquote><p class="care-ctx-by">David, Thousand Oaks</p>` },
-  { node: '967:6247', photo: 'care-photo-02.webp', ctx: `${kicker('shield', 'W-2 caregivers, not contractors')}<p class="care-ctx-l">Background-checked, insured and continuously trained by our leadership team.</p>` },
+  { node: '967:5769', photo: 'care-photo-01.webp', crop: [224.94, 47.5], ctx: `${kicker('heart', 'Family-owned & operated')}<p class="care-ctx-t" style="width:399px">We care for your family the same way we would care for our own. That’s been our promise since 2008.</p>` },
+  { node: '967:5816', photo: 'care-photo-02.webp', crop: [266.5, 74.79], ctx: `${kicker('sparkles', 'Why we ask')}<p class="care-ctx-t">We match caregivers based on several compatibility factors, from personality and language to gender preference.</p>` },
+  { node: '967:5870', photo: 'care-photo-03.webp', ctx: `${kicker('stethoscope', 'Skilled caregivers')}<p class="care-ctx-t">Many of our caregivers have specialized home care experience, so we can match specific needs.</p>` },
+  { node: '967:5952', photo: 'care-photo-04.jpg', ctx: `${kicker('zap', 'Fast response')}<p class="care-ctx-t">A member of our team will reach out within 24 hours to learn more about your family’s situation.</p>` },
+  { node: '967:6001', photo: 'care-photo-05.webp', ctx: `${kicker('shield', 'Long-term care insurance')}<p class="care-ctx-t">Have a policy? We can help you determine your eligibility and get the most out of your coverage.</p>` },
+  { node: '967:6051', photo: 'care-photo-06.png', crop: [117.45, 0.06], map: true, ctx: `${kicker('map-pin', 'Serving California families')}<p class="care-ctx-t">From Santa Rosa to San Diego, we offer home care services across the state of California.</p>` },
+  { node: '967:6095', photo: 'care-photo-07.webp', ctx: `${kicker('users', 'Compatibility matching')}<p class="care-ctx-t" style="width:370px">Not happy with your caregiver? We’ll match you with someone new, quickly.</p>` },
+  { node: '967:6144', photo: 'care-photo-08.webp', ctx: `${ratings}<blockquote class="care-ctx-q">“Marlene from 24 Hour Caregivers became a part of our family. Her professionalism and compassion gave my wife and I peace of mind knowing that we always had someone to turn to for help.”</blockquote><p class="care-ctx-by">David, Thousand Oaks</p>` },
+  { node: '967:6247', photo: 'care-photo-02.webp', ctx: `${kicker('shield', 'Professional home care')}<p class="care-ctx-l">All caregivers are background-checked, insured, and registered in California’s Home Care Aide registry.</p>` },
 ];
 const photo = (v, i) => {
   // Figma crop: the image is 100% tall, W% wide and shifted L% left. Same picture at 568x866, and it keeps covering when the panel is taller.
@@ -85,7 +85,7 @@ const steps = [
   step(0, '967:5654', 'Care Request Form|About 60 seconds', `
     <div class="care-q care-q--welcome">
       ${badge('care-ico-sparkles.svg')}
-      ${head('Get started', 'Let’s find the right Caregiver for your family.', 'Answer a few quick questions about your situation, and someone from our Care Team will respond to your inquiry within 24 hours.', { tag: 'h1', big: true, id: 0 }).replace('class="care-sub"', 'class="care-sub" style="width:576px"')}
+      ${head('Get started', 'Let’s find the right caregiver for your family.', 'Answer a few quick questions about your situation, and someone from our care team will respond to your inquiry within 24 hours.', { tag: 'h1', big: true, id: 0 }).replace('class="care-sub"', 'class="care-sub" style="width:576px"')}
       <div class="care-cta">${primary('Begin Care Request', 'data-care-next')}${hintEnter('or press Enter')}</div>
       <ul class="care-benefits">
         <li><i><img class="care-ben-clock" src="/v3/care-ben-clock.svg" alt=""></i>Fast response</li>
@@ -96,7 +96,7 @@ const steps = [
     <div class="care-trust">
       <span class="care-bbb" role="img" aria-label="BBB A+ Accredited Business"><img src="/v3/sheet-logos.png" alt=""></span>
       <div class="care-trust-i care-trust-i--inc"><i class="care-inc serif" aria-hidden="true">Inc.</i><p><b>2026 Inc. 5000 honoree</b><span>Fastest-growing private companies</span></p></div>
-      <div class="care-trust-i care-trust-i--w2"><i class="care-w2" aria-hidden="true"><img src="/v3/care-w2-a.svg" alt=""><img src="/v3/care-w2-b.svg" alt=""><img src="/v3/care-w2-c.svg" alt=""><img src="/v3/care-w2-d.svg" alt=""></i><p><b>100% W-2 Caregivers</b><span>Employees, not contractors</span></p></div>
+      <div class="care-trust-i care-trust-i--w2"><i class="care-w2" aria-hidden="true"><img src="/v3/care-w2-a.svg" alt=""><img src="/v3/care-w2-b.svg" alt=""><img src="/v3/care-w2-c.svg" alt=""><img src="/v3/care-w2-d.svg" alt=""></i><p><b>100% W-2 caregivers</b><span>Employees, not contractors</span></p></div>
     </div>`),
 
   /* 01 Who needs care */
@@ -117,7 +117,7 @@ const steps = [
   step(2, '967:5815', 'Your loved one', `
     <div class="care-q">
       <button type="button" class="care-whochip" data-care-who-chip data-care-edit hidden><span></span><i>${img('care-check-sm.svg', 10.8)}</i></button>
-      ${head('Personal details', 'Please share some details.', 'This helps us find an ideal Caregiver match.', { w: 600, id: 2 })}
+      ${head('Personal details', 'Please share some details.', 'This helps us find an ideal caregiver match.', { w: 600, id: 2 })}
       <fieldset class="care-set" data-req aria-describedby="care-gender-err">
         <legend class="care-legend">Gender</legend>
         <div class="care-tiles care-tiles--row">
@@ -191,7 +191,7 @@ const steps = [
   /* 06 ZIP code */
   step(6, '967:6050', 'Location', `
     <div class="care-q">
-      ${head('Location', 'Where will your loved one receive care?', 'Enter the ZIP code and we’ll check Caregiver availability nearby.', { w: 417, id: 6 })}
+      ${head('Location', 'Where will your loved one receive care?', 'Enter the ZIP code and we’ll check caregiver availability nearby.', { w: 417, id: 6 })}
       ${input('zip', 'ZIP code where care is needed', 'type="text" inputmode="numeric" maxlength="5" autocomplete="postal-code" placeholder="e.g. 90064"', 'Please enter a 5-digit ZIP code.')}
       <p class="care-note" data-care-zipnote aria-live="polite" hidden>${img('care-check-circle.svg', 22)}<span><b>Great news!</b> We have caregivers available near <span data-care-zipcity>Pasadena, CA</span>.</span></p>
     </div>
@@ -202,11 +202,11 @@ const steps = [
     <div class="care-q">
       ${head('Optional', 'Anything else we should know?', 'Health conditions, routines, hobbies, language preferences, or pets. A complete client profile helps us find the right match.', { id: 7 })}
       <label class="sr" for="care-notes">Additional information</label>
-      <textarea class="care-textarea" id="care-notes" name="notes" placeholder="E.g. Mom has early-stage dementia, loves gardening and prefers a Spanish-speaking Caregiver."></textarea>
+      <textarea class="care-textarea" id="care-notes" name="notes" placeholder="E.g. Mom has early-stage dementia, loves gardening and prefers a Spanish-speaking caregiver."></textarea>
       <fieldset class="care-set">
         <legend class="care-legend care-legend--12">Quick add</legend>
         <div class="care-chips">
-          ${[['Dementia or Alzheimer’s', 'dementia'], ['Lives alone', 'alone'], ['Pets in the home', 'pets'], ['Spanish-speaking Caregiver', 'spanish'], ['Overnight care', 'overnight'], ['Needs a driver', 'driver']].map(([t, ic]) => chip('checkbox', 'quick', t, `care-q-${ic}.svg`)).join('\n          ')}
+          ${[['Dementia or Alzheimer’s', 'dementia'], ['Lives alone', 'alone'], ['Pets in the home', 'pets'], ['Spanish-speaking caregiver', 'spanish'], ['Overnight care', 'overnight'], ['Needs a driver', 'driver']].map(([t, ic]) => chip('checkbox', 'quick', t, `care-q-${ic}.svg`)).join('\n          ')}
         </div>
       </fieldset>
     </div>
@@ -221,7 +221,7 @@ const steps = [
   step(8, '967:6143', 'Last step', `
     <div class="care-q">
       ${badge('care-ico-phone.svg')}
-      ${head('Almost done', 'Where can Allen reach you?', 'We’ll call within 24 hours for your free consultation.', { id: 8 })}
+      ${head('Almost done', 'Where can we reach you?', 'We’ll call within 24 hours for your free consultation.', { id: 8 })}
       <div class="care-summary" data-care-summary>
         <b>Your request:</b>
         <span data-sum="who">${img('care-ico-users.svg', 16)}<span></span></span>
@@ -232,7 +232,7 @@ const steps = [
       </div>
       <div class="care-allen">
         <img src="/v3/care-avatar-allen.png" alt="" width="56" height="56">
-        <p><b>Allen, Care Manager</b><span>I’ll personally review your request and help you find the right Caregiver.</span></p>
+        <p><b>Allen, Care Manager</b><span>I’ll personally review your request and help you find the right caregiver.</span></p>
       </div>
       <div class="care-fields">
         ${input('name', 'Your full name', 'type="text" autocomplete="name" placeholder="Jane Doe"', 'Please enter your full name.')}
@@ -255,9 +255,9 @@ const steps = [
       <div class="care-badge care-badge--ok">${img('care-check-circle-30.svg', 30)}</div>
       ${head('Thank you', 'Thank you for completing your Care Request. Here’s what to expect.', '', { big: true, ok: true, id: 9 })}
       <ol class="care-next">
-        <li><i class="care-next-i care-next-i--on">${img('care-phone-white.svg', 22)}</i><p><b>Step 1 · A member of our Care Team calls you</b><span>Within 24 hours, and oftentimes sooner.</span></p></li>
+        <li><i class="care-next-i care-next-i--on">${img('care-phone-white.svg', 22)}</i><p><b>Step 1 · A member of our care team calls you</b><span>Within 24 hours, and oftentimes sooner.</span></p></li>
         <li><i class="care-next-i">${img('care-ico-video.svg', 22)}</i><p><b>Step 2 · Free consultation with Allen</b><span>By phone or Zoom.</span></p></li>
-        <li><i class="care-next-i">${img('care-ico-users.svg', 22)}</i><p><b>Step 3 · Meet your Caregiver</b><span>Before service begins.</span></p></li>
+        <li><i class="care-next-i">${img('care-ico-users.svg', 22)}</i><p><b>Step 3 · Meet your caregiver</b><span>Before service begins.</span></p></li>
       </ol>
       <div class="care-cta">
         <a class="btn btn--phone" href="${TEL}"><i class="chip"><span class="ico"><img class="d" src="/v3/btn-phone.svg" alt="" width="18" height="18"><img class="h" src="/v3/btn-phone-hover.svg" alt="" width="18" height="18"></span></i><span>${PHONE}</span></a>
@@ -286,12 +286,14 @@ export const shell = (VISUALS, steps, o) => `<section class="care" id="${o.id}" 
     <header class="care-head">
       <div class="care-top">
         <p class="care-stepno" data-care-stepno aria-live="polite">${o.stepno}</p>
+        <p class="care-lead" data-care-lead hidden>Veterans Program</p>
         <p class="care-help">${img('care-ico-phone.svg', 16)}<span>Questions?</span><a href="${TEL}">${PHONE}</a></p>
       </div>
       <div class="care-prog" role="progressbar" aria-label="Form progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i data-care-bar></i></div>
     </header>
     <form class="care-form" novalidate data-care-form>
       <p class="sr" role="alert" data-care-alert></p>
+      <input type="hidden" name="lead_source" value="Website"><input type="hidden" name="hcsb" value="">
   ${steps.join('\n  ')}
     </form>
   </div>
@@ -302,8 +304,8 @@ const body = shell(VISUALS, steps, { id: 'care-request', node: '967:5593', stepn
 
 export default {
   route: '/care-request',
-  title: 'Request Care | 24 Hour Caregivers',
-  desc: 'Answer a few quick questions about your situation, and someone from our Care Team will respond to your inquiry within 24 hours.',
+  title: 'Request Home Care | 24 Hour Caregivers',
+  desc: 'Tell us about your loved one, and a member of our care team will call you within 24 hours. The consultation is free, with no commitment to start care.',
   header: false,
   footer: false,
   body,

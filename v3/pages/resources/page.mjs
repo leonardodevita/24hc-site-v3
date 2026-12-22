@@ -18,7 +18,7 @@ export default {
       view: () => 'Explore this area →',
       first: { t: 'Eldercare Locator', d: 'A free national directory of local services for older adults and their families. (800) 677-1116 · eldercare.acl.gov →', href: ext('eldercare.acl.gov') } }),
     // 05 · Paying for care: image + list
-    photo('hero-laugh.webp', 'A client and her Caregiver laughing together on the sofa', '50% 30%'),
+    photo('hero-laugh.webp', 'A client and her caregiver laughing together on the sofa', '50% 30%'),
     sec('careers/06-role.html', $ => {
       $.id('paying').text('.why00-eyebrow', 'Paying for care').text('h2', 'Financial Resources for Home Care')
         .text('.why00-lead', 'Long-term care insurance may help cover nonmedical home care. 24 Hour Caregivers works with most long-term care insurance providers. Call us to find out if you’re eligible for home care benefits with your policy.').after('.why00-lead', '<p class="why00-lead np-lead2">Medicare may cover part-time home health care, when ordered by a doctor. It does not pay for nonmedical home care.</p>')
@@ -42,7 +42,7 @@ export default {
     // 07 · Rights and safety: authority card + list
     sec('hub/08-faq.html', $ => {
       $.id('rights').cls('np-static').text('.hub08-eyebrow', 'Rights and safety').text('.hub08-left h2', 'Checking a Caregiver and Reporting Concerns')
-        .text('.hub08-sub', 'California licenses home care organizations and keeps a public registry of background-checked Home Care Aides. Every 24 Hour Caregivers Caregiver is background-checked and listed on California’s Home Care Aide Registry.')
+        .text('.hub08-sub', 'California licenses home care organizations and keeps a public registry of background-checked Home Care Aides. Every 24 Hour Caregivers caregiver is background-checked and listed on California’s Home Care Aide Registry.')
         .text('.hub08-help-h', 'Home Care Services Bureau').text('.hub08-help-p', 'Licenses home care organizations in California and takes complaints.').text('.hub08-help .btn', '(877) 424-5778').hrefs('.hub08-help .btn', 'tel:+18774245778').count('.hub08-item', 1);
       $.one('.hub08-acc').removeAttribute('data-s15-accordion');
       const rows = [['California Home Care Aide Registry', 'Search by name and ID number to confirm that a Home Care Aide is registered with the state.', link('ccld.dss.ca.gov/hcsregistry', ext('www.ccld.dss.ca.gov/hcsregistry'))]
@@ -53,10 +53,10 @@ export default {
     sec('hub/09-blog.html', $ => {
       $.cls('dk').text('.hub09-eyebrow', 'From our blog').text('.hub09-head h2', 'Explore Our Guides for Families New to Home Care').remove('.hub09-sub').text('.hub09-top > .btn', 'Explore Our Blog');
       const b = $.one('.hub09-top > .btn'); b.setAttribute('class', 'btn btn--inverse'); b.querySelectorAll('img')[0].setAttribute('src', '/v3/btn-arrow-right-a.svg'); b.querySelectorAll('img')[1].setAttribute('src', '/v3/btn-arrow-right-inv-hover.svg');
-      const a = [['Paying for care', 'Medicare vs. Medicaid vs. Long-Term Care Insurance for Home Care', 'Which of the three programs can help pay for nonmedical home care, and where each one stops.', 'Dec 4, 2026'], ['Dementia & Alzheimer’s care', 'Sundowning in Dementia: Symptoms, Causes, and How to Help', 'Why confusion and restlessness can get worse later in the day, and ways to ease evenings at home.', 'Nov 17, 2026'], ['Planning for care', 'When Is It Time to Get a Caregiver for an Elderly Parent?', 'Seven signs a parent may need help at home, and how to choose the right level of care.', 'Nov 27, 2026']];
+      const a = [['Paying for care', 'Medicare vs. Medicaid vs. Long-Term Care Insurance for Home Care', 'Which of the three programs can help pay for nonmedical home care, and where each one stops.', 'Dec 4, 2026'], ['Dementia & Alzheimer’s care', 'Sundowning in Dementia: Symptoms, Causes, and How to Help', 'Why confusion and restlessness can get worse later in the day, and ways to ease evenings at home.', 'Nov 17, 2026'], ['Planning for care', 'When Is It Time to Get a caregiver for an Elderly Parent?', 'Seven signs a parent may need help at home, and how to choose the right level of care.', 'Nov 27, 2026']];
       $.all('.hub09-card').forEach((c, i) => { c.querySelector('.hub09-card-tag').set_content(esc(a[i][0])); c.querySelector('h3').set_content(esc(a[i][1])); c.querySelector('.hub09-card-text').set_content(esc(a[i][2])); c.querySelector('time').set_content(a[i][3]); });
     }),
     faq({ h2: 'Common Questions From Families', qs: faqRefs(['5.5', '6.3']) }),
-    finalCta({ agreement: 'a', h2: 'Still Have Questions? Our Care Team Can Help.', sub: 'Our experienced Care Team will help you sort through your options and plan the next step.' }),
+    finalCta({ agreement: 'a', h2: 'Still Have Questions? Our care team Can Help.', sub: 'Our experienced care team will help you sort through your options and plan the next step.' }),
   ].join('\n'),
 };

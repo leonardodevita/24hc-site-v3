@@ -7,8 +7,8 @@ const PARTS = ['03-hero', '04-decision', '05-apart', '05z-photo', '06-proof', '0
 
 export default {
   route: '/why-us',
-  title: 'Why Us | 24 Hour Caregivers',
-  desc: '24 Hour Caregivers has built our reputation by upholding exceptional standards in home care service. We deeply value our clients and our community—that’s why we take the time to get to know you, and find the best solution for every family’s home care needs.',
+  title: 'Why Choose 24 Hour Caregivers | California Home Care',
+  desc: 'Family-owned since 2008. See why California families choose us for compassionate care, caregiver matching, and no commitment. Free consultation.',
   body: () => [
     ...PARTS.map(p => sec(`whyus/${p}.html`)),
     // New section requested by McKenzie (12/18): FAQ between the testimonials and Helpful Guides.

@@ -2,24 +2,24 @@
 // Layout: v3/pages/_service/template.mjs. Photos and tile icons are reused from assets/v3 (there is no Figma frame for this page).
 export default {
   route: '/services/hospice-care',
-  title: 'In-Home Hospice Care Support in California | 24 Hour Caregivers',
-  desc: 'Nonmedical comfort care that works alongside your loved one’s hospice team.',
+  title: 'In-Home Hospice Care Support | 24 Hour Caregivers',
+  desc: 'Nonmedical bedside care alongside your loved one’s hospice team, with help bathing, repositioning, meals, and companionship at home. Free consultation.',
   crumb: 'Hospice Care',
   hero: {
     h1: 'In-Home Hospice Care Support in California',
     sub: 'Nonmedical comfort care that works alongside your loved one’s hospice team.',
-    body: 'When a loved one is in hospice care, every day at home matters. A Caregiver can provide comfort, companionship, and help with daily needs between hospice visits, so your family can spend more time together.',
+    body: 'When a loved one is in hospice care, every day at home matters. A caregiver can provide comfort, companionship, and help with daily needs between hospice visits, so your family can spend more time together.',
     form: {
       photo: '06-photo-hospice.webp',
       alt: 'A Caregiver comforting a client at home',
       head: 'Supporting a Loved One in Hospice?',
-      sub: 'Tell us about your loved one’s needs and the hospice care plan. Our Care Team will call you within 24 hours.'
+      sub: 'Tell us about your loved one’s needs and the hospice care plan. Our care team will call you within 24 hours.'
     }
   },
   about: {
     eyebrow: 'About hospice care support',
     h2: 'Hospice Caregivers for Comfort at Home',
-    sub: 'Your hospice or palliative care provider manages medical care and visits on a set schedule. Between those visits, a Caregiver can stay with your loved one to help with personal care and comfort. Caregivers often assist with:',
+    sub: 'Your hospice or palliative care provider manages medical care and visits on a set schedule. Between those visits, a caregiver can stay with your loved one to help with personal care and comfort. Caregivers often assist with:',
     big: {
       photo: '16-article-chf.webp',
       title: 'Comfort & Companionship',
@@ -70,7 +70,7 @@ export default {
         photo: 'hero-client.webp',
         alt: 'A Caregiver with a client at home',
         title: 'Part-Time or Full-Time Care',
-        lead: 'A Caregiver works set hours during the day.',
+        lead: 'A caregiver works set hours during the day.',
         best: 'Best when your loved one:',
         items: [
           'Needs help with personal care a few times a day',
@@ -103,7 +103,7 @@ export default {
   signs: {
     eyebrow: 'When to consider hospice support',
     h2: 'Signs Your Family May Need Help During Hospice Care',
-    sub: 'Hospice teams visit on a brief schedule, and families often provide the rest of the care. Consider bringing in a Caregiver when:',
+    sub: 'Hospice teams visit on a brief schedule, and families often provide the rest of the care. Consider bringing in a caregiver when:',
     items: [
       'Your loved one should not be left alone between hospice visits',
       'Family members are missing sleep to provide care overnight',
@@ -132,24 +132,24 @@ export default {
       {
         title: 'Meet Your Caregiver',
         tag: 'Compatibility matching',
-        text: 'We match your loved one with a Caregiver experienced in supporting clients in hospice care. You can request a meet-and-greet before care begins.'
+        text: 'We match your loved one with a caregiver experienced in supporting clients in hospice care. You can request a meet-and-greet before care begins.'
       },
       {
         title: 'Begin Service',
         tag: 'Simple agreement',
-        text: 'You sign a basic service agreement, and your Caregiver starts on the arranged schedule. You will have their cell phone number to coordinate changes.'
+        text: 'You sign a basic service agreement, and your caregiver starts on the arranged schedule. You will have their cell phone number to coordinate changes.'
       },
       {
         title: 'Care on Your Terms',
         tag: 'No commitment',
-        text: 'There is no long-term contract. To change or stop care, give us 24 hours’ notice. This is a courtesy for your Caregiver’s schedule.'
+        text: 'There is no long-term contract. To change or stop care, give us 24 hours’ notice. This is a courtesy for your caregiver’s schedule.'
       }
     ]
   },
   match: {
-    eyebrow: 'Caregiver matching',
+    eyebrow: 'CAREGIVER MATCHING',
     h2: 'Hospice Caregivers Matched to Your Family',
-    sub: 'Near the end of life, trust and comfort matter most. With Caregiver Compatibility Matching, we look beyond location and availability to find a Caregiver with hospice experience who respects your family’s needs and wishes.',
+    sub: 'Near the end of life, trust and comfort matter most. With Caregiver Compatibility Matching, we look beyond location and availability to find a caregiver with hospice experience who respects your family’s needs and wishes.',
     tags: [
       'Hospice support',
       'Personal care',
@@ -164,20 +164,20 @@ export default {
   ltc: {
     eyebrow: 'Long-term care insurance',
     h2: 'Long-Term Care Insurance and Hospice Support at Home',
-    body: 'Many long-term care policies include benefits for nonmedical home care, which can help cover a Caregiver between hospice visits. Our team can help you understand your policy and prepare the documents your insurance provider may request.'
+    body: 'Many long-term care policies include benefits for nonmedical home care, which can help cover a caregiver between hospice visits. Our team can help you understand your policy and prepare the documents your insurance provider may request.'
   },
   faq: {
     eyebrow: 'Frequently asked questions',
     h2: 'Hospice Care Support FAQ',
-    sub: 'Answers to common questions about hospice support, scheduling, and Caregivers.',
+    sub: 'Answers to common questions about hospice support, scheduling, and caregivers.',
     questions: [
       'Do you provide hospice care?',
       'What is the difference between hospice and palliative care?',
       'Does hospice cover 24-hour care at home?',
-      'Can a Caregiver stay overnight?',
+      'Can a caregiver stay overnight?',
       'How quickly can care begin?',
       'How much does in-home hospice support cost?',
-      'Are your Caregivers employees or contractors?'
+      'Are your caregivers employees or contractors?'
     ]
   },
   blog: {

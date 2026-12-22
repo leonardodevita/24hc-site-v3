@@ -2,24 +2,24 @@
 // Layout: v3/pages/_service/template.mjs. Photos and tile icons are reused from assets/v3 (there is no Figma frame for this page).
 export default {
   route: '/services/24-hour-home-care',
-  title: '24-Hour Home Care in California | 24 Hour Caregivers',
-  desc: 'Around-the-clock, live-in, and overnight care for seniors and adults with disabilities.',
+  title: '24-Hour & Live-In Home Care | 24 Hour Caregivers',
+  desc: 'Compassionate 24-hour, live-in, and overnight care at home from professional caregivers in California. No commitment. Request a free consultation.',
   crumb: '24-Hour Home Care',
   hero: {
     h1: '24-Hour Home Care in California',
     sub: 'Around-the-clock, live-in, and overnight care for seniors and adults with disabilities.',
-    body: 'A Caregiver can be with your loved one at any hour. We’ll help you choose the right type of care, then match you to the best Caregiver for your family’s needs.',
+    body: 'A caregiver can be with your loved one at any hour. We’ll help you choose the right type of care, then match you to the best caregiver for your family’s needs.',
     form: {
       photo: '06-photo-24-hour.jpg',
       alt: 'A Caregiver with a client at home',
       head: 'Need 24-Hour or Overnight Care?',
-      sub: 'Tell us about your loved one’s needs and the schedule you have in mind. Our Care Team will call you within 24 hours.'
+      sub: 'Tell us about your loved one’s needs and the schedule you have in mind. Our care team will call you within 24 hours.'
     }
   },
   about: {
     eyebrow: 'About 24-hour home care',
     h2: 'Flexible Options for Live-In Senior Care',
-    sub: 'Our Caregivers provide nonmedical help with daily life, so your loved one can stay safe at home. Caregivers often assist with:',
+    sub: 'Our caregivers provide nonmedical help with daily life, so your loved one can stay safe at home. Caregivers often assist with:',
     big: {
       photo: 'hero-embrace.webp',
       title: 'Around-the-Clock Supervision',
@@ -64,13 +64,13 @@ export default {
   fit: {
     eyebrow: 'Find the right fit',
     h2: '24-Hour, Live-In, or Overnight Care?',
-    sub: 'All three care schedules keep a Caregiver nearby when your loved one needs them most.',
+    sub: 'All three care schedules keep a caregiver nearby when your loved one needs them most.',
     cards: [
       {
         photo: '16-article-chf.webp',
         alt: 'A Caregiver with a client at home',
         title: '24-Hour Care',
-        lead: 'A small team of Caregivers works in shifts, so someone is always awake.',
+        lead: 'A small team of caregivers works in shifts, so someone is always awake.',
         best: 'Best when your loved one:',
         items: [
           'Needs help at any hour, including overnight',
@@ -82,22 +82,22 @@ export default {
         photo: 'hero-laugh.webp',
         alt: 'A Caregiver with a client at home',
         title: 'Live-In Care',
-        lead: 'One Caregiver stays in the home for several days at a time, with a private room and scheduled rest.',
+        lead: 'One caregiver stays in the home for several days at a time, with a private room and scheduled rest.',
         best: 'Best when your loved one:',
         items: [
           'Needs help from morning to evening',
           'Usually sleeps through the night',
-          'Has a spare room for the Caregiver'
+          'Has a spare room for the caregiver'
         ]
       },
       {
         photo: '12-photo-together.webp',
         alt: 'A Caregiver with a client at home',
         title: 'Overnight Care',
-        lead: 'A Caregiver covers the late night and early morning hours.',
+        lead: 'A caregiver covers the late night and early morning hours.',
         best: 'Best when your loved one:',
         items: [
-          'Has family or a Caregiver who can help during the day',
+          'Has family or a caregiver who can help during the day',
           'Needs help with bathroom visits or repositioning at night',
           'Becomes restless or confused after dark'
         ]
@@ -144,24 +144,24 @@ export default {
       {
         title: 'Meet Your Caregivers',
         tag: 'Compatibility matching',
-        text: 'For 24-hour care, we match a small team of Caregivers who provide care in shifts. You can request a meet-and-greet before care begins.'
+        text: 'For 24-hour care, we match a small team of caregivers who provide care in shifts. You can request a meet-and-greet before care begins.'
       },
       {
         title: 'Begin Service',
         tag: 'Simple agreement',
-        text: 'You sign a basic service agreement, and your Caregivers start on the arranged schedule. You will have their cell phone numbers to coordinate changes.'
+        text: 'You sign a basic service agreement, and your caregivers start on the arranged schedule. You will have their cell phone numbers to coordinate changes.'
       },
       {
         title: 'Care on Your Terms',
         tag: 'No commitment',
-        text: 'There is no long-term contract. To change or stop care, simply give us one day’s notice. This is a courtesy for your Caregivers’ schedule.'
+        text: 'There is no long-term contract. To change or stop care, simply give us one day’s notice. This is a courtesy for your caregivers’ schedule.'
       }
     ]
   },
   match: {
-    eyebrow: 'Caregiver matching',
+    eyebrow: 'CAREGIVER MATCHING',
     h2: 'Caregivers Matched to Your Loved One',
-    sub: 'Your loved one may spend many hours a day with their Caregivers. With Caregiver Compatibility Matching, we look beyond location and availability to find people who suit their needs and personality.',
+    sub: 'Your loved one may spend many hours a day with their caregivers. With Caregiver Compatibility Matching, we look beyond location and availability to find people who suit their needs and personality.',
     tags: [
       '24-hour care',
       '[specialty]',
@@ -181,15 +181,15 @@ export default {
   faq: {
     eyebrow: 'Frequently asked questions',
     h2: '24-Hour Home Care FAQ',
-    sub: 'Answers to common questions about cost, scheduling, and Caregivers.',
+    sub: 'Answers to common questions about cost, scheduling, and caregivers.',
     questions: [
       'What is the difference between 24-hour care and live-in care?',
       'How much does 24-hour home care cost?',
-      'How many Caregivers does 24-hour care need?',
-      'Can Caregivers help with bathroom visits and mobility at night?',
+      'How many caregivers does 24-hour care need?',
+      'Can caregivers help with bathroom visits and mobility at night?',
       'How quickly can 24-hour care begin?',
       'How do the deposit and cancellation work?',
-      'Are your Caregivers employees or contractors?'
+      'Are your caregivers employees or contractors?'
     ]
   },
   blog: {

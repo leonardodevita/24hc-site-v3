@@ -8,8 +8,8 @@ import { REVIEWS } from '../../lib/reviews.mjs';
 import { FAQS } from '../../lib/faqs.mjs';
 // FAQ numbers per service page, from the copy doc ([FAQ Accordion] line of each page). Questions and answers: 24HC FAQ List (core).
 const FAQ_NUMS = {
-  '/services/24-hour-home-care': ['1.1', '1.2', '1.5', '2.5', '2.6', '2.7', '2.9', '3.4', '4.4', '5.2', '5.3', '7.3'],
-  '/services/home-care-and-companionship': ['1.1', '1.2', '2.1', '2.3', '2.9', '3.1', '3.2', '3.3', '3.5', '4.4', '5.3'],
+  '/services/24-hour-home-care': ['1.1', '1.2', '1.5', '2.5', '2.6', '2.7', '2.9', '3.4', '4.4', '5.2', '5.3', '5.10', '7.3'],
+  '/services/home-care-and-companionship': ['1.1', '1.2', '1.9', '2.1', '2.3', '2.9', '3.1', '3.2', '3.3', '3.5', '4.4', '5.3'],
   '/services/dementia-and-alzheimers-care': ['1.1', '1.2', '2.6', '2.9', '4.4', '4.6', '5.3', '7.1', '7.2', '7.3'],
   '/services/post-hospital-care': ['1.1', '1.2', '2.2', '2.9', '2.12', '3.2', '3.3', '3.5', '4.4', '5.3', '7.4', '7.5'],
   '/services/respite-care': ['1.1', '1.2', '2.7', '2.8', '2.9', '2.10', '4.4', '5.3', '7.6', '7.7', '7.8'],
@@ -63,7 +63,7 @@ const SERVICES = {
   resp: ['Respite Care', '/services/respite-care'],
   hosp: ['Hospice Care', '/services/hospice-care'],
 };
-const CITIES = ['Los Angeles', 'Pasadena', 'San Diego', 'Palm Desert', 'Orange County', 'Sherman Oaks', 'Santa Clarita Valley', 'Thousand Oaks', 'Redondo Beach', 'Beverly Hills', 'San Bernardino', 'Antelope Valley', 'Long Beach', 'Fresno', 'Santa Rosa', 'Bakersfield'];
+const CITIES = ['Thousand Oaks', 'Los Angeles', 'Pasadena', 'San Diego', 'Palm Desert', 'Orange County', 'Sherman Oaks', 'Santa Clarita Valley', 'Redondo Beach', 'Beverly Hills', 'San Bernardino', 'Antelope Valley', 'Long Beach', 'Fresno', 'Santa Rosa', 'Bakersfield'];
 const INSURERS = ['MetLife', 'Genworth', 'John Hancock', 'MassMutual', 'Mutual of Omaha', 'Bankers Life'];
 const FACTORS = ['Condition-specific needs', 'Mobility needs', 'Personality', 'Language preference', 'Cultural fit', 'Gender preference', 'Interests and hobbies', 'Schedule'];
 const TESTIMONIALS = [
@@ -202,7 +202,7 @@ export default function renderService(d) {
         <ul class="s05-assurances">
           <li class="s05-assure"><span class="s05-ico s05-ico--36" aria-hidden="true"><img src="/v3/05-icon-consultation.svg" alt="" style="left:4.16%;top:9.15%;width:91.68%;height:81.7%"></span><span class="s05-assure-text">Free consultation</span></li>
           <li class="s05-assure"><span class="s05-ico s05-ico--36" aria-hidden="true"><img src="/v3/05-icon-no-contract.svg" alt="" style="left:12.58%;top:4.17%;width:74.84%;height:91.66%"></span><span class="s05-assure-text">No long-term contract</span></li>
-          <li class="s05-assure"><span class="s05-ico s05-ico--36" aria-hidden="true"><img src="/v3/05-icon-agreement.svg" alt="" style="left:11.3%;top:4.17%;width:77.4%;height:91.66%"></span><span class="s05-assure-text s05-assure-text--narrow">You pay nothing until you sign the service agreement</span></li>
+          <li class="s05-assure"><span class="s05-ico s05-ico--36" aria-hidden="true"><img src="/v3/05-icon-agreement.svg" alt="" style="left:11.3%;top:4.17%;width:77.4%;height:91.66%"></span><span class="s05-assure-text s05-assure-text--narrow">You pay nothing until you sign a service agreement</span></li>
         </ul>
       </div>
     </div>
@@ -271,7 +271,7 @@ export default function renderService(d) {
           ${btnPrimary('Request Care')}
           ${btnPhone('Call ' + PHONE)}
         </div>
-        <p class="svc10-note">Consultations are always free. You pay nothing until you sign the service agreement.</p>
+        <p class="svc10-note">Consultations are always free. You pay nothing until you sign a service agreement.</p>
       </div>
       <div class="svc10-profile" data-node-id="966:6057">
         <div class="svc10-photo"><img src="/v3/11-photo-marlene.jpg" alt="" width="400" height="400" loading="lazy"></div>
@@ -302,7 +302,7 @@ export default function renderService(d) {
     <div class="svc11-wall">
       <div class="svc11-col">
         ${quote({ ...(REVIEWS[d.route] || TESTIMONIALS)[0], w: 320 })}
-        ${photo('12-photo-together.webp', 'A Caregiver and a client sitting together by the pool, arms around each other')}
+        ${photo('12-photo-together.webp', 'A caregiver and a client sitting together by the pool, arms around each other')}
       </div>
       <div class="svc11-col svc11-col--low">
         ${photo('12-photo-companionship.webp', 'A Caregiver folding laundry in a client’s living room')}
@@ -365,7 +365,7 @@ export default function renderService(d) {
       <header class="svc14-head">
         <p class="svc00-eb svc00-eb--pill">${esc(blog.eyebrow)}</p>
         <h2 class="svc00-h2 svc14-h2 serif">${esc(blog.h2)}</h2>
-        <p class="svc14-sub">Practical advice from our Care Team, from the 24 Hour Caregivers blog.</p>
+        <p class="svc14-sub">Practical advice from our care team, from the 24 Hour Caregivers blog.</p>
       </header>
       ${btnSecondary('See More Articles', '/blog')}
     </div>
@@ -405,7 +405,7 @@ export default function renderService(d) {
     <header class="svc16-head">
       <p class="svc00-eb svc00-eb--pad">${esc(final.eyebrow)}</p>
       <h2 class="svc16-h2 serif"${w(final.h2w)}>${esc(final.h2)}</h2>
-      <p class="svc16-lead">You don’t have to do this alone. Our Care Team is a phone call or a click away.</p>
+      <p class="svc16-lead">You don’t have to do this alone. Our care team is a phone call or a click away.</p>
     </header>
     <div class="svc16-paths">
       <div class="svc16-path svc16-path--call d16-call" data-node-id="966:6355">
@@ -418,7 +418,7 @@ export default function renderService(d) {
       </div>
       ${whoCard()}
     </div>
-    <p class="svc16-note">Free consultation. No commitment. You pay nothing until you sign the service agreement.</p>
+    <p class="svc16-note">Free consultation. No commitment. You pay nothing until you sign a service agreement.</p>
   </div>
 </section>`;
 }

@@ -8,6 +8,7 @@
   var form = $('[data-care-form]'), steps = $$('.care-step'), head = $('.care-head'), bar = $('[data-care-bar]'), prog = $('.care-prog');
   var stepno = $('[data-care-stepno]'), alertBox = $('[data-care-alert]'), photos = $$('.care-photo'), ctxs = $$('.care-ctx');
   var LAST = steps.length - 1, QUESTIONS = LAST - 1, i = 0, timer = 0, pointer = false, app = card.hasAttribute('data-care-app');
+  var OFFSET = 0; /* 1 when the first step was already answered on the Careers page: the application then counts 2 of 8 to 8 of 8 */
   var RULES = {
     zip: function (v) { return /^\d{5}$/.test(v.trim()); },
     name: function (v) { return v.trim().length >= 2 && /[A-Za-zÀ-ɏ]/.test(v); },
@@ -27,11 +28,11 @@
     i = n; s.hidden = false; s.classList.add('is-in'); s.classList.toggle('is-back', !!back);
     photos.forEach(function (p, k) { p.classList.toggle('is-on', k === i); });
     ctxs.forEach(function (c, k) { c.hidden = k !== i; });
-    var pct = i === 0 ? 0 : Math.min(i, QUESTIONS) / QUESTIONS * 100;
+    var pct = i === 0 ? 0 : (Math.min(i, QUESTIONS) + OFFSET) / (QUESTIONS + OFFSET) * 100;
     bar.style.width = pct + '%'; prog.setAttribute('aria-valuenow', Math.round(pct));
     var label = s.getAttribute('data-label').split('|');
     stepno.innerHTML = '<b></b><span aria-hidden="true">·</span><span></span>';
-    stepno.firstChild.textContent = label.length > 1 ? label[0] : 'Step ' + i + ' of ' + QUESTIONS;
+    stepno.firstChild.textContent = label.length > 1 ? label[0] : 'Step ' + (i + OFFSET) + ' of ' + (QUESTIONS + OFFSET);
     stepno.lastChild.textContent = label[label.length - 1];
     stepno.children[1].hidden = stepno.lastChild.hidden = !stepno.lastChild.textContent;
     alertBox.textContent = '';
@@ -156,6 +157,26 @@
     if (embedded) parent.postMessage({ care: 'who', who: keyOf(e.target.value) }, location.origin);
   });
   addEventListener('message', function (e) { if (e.origin === location.origin && e.data && e.data.care === 'set-who') setWho(e.data.who, true); });
-  var q = new URLSearchParams(location.search).get('who');
+  var params = new URLSearchParams(location.search), q = params.get('who');
   if (q) setWho(q, true);
+  /* Lead source: the Veterans page opens the same form with ?lead=veterans. It travels as a hidden field and shows as a small tag in the top bar. */
+  function setLead(v) {
+    var el = form.elements.lead_source; if (!el) return;
+    el.value = v === 'veterans' ? 'Veterans Program' : 'Website';
+    var tag = $('[data-care-lead]'); if (tag) tag.hidden = v !== 'veterans';
+  }
+  setLead(params.get('lead'));
+  addEventListener('message', function (e) { if (e.origin === location.origin && e.data && e.data.care === 'set-lead') setLead(e.data.lead); });
+  /* Coming from the Careers form: fill what was already answered and start at the next step. */
+  if (app && params.get('from') === 'careers') {
+    var got = null; try { got = JSON.parse(sessionStorage.getItem('car-apply')); } catch (err) { got = null; }
+    if (got && got.name) {
+      OFFSET = 1;
+      form.elements.name.value = got.name; form.elements.phone.value = got.phone;
+      if (/^\d{5}$/.test(got.city)) form.elements.zip.value = got.city; else form.elements.city.value = got.city;
+      var y = form.elements.years; y.removeAttribute('data-rule'); y.removeAttribute('maxlength'); y.value = got.experience;
+      if (form.elements.hcsb) form.elements.hcsb.value = got.hcsb;
+      show(1);
+    }
+  }
 })();

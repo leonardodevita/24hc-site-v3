@@ -1,0 +1,36 @@
+/* Location template, 2026-12-22 version (Pasadena): stats strip above the video, five steps, light careers panel */
+.loc05--strip { background: #f3ece1; }
+.v3 .loc05--strip .loc05-glow { display: none; }
+.v3 .loc05--strip .loc05-frame { display: flex; flex-direction: column; gap: 32px; padding: 72px 80px; }
+.v3 .loc05--strip .loc05-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; align-self: stretch; white-space: normal; }
+.v3 .loc05--strip .loc05-stat { flex-direction: column; align-items: flex-start; gap: 4px; padding: 2px 32px; border-radius: 0; background: none; box-shadow: none; border-left: 1px solid #d9cfbf; }
+.v3 .loc05--strip .loc05-stat:first-child { padding-left: 0; border: 0; }
+.v3 .loc05--strip .loc05-n { font-size: 48px; line-height: 54px; }
+.v3 .loc05--strip .loc05-video { width: 100%; height: 520px; }
+.v3 .loc05--strip .loc05-poster, .v3 .loc05--strip .loc05-shade { left: 0; top: 0; width: 100%; height: 100%; }
+.v3 .loc05--strip .loc05-poster { object-position: 50% 14%; }
+@media (min-width: 1024px) {
+  .loc05--strip .loc05-ring--lg { left: calc(50% - 110px); top: calc(50% - 110px); } .loc05--strip .loc05-ring--sm { left: calc(50% - 82px); top: calc(50% - 82px); } .loc05--strip .loc05-playbtn { left: calc(50% - 56px); top: calc(50% - 56px); }
+  .loc05--strip .loc05-caption { left: 48px; bottom: 44px; }
+}
+.loc06--new { background: #fff; }
+.v3 .loc08--five { background: #f3ece1; }
+.v3 .loc08--five .loc08-tag { font: 700 13px/16px var(--sans); letter-spacing: 1.04px; text-transform: uppercase; color: #b85c00; }
+@media (min-width: 1024px) { .v3 .loc08--five .loc08-step:last-child { grid-column: 1 / -1; border-top: 1px solid #d9cfbf; border-right: 0; } }
+.v3 .pg-pasadena .loc15b-panel, .pg-pasadena .loc15b-panel { background: #ffe9cc; }
+.pg-pasadena .loc15b-glow { display: none; }
+.v3.pg-pasadena .loc15b-eyebrow { color: var(--primary); } .v3.pg-pasadena .loc15b-h2 { color: var(--navy); } .v3.pg-pasadena .loc15b-p { color: var(--body); }
+.pg-pasadena .loc15b-ctas { flex-wrap: wrap; gap: 14px; }
+.pg-pasadena .loc15b-ring { border-color: rgba(53, 55, 123, .4); }
+.pg-pasadena .loc12-help { gap: 14px; }
+.faq-more { margin-top: 4px; }
+.v3 .faq-in { color: var(--primary); text-decoration: underline; text-decoration-color: rgba(53, 55, 123, .4); text-underline-offset: 3px; font-weight: 600; }
+.v3 .faq-in:hover { text-decoration-color: var(--accent); }
+/* Employment Application: job scam notice on the first screen */
+.care-beware { display: flex; gap: 16px; max-width: 640px; padding: 18px 20px; border-radius: 16px; background: #fff4e3; text-align: left; }
+.care-beware img { flex: none; } .care-beware h3 { font: 700 16px/24px var(--sans); color: #1b1d45; } .care-beware p { font: 400 14px/21px var(--sans); color: #4a4c68; }
+@media (max-width: 767px) { .v3 .loc05--strip .loc05-frame { padding: 48px var(--pad); } .v3 .loc05--strip .loc05-stats { grid-template-columns: 1fr 1fr; gap: 24px 16px; } .v3 .loc05--strip .loc05-stat { padding: 0; border: 0; } .v3 .loc05--strip .loc05-n { min-width: 0; font-size: 40px; line-height: 46px; } .v3 .loc05--strip .loc05-video { height: auto; } .care-beware { flex-direction: column; gap: 8px; } }
+@media (min-width: 768px) and (max-width: 1023px) { .v3 .loc05--strip .loc05-frame { padding: 64px var(--pad); } .v3 .loc05--strip .loc05-stat { padding: 0 16px; } .v3 .loc05--strip .loc05-n { font-size: 38px; line-height: 44px; } .v3 .loc05--strip .loc05-video { height: auto; } }
+/* Veterans page: shared sections */
+.v3.pg-veterans .np-areas-note { font: 400 15px/23px var(--sans); letter-spacing: 0; text-transform: none; color: rgba(255, 255, 255, .84); }
+.v3 .vt12 { background: #f3f3fa; }

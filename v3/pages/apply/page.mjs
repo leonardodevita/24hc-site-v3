@@ -6,14 +6,14 @@ const { esc, img, head, badge, primary, hintEnter, foot, err, tile, chip, input,
 
 const VISUALS = [
   { node: '1100:3027', photo: 'care-photo-00.webp', crop: [286.81, 124.29], ctx: `${ratings}<p class="care-ctx-l">Serving California families since 2008.</p>` },
-  { node: '1100:3140', photo: 'care-photo-01.webp', crop: [224.94, 47.5], ctx: `${kicker('dollar', 'Competitive pay')}<p class="care-ctx-t">We offer fair wages based on experience, acknowledging the unique skills and dedication of our caregivers.</p>` },
-  { node: '1100:3243', photo: 'care-photo-03.webp', ctx: `${kicker('book', 'Ongoing training')}<p class="care-ctx-t">We’re partnering with CareAcademy, the nation’s largest online care training provider.</p>` },
-  { node: '1100:3188', photo: 'care-photo-02.webp', crop: [266.5, 74.79], ctx: `${kicker('calendar', 'Flexible scheduling')}<p class="care-ctx-t">We provide flexible scheduling options to fit your lifestyle, offering both day and night shifts.</p>` },
-  { node: '1102:3474', photo: 'car-03-photo.jpg', ctx: `${kicker('users', 'Friendly working environment')}<p class="care-ctx-t">We nurture a friendly atmosphere where teamwork and mutual respect come first.</p>` },
-  { node: '1100:3427', photo: 'care-photo-06.png', crop: [117.45, 0.06], map: true, ctx: `${kicker('map-pin', 'Los Angeles home care agency')}<p class="care-ctx-t">As part of our Los Angeles home care agency, you’ll receive on-going training, support, and competitive compensation.</p>` },
+  { node: '1100:3140', photo: 'care-photo-01.webp', crop: [224.94, 47.5], ctx: `${kicker('dollar', 'Competitive pay')}<p class="care-ctx-t">Your pay reflects your experience and qualifications, along with each client’s care needs, location, and schedule.</p>` },
+  { node: '1100:3243', photo: 'care-photo-03.webp', ctx: `${kicker('book', 'Ongoing training')}<p class="care-ctx-t">We have partnered with CareAcademy for more than 10 years to provide caregiver training and continuing education.</p>` },
+  { node: '1100:3188', photo: 'care-photo-02.webp', crop: [266.5, 74.79], ctx: `${kicker('calendar', 'Flexible scheduling')}<p class="care-ctx-t">We offer full-time, part-time, overnight, and extended-hour assignments, and we work with you to find shifts that fit your availability.</p>` },
+  { node: '1102:3474', photo: 'car-03-photo.jpg', ctx: `${kicker('users', 'Friendly working environment')}<p class="care-ctx-t">We are a family-owned agency that values its caregivers. We match you with clients based on your experience, availability, and personality.</p>` },
+  { node: '1100:3427', photo: 'care-photo-06.png', crop: [117.45, 0.06], map: true, ctx: `${kicker('map-pin', 'Caregiver jobs across California')}<p class="care-ctx-t">We hire caregivers across our 16 California service areas and surrounding cities.</p>` },
   { node: '1100:3472', photo: 'care-photo-07.webp', ctx: `${kicker('heart', 'Join our team')}<p class="care-ctx-t">We are always looking for skilled and compassionate caregivers to join our team.</p>` },
-  { node: '1100:3522', photo: 'care-photo-08.webp', ctx: `${ratings}<blockquote class="care-ctx-q">Join a supportive and upbeat team at 24 Hour Caregivers!</blockquote>` },
-  { node: '1100:3626', photo: 'care-photo-02.webp', crop: [266.5, 74.79], ctx: `${kicker('book', 'Ongoing training')}<p class="care-ctx-l">We are dedicated to maintaining high standards and enhancing our caregivers’ education.</p>` },
+  { node: '1100:3522', photo: 'care-photo-08.webp', ctx: `${ratings}<blockquote class="care-ctx-q">You will have ongoing support from our care management and scheduling teams.</blockquote>` },
+  { node: '1100:3626', photo: 'care-photo-02.webp', crop: [266.5, 74.79], ctx: `${kicker('book', 'Ongoing training')}<p class="care-ctx-l">Our caregivers complete initial and annual training in topics such as dementia care, personal care, fall prevention, and infection control.</p>` },
 ];
 
 const POSITIONS = ['Caregiver', 'Certified Nurse Assistant (CNA)', 'Home Health Aide (CHHA)', 'Licensed Vocational Nurse (LVN)', 'Registered Nurse (RN)', 'Medical Assistant', 'Office', 'Other'];
@@ -41,18 +41,19 @@ const steps = [
   step(0, '1100:3027', 'Employment Application|', `
     <div class="care-q care-q--welcome">
       ${badge('care-ico-sparkles.svg')}
-      ${head('Caregiver application', 'Employment Application', 'Thank you for your interest in becoming a caregiver at 24 Hour Caregivers. We are always looking for individuals to join our team at 24 Hour Caregivers. If you are looking for an in-home caregiver job, we’re looking for experienced, caring aides who can meet or exceed our requirements.', { tag: 'h1', big: true, id: 0 })}
+      ${head('Caregiver application', 'Employment Application', 'Thank you for your interest in joining 24 Hour Caregivers. We are looking for experienced, compassionate caregivers across California.', { tag: 'h1', big: true, id: 0 })}
       <div class="care-cta">${primary('Start Application', 'data-care-next')}${hintEnter('or press Enter')}</div>
       <ul class="care-benefits">
         <li><i><img class="care-ben-clock" src="/v3/care-ben-clock.svg" alt=""></i>Competitive pay</li>
         <li><i><img class="care-ben-thumb" src="/v3/care-ben-thumb.svg" alt=""></i>Flexible scheduling</li>
         <li><i><img class="care-ben-phone" src="/v3/care-ben-phone.svg" alt=""></i>Ongoing training</li>
       </ul>
+      <aside class="care-beware"><img src="/v3/bi-background-check.svg" alt="" width="32" height="32"><div><h3>Beware of fake job postings</h3><p>24 Hour Caregivers never asks applicants for payment, recruitment fees, or banking information before our formal hiring process. We do not hire for remote, data entry, or outside sales positions. If you receive a suspicious job offer or encounter a suspicious job posting, please call our main line to verify the information.</p></div></aside>
     </div>
     <div class="care-trust">
       <span class="care-bbb" role="img" aria-label="BBB A+ Accredited Business"><img src="/v3/sheet-logos.png" alt=""></span>
       <div class="care-trust-i care-trust-i--inc"><i class="care-inc serif" aria-hidden="true">Inc.</i><p><b>2026 Inc. 5000 honoree</b><span>Fastest-growing private companies</span></p></div>
-      <div class="care-trust-i care-trust-i--w2"><i class="care-w2" aria-hidden="true"><img src="/v3/care-w2-a.svg" alt=""><img src="/v3/care-w2-b.svg" alt=""><img src="/v3/care-w2-c.svg" alt=""><img src="/v3/care-w2-d.svg" alt=""></i><p><b>100% W-2 Caregivers</b><span>Employees, not contractors</span></p></div>
+      <div class="care-trust-i care-trust-i--w2"><i class="care-w2" aria-hidden="true"><img src="/v3/care-w2-a.svg" alt=""><img src="/v3/care-w2-b.svg" alt=""><img src="/v3/care-w2-c.svg" alt=""><img src="/v3/care-w2-d.svg" alt=""></i><p><b>100% W-2 caregivers</b><span>Employees, not contractors</span></p></div>
     </div>`),
 
   /* 01 Position */
@@ -72,7 +73,7 @@ const steps = [
   /* 02 Experience */
   step(2, '1100:3243', 'Experience', `
     <div class="care-q">
-      ${head('Relative experience & skills', 'Tell us about your experience.', 'Select all the medical conditions you have experience with.', { id: 2 })}
+      ${head('Relevant experience & skills', 'Tell us about your experience.', 'Select all the medical conditions you have experience with.', { id: 2 })}
       ${field('years', 'Years of Experience', 'type="text" inputmode="numeric" maxlength="2" placeholder="e.g. 3" data-autofocus', 'years', 'Please enter your years of experience as a number.')}
       <div class="care-groups">
         <fieldset class="care-set care-group">
@@ -135,7 +136,7 @@ const steps = [
   /* 06 Resume */
   step(6, '1100:3472', 'Resume', `
     <div class="care-q">
-      ${head('Upload your resume', 'Upload your resume', 'Max file size 2MB.', { id: 6 })}
+      ${head('Upload your resume', 'Upload your resume.', 'Max file size 2MB.', { id: 6 })}
       <label class="care-drop">
         <input class="sr" type="file" name="resume" accept=".pdf,.doc,.docx,.rtf,.txt,application/pdf" aria-describedby="care-resume-err">
         <span data-care-file>Select File to Upload</span>
@@ -157,7 +158,7 @@ const steps = [
   step(7, '1100:3522', 'Last step', `
     <div class="care-q">
       ${badge('care-ico-phone.svg')}
-      ${head('Almost done', 'How can we reach you?', 'Our team will contact you to discuss your employment application.', { id: 7 })}
+      ${head('Almost done', 'How can we reach you?', 'Our hiring team will email you when a position opens in your area.', { id: 7 })}
       <div class="care-summary" data-care-summary>
         <b>Your application:</b>
         <span data-sum="position">${img('care-ico-users.svg', 16)}<span></span></span>
@@ -185,7 +186,7 @@ const steps = [
   step(8, '1100:3626', 'Application received|All done', `
     <div class="care-q">
       <div class="care-badge care-badge--ok">${img('care-check-circle-30.svg', 30)}</div>
-      ${head('Thank you', 'Thank you for applying!', 'Expect to hear from our dedicated team shortly to discuss your employment application.', { big: true, ok: true, id: 8 })}
+      ${head('Thank you', 'Thank you for applying!', 'When a position opens in your area, our hiring team will email you the details. Applying does not guarantee a job or an immediate assignment.', { big: true, ok: true, id: 8 })}
       <div class="care-cta">
         <a class="btn btn--phone" href="${TEL}"><i class="chip"><span class="ico"><img class="d" src="/v3/btn-phone.svg" alt="" width="18" height="18"><img class="h" src="/v3/btn-phone-hover.svg" alt="" width="18" height="18"></span></i><span>${PHONE}</span></a>
         <p class="care-sooner">Questions about your application? Call us.</p>
@@ -197,7 +198,7 @@ const steps = [
 export default {
   route: '/caregiver-application',
   title: 'Employment Application | 24 Hour Caregivers',
-  desc: 'Apply to join 24 Hour Caregivers. We are looking for experienced, caring aides who can meet or exceed our requirements.',
+  desc: 'Apply for a caregiver job with 24 Hour Caregivers. Full-time, part-time, overnight, and extended-hour assignments across California. Apply online.',
   header: false,
   footer: false,
   body: shell(VISUALS, steps, { id: 'caregiver-application', node: '1100:2970', attr: 'data-care-app', stepno: '<b>Employment Application</b>' }),

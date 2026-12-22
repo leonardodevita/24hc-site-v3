@@ -2,24 +2,24 @@
 // Layout: v3/pages/_service/template.mjs. Photos and tile icons are reused from assets/v3 (there is no Figma frame for this page).
 export default {
   route: '/services/dementia-and-alzheimers-care',
-  title: 'In-Home Dementia & Alzheimer’s Care in California | 24 Hour Caregivers',
-  desc: 'Caregivers experienced with memory loss, for seniors living with dementia or Alzheimer’s disease.',
+  title: 'In-Home Dementia & Alzheimer’s Care | 24 Hour Caregivers',
+  desc: 'Caregivers experienced with memory loss help seniors with dementia keep steady routines and stay safe at home in California. Request a free consultation.',
   crumb: 'Dementia & Alzheimer’s Care',
   hero: {
     h1: 'In-Home Dementia & Alzheimer’s Care in California',
     sub: 'Caregivers experienced with memory loss, for seniors living with dementia or Alzheimer’s disease.',
-    body: 'A Caregiver can keep your loved one’s day on a steady routine, help with personal care, and keep them safe at home as memory loss progresses. We’ll help you choose the right type of care, then match you to a Caregiver experienced with dementia.',
+    body: 'A caregiver can keep your loved one’s day on a steady routine, help with personal care, and keep them safe at home as memory loss progresses. We’ll help you choose the right type of care, then match you to a caregiver experienced with dementia.',
     form: {
       photo: '06-photo-dementia.webp',
       alt: 'A Caregiver with a client living with dementia',
       head: 'Caring for a Loved One With Dementia?',
-      sub: 'Tell us about your loved one’s diagnosis, daily routine, and the schedule you have in mind. Our Care Team will call you within 24 hours.'
+      sub: 'Tell us about your loved one’s diagnosis, daily routine, and the schedule you have in mind. Our care team will call you within 24 hours.'
     }
   },
   about: {
     eyebrow: 'About dementia care',
     h2: 'Dementia & Alzheimer’s Care at Home',
-    sub: 'Routine and familiar surroundings can ease confusion and anxiety for people living with dementia. Our nonmedical Caregivers help your loved one through the day with patience and respect. Caregivers often assist with:',
+    sub: 'Routine and familiar surroundings can ease confusion and anxiety for people living with dementia. Our nonmedical caregivers help your loved one through the day with patience and respect. Caregivers often assist with:',
     big: {
       photo: 'hero-walk.webp',
       title: 'Consistent Daily Routines',
@@ -70,7 +70,7 @@ export default {
         photo: 'hero-laugh.webp',
         alt: 'A Caregiver with a client at home',
         title: 'Part-Time or Full-Time Care',
-        lead: 'A Caregiver works set hours during the day.',
+        lead: 'A caregiver works set hours during the day.',
         best: 'Best when your loved one:',
         items: [
           'Is in the early or middle stages of dementia',
@@ -82,7 +82,7 @@ export default {
         photo: '16-article-chf.webp',
         alt: 'A Caregiver with a client at home',
         title: '24-Hour or Live-In Care',
-        lead: 'A Caregiver is in the home day and night.',
+        lead: 'A caregiver is in the home day and night.',
         best: 'Best when your loved one:',
         items: [
           'Wanders or becomes confused at night',
@@ -103,7 +103,7 @@ export default {
   signs: {
     eyebrow: 'When to consider dementia care',
     h2: 'Signs Your Loved One May Need Memory Care at Home',
-    sub: 'Families often notice small changes first. It may be time to bring in a Caregiver when your loved one:',
+    sub: 'Families often notice small changes first. It may be time to bring in a caregiver when your loved one:',
     items: [
       'Gets lost in familiar places, or has wandered from home',
       'Forgets to eat, or eats the same meal twice',
@@ -132,24 +132,24 @@ export default {
       {
         title: 'Meet Your Caregiver',
         tag: 'Compatibility matching',
-        text: 'We match your loved one with a Caregiver experienced in dementia care. A meet-and-greet before care begins can help your loved one get used to a new face.'
+        text: 'We match your loved one with a caregiver experienced in dementia care. A meet-and-greet before care begins can help your loved one get used to a new face.'
       },
       {
         title: 'Begin Service',
         tag: 'Simple agreement',
-        text: 'You sign a basic service agreement, and your Caregiver starts on the arranged schedule. You will have their cell phone number to coordinate changes.'
+        text: 'You sign a basic service agreement, and your caregiver starts on the arranged schedule. You will have their cell phone number to coordinate changes.'
       },
       {
         title: 'Care on Your Terms',
         tag: 'No commitment',
-        text: 'There is no long-term contract. To change or stop care, give us 24 hours’ notice. This is a courtesy for your Caregiver’s schedule.'
+        text: 'There is no long-term contract. To change or stop care, give us 24 hours’ notice. This is a courtesy for your caregiver’s schedule.'
       }
     ]
   },
   match: {
-    eyebrow: 'Caregiver matching',
+    eyebrow: 'CAREGIVER MATCHING',
     h2: 'Dementia Caregivers Matched to Your Loved One',
-    sub: 'Someone living with memory loss often does best with a familiar, trusted face. With Caregiver Compatibility Matching, we look beyond location and availability to find a Caregiver with dementia experience who suits your loved one’s preferences.',
+    sub: 'Someone living with memory loss often does best with a familiar, trusted face. With Caregiver Compatibility Matching, we look beyond location and availability to find a caregiver with dementia experience who suits your loved one’s preferences.',
     tags: [
       'Dementia care',
       '[specialty]',
@@ -164,19 +164,19 @@ export default {
   ltc: {
     eyebrow: 'Long-term care insurance',
     h2: 'Does Long-Term Care Insurance Cover Dementia Care at Home?',
-    body: 'Many policies include benefits for in-home care when a person needs supervision because of cognitive decline. Our Care Team can help you understand your policy and prepare the documents your insurance provider may request.'
+    body: 'Many policies include benefits for in-home care when a person needs supervision because of cognitive decline. Our care team can help you understand your policy and prepare the documents your insurance provider may request.'
   },
   faq: {
     eyebrow: 'Frequently asked questions',
     h2: 'Dementia & Alzheimer’s Care FAQ',
-    sub: 'Answers to common questions about dementia care, scheduling, and Caregivers.',
+    sub: 'Answers to common questions about dementia care, scheduling, and caregivers.',
     questions: [
-      'Do your Caregivers have experience with dementia and Alzheimer’s?',
-      'What if my loved one refuses help from a Caregiver?',
-      'Can a Caregiver help with wandering and late-day confusion?',
+      'Do your caregivers have experience with dementia and Alzheimer’s?',
+      'What if my loved one refuses help from a caregiver?',
+      'Can a caregiver help with wandering and late-day confusion?',
       'When does someone with dementia need 24-hour care?',
       'How much does in-home dementia care cost?',
-      'Are your Caregivers employees or contractors?'
+      'Are your caregivers employees or contractors?'
     ]
   },
   blog: {
