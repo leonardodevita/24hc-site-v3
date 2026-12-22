@@ -34,3 +34,5 @@
 /* Veterans page: shared sections */
 .v3.pg-veterans .np-areas-note { font: 400 15px/23px var(--sans); letter-spacing: 0; text-transform: none; color: rgba(255, 255, 255, .84); }
 .v3 .vt12 { background: #f3f3fa; }
+.v3 .faq-in, .v3 .faq-in.np-link { font-size: inherit; line-height: inherit; }
+@media (min-width: 1024px) { .v3 .loc05--strip .loc05-h2, .v3 .loc05--strip .loc05-caption { width: 460px; } }
