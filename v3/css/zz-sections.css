@@ -270,7 +270,7 @@ html.cm-open { overflow: hidden; }
   .cm-x { right: 12px; top: 12px; width: 40px; height: 40px; }
 }
 /* The flow inside the dialog: no outer page, the card is the dialog */
-html.care-embed body.pg-care { background: #fffcf8; }
+html.care-embed body:is(.pg-care, .pg-apply) { background: #fffcf8; }
 html.care-embed .care-card { max-width: none; border: 0; border-radius: 0; box-shadow: none; }
 .v3 :is(.hub03-benefits, .car00-checks, .svc03-assure) > * > :is(span, i):first-child > img { width: 58% !important; height: 58% !important; }
 
@@ -290,3 +290,5 @@ html.care-embed .care-card { max-width: none; border: 0; border-radius: 0; box-s
   .v3 .s02-items { gap: 0; margin: 0 12px; }
   .v3 .s02-actions { gap: 14px; }
 }
+
+.cm-frame[hidden] { display: none; }

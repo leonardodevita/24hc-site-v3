@@ -83,7 +83,7 @@
 .who-photo.is-off { display: none; }
 
 /* Caregiver Application (1100:2970): same shell as the Care Request flow, plus a state select, a 3-field row and the resume drop zone */
-body.pg-apply { background: var(--subtle); }
+html:not(.care-embed) body.pg-apply { background: var(--subtle); }
 .care-stepno [hidden] { display: none; }
 .care-select { appearance: none; -webkit-appearance: none; padding-right: 44px; background-image: url(/v3/svc-chevron.svg); background-repeat: no-repeat; background-position: right 15px center; background-size: 20px 20px; cursor: pointer; }
 .care-fields-row--3 > .care-field { flex: 1 1 0; }

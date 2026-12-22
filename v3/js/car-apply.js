@@ -37,6 +37,7 @@
     var data = {};
     fields.forEach(function (el) { data[el.name] = el.value.trim(); });
     try { sessionStorage.setItem('car-apply', JSON.stringify(data)); } catch (err) { /* private mode: the application opens without the answers */ }
-    location.href = '/caregiver-application?from=careers';
+    var url = '/caregiver-application?from=careers';
+    if (window.careModal) window.careModal.open(url, form.querySelector('[type=submit]')); else location.href = url;
   });
 })();
