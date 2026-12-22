@@ -66,3 +66,5 @@
   .car07n-tile p { font-size: 16px; line-height: 24px; }
   .car07n-ico { width: 48px; height: 48px; }
 }
+/* Caregiver stories subtitle: two balanced lines (Figma 965:6637) */
+@media (min-width: 1024px) { .v3 .car09 .why10-lead { width: 640px; max-width: none; text-wrap: balance; } }
