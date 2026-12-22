@@ -25,7 +25,7 @@ function stubLinks(html) {
     if (m[2].includes('#')) return { generic: false, real: /data-mega/.test(attrs) }; // the mega menu trigger keeps working
     const label = (m[4].replace(/<[^>]+>/g, ' ') + ' ' + ((attrs.match(/aria-label="([^"]*)"/) || [])[1] || '')).replace(/\s+/g, ' ').trim();
     const generic = /^(Read article|Read the guide)?$/.test(label);
-    const real = m[2].startsWith('/loc') ? /(^|[^h] )Pasadena\b/.test(label) && !/South Pasadena/.test(label) : /Sundowning/.test(label);
+    const real = m[2].startsWith('/loc') ? /^Pasadena\b/.test(label) || /(^|[^h] )Pasadena\b/.test(label) && !/South Pasadena/.test(label) : /Sundowning/.test(label);
     return { generic, real, empty: !m[4].replace(/<[^>]+>/g, '').trim() };
   });
   // image and "Read article" links carry no title: take the verdict of the titled link in the same card
