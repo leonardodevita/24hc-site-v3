@@ -41,4 +41,4 @@
 @media (min-width: 1024px) { .v3 .care-tiles:not(.care-tiles--row, .care-tiles--2) { display: grid; grid-template-columns: repeat(3, 200px); } }
 .v3 .care-tiles { align-items: stretch; grid-auto-rows: 1fr; }
 /* eight positions: two rows of four, so the step fits the popup without scaling down */
-@media (min-width: 1024px) { .v3.pg-apply .care-tiles:not(.care-tiles--row, .care-tiles--2) { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; } .v3.pg-apply .care-tiles:not(.care-tiles--row) .care-tile { width: auto; padding: 20px 18px; } }
+@media (min-width: 1024px) { .v3.pg-apply .care-tiles:not(.care-tiles--row, .care-tiles--2) { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; } .v3.pg-apply .care-tiles:not(.care-tiles--row) .care-tile { width: auto; padding: 20px 16px; } .v3.pg-apply .care-tiles:not(.care-tiles--row) .care-tile-t { font-size: 16px; line-height: 22px; } }
